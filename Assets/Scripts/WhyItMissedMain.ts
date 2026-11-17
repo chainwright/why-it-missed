@@ -20,6 +20,10 @@ import type { Hand } from "./Lane/LaneLayout";
 import { WimFlow } from "./Flow/WimFlow";
 import { LaneBuilder } from "./Lane/LaneBuilder";
 import { WimUI } from "./UI/WimUI";
+import { PIN_FALL_S, ROLL_S, ballBoardAt, ballDistanceAt } from "./Spare/SpareRoll";
+import type { RollResult } from "./Spare/SpareRoll";
+import { BALL_DIAM_CM, GUTTER_W_CM, HALF_W_CM, boardToX } from "./Lane/LaneLayout";
+import { Y_GUTTER } from "./Lane/LaneMeshes";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -78,7 +82,25 @@ export class WhyItMissedMain extends BaseScriptComponent {
     this.state.hand = hand;
   }
 
-  /** Hook for the "Next leave" button (later session). */
+  /** The "Again" button: the same leave, back to CHOOSING; the reveal clears. */
+  again(): void {
+    this.flow.again();
+  }
+
+  /** Lane-local ball centre `t` s after the release for roll `r` (gutter: down the gutter's middle). */
+  ballAt(r: RollResult, t: number): { x: number; y: number; z: number; d: number } {
+    const d = ballDistanceAt(t);
+    const rad = BALL_DIAM_CM / 2;
+    if (d >= r.gutterDistCm) {
+      // which physical side: the low boards are the bowler's gutter side (R: +x, L: -x)
+      const lowX = r.hand === "R" ? 1 : -1;
+      const sx = r.gutterSide === "low" ? lowX : -lowX;
+      return { x: sx * (HALF_W_CM + GUTTER_W_CM / 2), y: Y_GUTTER + rad, z: -d, d: d };
+    }
+    return { x: boardToX(ballBoardAt(r.laydown, r.aim, d), r.hand), y: rad, z: -d, d: d };
+  }
+
+  /** The "Next leave" button: the next leave of the round. */
   nextLeave(): void {
     this.showStandInLabel = false;
     this.flow.nextLeave();
@@ -114,7 +136,36 @@ export class WhyItMissedMain extends BaseScriptComponent {
       this.pinsShown = key;
     }
     const ui = WimUI.instance;
+    // a new leave or Again: pins upright, no ball, no reveal
+    if (step.leaveChanged) {
+      if (lane && lane.isBuilt()) {
+        lane.resetPins();
+        lane.setBall(false);
+      }
+      if (ui && ui.reveal) ui.reveal.clear();
+    }
+    // the roll: the ball along the port's path, touched pins tip over when it reaches them
+    const roll = this.flow.roll;
+    if (roll && lane && lane.isBuilt() && (f.phase === "ROLLING" || step.justRevealed)) {
+      const t = this.flow.rollTime(this.state.time);
+      const b = this.ballAt(roll, t);
+      lane.setBall(f.phase === "ROLLING" && t < ROLL_S, b.x, b.y, b.z);
+      const dir = { x: boardToX(roll.aim, roll.hand) - boardToX(roll.laydown, roll.hand), z: -457.2 };
+      for (const p of roll.pins) {
+        if (p.touch) lane.setPinFall(p.pin, (t - p.reachS) / PIN_FALL_S, dir.x, dir.z);
+      }
+      if (step.justReleased) console.log(`[WhyItMissedMain] RELEASE t ${f.releaseTime.toFixed(3)} foul ${f.foul.toFixed(3)} laydown ${roll.laydown.toFixed(3)} aim ${roll.aim.toFixed(3)} standing [${roll.standing.join(",")}] label ${roll.label}`);
+    }
     if (ui && ui.isBuilt()) {
+      if (ui.reveal && !ui.reveal.onAgain) {
+        ui.reveal.onAgain = () => this.again();
+        ui.reveal.onNext = () => this.nextLeave();
+      }
+      if (step.justRevealed && roll && ui.reveal) {
+        ui.reveal.start(roll, this.state.camLocal, this.state.yawDeg);
+        console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"`);
+      }
+      if (f.phase === "REVEAL" && ui.reveal) ui.reveal.update(this.flow.revealAge(this.state.time));
       if (step.leaveChanged || ui.litPins().join("-") !== key) ui.setLeave(f.leave, f.leaveName);
       if (step.justLocked) {
         ui.playTick({ x: this.state.camLocal.x, y: 0, z: this.state.camLocal.z });

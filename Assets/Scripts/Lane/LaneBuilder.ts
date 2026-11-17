@@ -12,7 +12,8 @@
 
 import { FLOATS_PER_VERTEX, boardLineMesh, foulLineMesh, gutterMesh, marksMesh, pinMesh, woodMesh } from "./LaneMeshes";
 import type { MeshData } from "./LaneMeshes";
-import { pinPos } from "./LaneLayout";
+import { BALL_DIAM_CM, pinPos } from "./LaneLayout";
+import { sphereMesh } from "../Reveal/RevealMeshes";
 
 // colours (linear RGBA), fixed in code on purpose (not @input defaults)
 const WOOD_RGBA = [0.46, 0.33, 0.2, 1];
@@ -21,6 +22,8 @@ const BOARD_LINE_RGBA = [0.56, 0.42, 0.27, 1];
 const FOUL_RGBA = [0.85, 0.85, 0.82, 1];
 const MARK_RGBA = [0.9, 0.86, 0.72, 1];
 const PIN_RGBA = [0.92, 0.92, 0.9, 1];
+// the ball: light (additive display), a cool tint so it reads apart from the pins
+const BALL_RGBA = [0.62, 0.78, 0.95, 1];
 
 // draw order, by hand
 const ORDER_GUTTER = 0;
@@ -29,6 +32,7 @@ const ORDER_BOARD_LINES = 2;
 const ORDER_FOUL = 3;
 const ORDER_MARKS = 4;
 const ORDER_PINS = 10;
+const ORDER_BALL = 11;
 
 @component
 export class LaneBuilder extends BaseScriptComponent {
@@ -40,6 +44,10 @@ export class LaneBuilder extends BaseScriptComponent {
 
   private pins: SceneObject[] = [];
   private built = false;
+  /** the ball (hidden except while it rolls) */
+  ball: SceneObject | null = null;
+  /** per pin 1..10: 0 = upright .. 1 = lying (index 0 unused) */
+  pinFall: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.build());
@@ -59,6 +67,37 @@ export class LaneBuilder extends BaseScriptComponent {
   isPinVisible(pin: number): boolean {
     const o = this.pins[pin - 1];
     return o ? o.enabled : false;
+  }
+
+  /** Tip pin `pin` over by `f` (0 upright .. 1 lying), toward the floor direction (dx, dz); pivot at its base. */
+  setPinFall(pin: number, f: number, dx: number, dz: number): void {
+    const o = this.pins[pin - 1];
+    if (!o) return;
+    const k = Math.min(Math.max(f, 0), 1);
+    this.pinFall[pin] = k;
+    const L = Math.hypot(dx, dz) || 1;
+    // axis = up x d: rotating +angle about it takes the pin's top toward d
+    const axis = new vec3(-dz / L, 0, dx / L);
+    o.getTransform().setLocalRotation(k === 0 ? quat.quatIdentity() : quat.angleAxis(k * Math.PI / 2, axis));
+  }
+
+  /** Every pin upright again (Again / Next leave). */
+  resetPins(): void {
+    for (let p = 1; p <= 10; p++) this.setPinFall(p, 0, 0, -1);
+  }
+
+  /** Is pin `pin` upright (its up axis within 5 deg of world up)? Read from the transform. */
+  isPinUpright(pin: number): boolean {
+    const o = this.pins[pin - 1];
+    if (!o) return false;
+    return o.getTransform().getWorldRotation().multiplyVec3(vec3.up()).y > Math.cos((5 * Math.PI) / 180);
+  }
+
+  /** Show the ball at lane-local (x, y, z) (y = its centre), or hide it. */
+  setBall(visible: boolean, x: number = 0, y: number = 0, z: number = 0): void {
+    if (!this.ball) return;
+    if (visible) this.ball.getTransform().setLocalPosition(new vec3(x, y, z));
+    if (this.ball.enabled !== visible) this.ball.enabled = visible;
   }
 
   /** Show exactly the pins in `standing`, hide the rest. */
@@ -94,6 +133,16 @@ export class LaneBuilder extends BaseScriptComponent {
       rmv.setRenderOrder(ORDER_PINS);
       this.pins.push(o);
     }
+    // the ball, hidden until the roll
+    const ball = global.scene.createSceneObject("Ball");
+    ball.setParent(this.sceneObject);
+    const brmv = ball.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+    brmv.mesh = this.makeMesh(sphereMesh(BALL_DIAM_CM / 2));
+    brmv.mainMaterial = this.makeMaterial(BALL_RGBA, false);
+    brmv.setRenderOrder(ORDER_BALL);
+    ball.enabled = false;
+    this.ball = ball;
+
     this.built = true;
     console.log("[LaneBuilder] lane built: wood, gutters, board lines, foul line, dots, arrows, 10 pins");
   }

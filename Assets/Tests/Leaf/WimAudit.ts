@@ -84,9 +84,10 @@ export function enabledVisuals(root: SceneObject): string[] {
   return out.sort();
 }
 
-/** The allow-list for a frame. */
-export function allowList(leave: number[], readout: boolean, label: boolean): string[] {
+/** The allow-list for a frame (session 6: + the ball while it rolls). */
+export function allowList(leave: number[], readout: boolean, label: boolean, ball: boolean = false): string[] {
   const a: string[] = [];
+  if (ball) a.push("Lane/Ball");
   for (const p of LANE_PARTS) a.push("Lane/" + p);
   for (const p of leave) a.push("Lane/Pins/Pin " + p);
   for (let p = 1; p <= 10; p++) a.push("UI/Leave Rack/Rack Dot " + p);
@@ -135,6 +136,8 @@ export class FrameAudit {
   readonly laneRoot: SceneObject;
   readonly uiRoot: SceneObject;
   stats: AuditStats = { frames: 0, failures: [] };
+  /** session 6: frames seen in REVEAL (not allow-listed: the reveal is checked by c4 itself) */
+  revealFrames = 0;
   each: (() => void) | null = null;
 
   constructor(h: Head) {
@@ -158,7 +161,14 @@ export class FrameAudit {
   audit(): void {
     this.stats.frames++;
     const f = this.h.main.flow.state;
-    const want = allowList(f.leave, this.readoutExpected(), this.h.main.showStandInLabel).join(",");
+    if (f.phase === "REVEAL") {
+      this.revealFrames++;
+      if (this.each) this.each();
+      return;
+    }
+    const lb = LaneBuilder.instance as LaneBuilder;
+    const ballOn = f.phase === "ROLLING" && lb.ball !== null && lb.ball.enabled;
+    const want = allowList(f.leave, this.readoutExpected(), this.h.main.showStandInLabel, ballOn).join(",");
     const got = enabledVisuals(this.laneRoot).concat(enabledVisuals(this.uiRoot)).sort().join(",");
     if (want !== got) this.fail(`frame ${this.h.state.frame}: visuals [${got}] != allow-list [${want}]`);
     if (this.each) this.each();

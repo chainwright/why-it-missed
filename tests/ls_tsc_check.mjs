@@ -9,7 +9,7 @@
 //
 // Run: node tests/ls_tsc_check.mjs [files...]   (default: every .ts under Assets/Scripts)
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT } from "./case_runner.mjs";
@@ -31,7 +31,11 @@ function walk(d) {
   return out;
 }
 
-const files = process.argv.length > 2 ? process.argv.slice(2).map((f) => join(ROOT, f)) : walk(join(ROOT, "Assets", "Scripts"));
+// Files that import a Lens Studio package (".lspkg/") are left to Lens Studio's own
+// compile (RecompileTypeScriptTool): the packages are not strict-clean standalone.
+const all = process.argv.length > 2 ? process.argv.slice(2).map((f) => join(ROOT, f)) : walk(join(ROOT, "Assets", "Scripts"));
+const files = all.filter((f) => !/from "[^"]*\.lspkg\//.test(readFileSync(f, "utf8")));
+const skipped = all.filter((f) => files.indexOf(f) < 0);
 const dir = mkdtempSync(join(tmpdir(), "wim-tsc-"));
 const cfg = join(dir, "tsconfig.json");
 writeFileSync(cfg, JSON.stringify({
@@ -50,8 +54,10 @@ try {
 }
 rmSync(dir, { recursive: true, force: true }); // our own temp dir
 const plain = text.replace(/\u001b\[[0-9;]*m/g, "");
-const errors = plain.split("\n").filter((l) => /error\s*TS\d+/.test(l));
+// a package module not found standalone (TS2307 on ".lspkg/") is Lens Studio's to resolve; every other error counts
+const errors = plain.split("\n").filter((l) => /error\s*TS\d+/.test(l) && !/TS2307: Cannot find module '[^']*\.lspkg\//.test(l));
 process.stdout.write(`lensifyts tsc-only on ${files.length} file(s): ${errors.length} error(s)\n`);
 for (const f of files) process.stdout.write(`  ${f.substring(ROOT.length + 1)}\n`);
+for (const f of skipped) process.stdout.write(`  (left to Lens Studio's compile: ${f.substring(ROOT.length + 1)})\n`);
 for (const e of errors) process.stdout.write(`  ${e}\n`);
 process.exitCode = errors.length === 0 && /Compilation finished/.test(plain) ? 0 : 1;
