@@ -2,20 +2,27 @@
 // frame, reads the camera's world position and heading into a plain state
 // object (Lane/LaneState.ts) for LEAF and later steps. Draws nothing.
 //
-// Placement: at the first frame the camera pose is known, the "Lane" root is
-// moved so the camera stands START_BEHIND_FOUL_CM behind the foul line, over
-// the lane's centre line (board 20), and the lane surface is
-// PREVIEW_EYE_HEIGHT_CM below the camera. The root is never rotated; the lane
-// runs toward world -Z (the direction a camera with identity rotation faces).
+// Placement: at the first update the "Lane" root is moved so the camera
+// stands START_BEHIND_FOUL_CM behind the foul line, over the lane's centre
+// line (board 20), and the lane surface lies on the preview floor
+// (world y = PREVIEW_FLOOR_Y_CM), whatever height the camera starts at. The
+// root is never rotated; the lane runs toward world -Z (the direction a
+// camera with identity rotation faces).
 
 import { emptyState, updateState } from "./Lane/LaneState";
 import type { WimState } from "./Lane/LaneState";
 import type { Hand } from "./Lane/LaneLayout";
 
 export const START_BEHIND_FOUL_CM = 430;
-// Eye height above the floor in the preview. Day-1 unknown: replaced by the
-// value measured in the preview (devpost/BUILD_LOG.md, "Day-1 unknowns").
-export const PREVIEW_EYE_HEIGHT_CM = 160;
+// Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
+// the SPECS 27 Interactive preview ("Plane") resets the camera to world
+// (0, 0, 0); looking straight down, its 100 cm floor grid measured 400.0 px
+// per cell from y = 0 and 299.75 px from y = 50, so the floor is
+// 50 / (400.0 / 299.75 - 1) = 149.5 cm below the reset pose (rounded to 150).
+// Was a 160 cm placeholder. See devpost/BUILD_LOG.md "Day-1 unknowns".
+export const PREVIEW_EYE_HEIGHT_CM = 150;
+/** World y of the preview floor (the reset pose is the world origin). */
+export const PREVIEW_FLOOR_Y_CM = -PREVIEW_EYE_HEIGHT_CM;
 export const DEFAULT_HAND: Hand = "R";
 
 @component
@@ -61,10 +68,10 @@ export class WhyItMissedMain extends BaseScriptComponent {
     if (!this.camT || !this.laneT) return;
     const c = this.camT.getWorldPosition();
     this.laneT.setWorldRotation(quat.quatIdentity());
-    this.laneT.setWorldPosition(new vec3(c.x, c.y - PREVIEW_EYE_HEIGHT_CM, c.z - START_BEHIND_FOUL_CM));
+    this.laneT.setWorldPosition(new vec3(c.x, PREVIEW_FLOOR_Y_CM, c.z - START_BEHIND_FOUL_CM));
     this.state.placed = true;
     console.log(`[WhyItMissedMain] lane placed: camera world (${c.x.toFixed(1)}, ${c.y.toFixed(1)}, ${c.z.toFixed(1)}), ` +
-      `lane origin (${c.x.toFixed(1)}, ${(c.y - PREVIEW_EYE_HEIGHT_CM).toFixed(1)}, ${(c.z - START_BEHIND_FOUL_CM).toFixed(1)})`);
+      `lane origin (${c.x.toFixed(1)}, ${PREVIEW_FLOOR_Y_CM.toFixed(1)}, ${(c.z - START_BEHIND_FOUL_CM).toFixed(1)})`);
   }
 
   private onUpdate(): void {

@@ -30,3 +30,6 @@ tempAssetGen/
 # Python caches
 __pycache__/
 *.pyc
+
+# backup copies (cp -n file file_YYYYMMDD.bak)
+*.bak

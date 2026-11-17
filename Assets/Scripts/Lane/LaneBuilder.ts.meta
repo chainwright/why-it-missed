@@ -1,0 +1,46 @@
+- !<AssetImportMetadata/b9d0ae37-fd8b-4ef0-be93-05307b7d1361>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e621b6bf-4cd4-4b3e-8c16-6fb4d037cf61
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e621b6bf-4cd4-4b3e-8c16-6fb4d037cf61
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9f2f4613-3a58-4a51-bf6c-c89e219bdcae
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9f2f4613-3a58-4a51-bf6c-c89e219bdcae>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: c0908604-715b-4ca5-8069-cac0df03b52d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    baseMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - baseMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material baseMaterial {"hint":"A plain unlit material; it is cloned per colour"}'
