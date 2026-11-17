@@ -8,7 +8,7 @@ L=$(ls -t "$HOME/Library/Preferences/Snap/Lens Studio/logs/"LensStudioLog-* | he
 OUT=devpost/LEAF_RUN_2026-11-17.txt
 {
   echo "===== $2 | $(date '+%Y-%m-%d %H:%M:%S %Z') | log $(basename "$L") from byte $1"
-  tail -c +"$1" "$L" | grep -a -E "DefaultLeafScenarioManager|Lens has been reset|\] \[S[0-9]|LeafPlugin\]\[PluginViewModel\]" | sed -E 's/^([IEWD] [0-9:.]+) .*\] (\[Preview [0-9]+\])/\1 \2/'
+  tail -c +"$1" "$L" | grep -a -E "DefaultLeafScenarioManager|Lens has been reset|\] \[(S|C)[0-9]|LeafPlugin\]\[PluginViewModel\]" | sed -E 's/^([IEWD] [0-9:.]+) .*\] (\[Preview [0-9]+\])/\1 \2/'
   echo
 } >> "$OUT"
 tail -c +"$1" "$L" | grep -a -c -E "PASSED|FAILED"

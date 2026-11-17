@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/d013129d-e059-433f-bb78-40d3096c3f50>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5424fa57-c1bd-4070-9ac0-6ad0daccaf11
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5424fa57-c1bd-4070-9ac0-6ad0daccaf11
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> ff6cf280-3d0b-4b98-a3cb-4d93debc4637
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/ff6cf280-3d0b-4b98-a3cb-4d93debc4637>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 93252afc-0eb9-4129-acea-a357f1b0ceaa
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    baseMaterial: false
+    tickTrack: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - baseMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      tickTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material baseMaterial {"hint":"A plain unlit material; it is cloned per colour"}'
+    - '// @input Asset.AudioTrackAsset tickTrack {"hint":"The lock tick: a short soft click"}'

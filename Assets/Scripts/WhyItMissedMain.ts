@@ -1,6 +1,11 @@
 // Main component. Places the lane under the user at Lens start and, every
 // frame, reads the camera's world position and heading into a plain state
-// object (Lane/LaneState.ts) for LEAF and later steps. Draws nothing.
+// object (Lane/LaneState.ts) for LEAF and later steps, feeds the flow
+// (Flow/WimFlow.ts: CHOOSING -> LOCKED, dwell lock), shows the leave's pins
+// on the deck, and drives the UI root (UI/WimUI.ts: rack, readout, labels,
+// tick). The flow's state object is `flow.state` (phase, hand, leave,
+// leaveName, round, leaveIndex, start, aim, ...); the live measurements are
+// `state` (boardUnderFoot, aimBoardAtArrows, camLocal, yawDeg, time).
 //
 // Placement: at the first update the "Lane" root is moved so the camera
 // stands START_BEHIND_FOUL_CM behind the foul line, over the lane's centre
@@ -12,6 +17,9 @@
 import { emptyState, updateState } from "./Lane/LaneState";
 import type { WimState } from "./Lane/LaneState";
 import type { Hand } from "./Lane/LaneLayout";
+import { WimFlow } from "./Flow/WimFlow";
+import { LaneBuilder } from "./Lane/LaneBuilder";
+import { WimUI } from "./UI/WimUI";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -39,6 +47,12 @@ export class WhyItMissedMain extends BaseScriptComponent {
 
   /** Read this, do not replace it: LEAF and later steps hold a reference. */
   readonly state: WimState = emptyState(DEFAULT_HAND);
+  /** The flow (phase, leave, round, measured start/aim). Read flow.state; do not replace it. */
+  readonly flow: WimFlow = new WimFlow(DEFAULT_HAND);
+  /** The one-time stand-in label shows until the first leave is moved on from (nextLeave). */
+  showStandInLabel = true;
+  /** pins currently shown on the deck, sorted key ("6-10"); "" before the first frame */
+  pinsShown = "";
 
   private camT: Transform | null = null;
   private laneT: Transform | null = null;
@@ -58,9 +72,16 @@ export class WhyItMissedMain extends BaseScriptComponent {
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
   }
 
-  /** Switch hands (board numbering only; the lane itself does not move). */
+  /** Switch hands: board numbering and the mirrored leave (the lane itself does not move). */
   setHand(hand: Hand): void {
+    this.flow.setHand(hand);
     this.state.hand = hand;
+  }
+
+  /** Hook for the "Next leave" button (later session). */
+  nextLeave(): void {
+    this.showStandInLabel = false;
+    this.flow.nextLeave();
   }
 
   /** Re-place the lane under the camera now (e.g. after the preview camera moved). */
@@ -80,6 +101,23 @@ export class WhyItMissedMain extends BaseScriptComponent {
     const c = this.camT.getWorldPosition();
     const o = this.laneT.getWorldPosition(); // lane root: translation only
     const view = this.camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1));
+    this.state.hand = this.flow.state.hand; // a plant may have switched hands
     updateState(this.state, { x: c.x - o.x, y: c.y - o.y, z: c.z - o.z }, { x: view.x, y: view.y, z: view.z }, getTime());
+    const step = this.flow.update(this.state);
+    const f = this.flow.state;
+
+    // the deck shows exactly the leave
+    const key = f.leave.join("-");
+    const lane = LaneBuilder.instance;
+    if (lane && lane.isBuilt() && this.pinsShown !== key) {
+      lane.showPins(f.leave);
+      this.pinsShown = key;
+    }
+    const ui = WimUI.instance;
+    if (ui && ui.isBuilt()) {
+      if (step.leaveChanged || ui.litPins().join("-") !== key) ui.setLeave(f.leave, f.leaveName);
+      if (step.justLocked) ui.playTick({ x: this.state.camLocal.x, y: 0, z: this.state.camLocal.z });
+      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT);
+    }
   }
 }

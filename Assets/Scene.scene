@@ -9,6 +9,7 @@
     - !<own> d47b8a63-a1a7-42e3-97ad-abb9cf006fe6
     - !<own> 44c2ac36-6463-4ca5-ba99-b7586744d9be
     - !<own> 1ceb2e7f-5b74-4fe5-8ede-578f666cbb78
+    - !<own> 19e2278f-88cc-46db-89aa-ca61abdb5186
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -38,6 +39,7 @@
   Components:
     - !<own> 00000000-0000-0065-0000-000000000065
     - !<own> e5553c8a-0b7e-4ef4-92d9-3e1318fb82c1
+    - !<own> faf4a8ac-2f3f-42e5-9b20-c4eb31237a56
 - !<Camera/00000000-0000-0065-0000-000000000065>
   PrefabRemaps:
     []
@@ -532,6 +534,21 @@
     []
   Components:
     []
+- !<SceneObject/19e2278f-88cc-46db-89aa-ca61abdb5186>
+  PrefabRemaps:
+    []
+  Name: UI
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8b024d76-fc3c-4f2b-90d6-5b2b79622038
 - !<SceneObject/1ceb2e7f-5b74-4fe5-8ede-578f666cbb78>
   PrefabRemaps:
     []
@@ -1558,6 +1575,23 @@
     - !<own> 1fc7fa3e-6910-4741-b8a7-1b6660a39a9d
   Components:
     - !<own> 28e05826-1521-46fa-a54c-80f2957ec80c
+- !<ScriptComponent/8b024d76-fc3c-4f2b-90d6-5b2b79622038>
+  PrefabRemaps:
+    []
+  Name: WimUI
+  Enabled: true
+  ScriptAsset: !<reference> 5424fa57-c1bd-4070-9ac0-6ad0daccaf11
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      baseMaterial: !<reference.Material> f4485d47-c233-4c13-9dd5-9c3920883191
+      tickTrack: !<reference.AudioTrackAsset> f55f5386-c6e5-45a0-8ba1-daae940aba8b
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/8b877074-7eee-4be1-b669-714f8d5a1da3>
   PrefabRemaps:
     []
@@ -2734,6 +2768,11 @@
     - !<own> a7526b33-fca3-4f28-8e32-b0e9aa13c4b4
   Components:
     []
+- !<AudioListenerComponent/faf4a8ac-2f3f-42e5-9b20-c4eb31237a56>
+  PrefabRemaps:
+    []
+  Name: Audio Listener
+  Enabled: true
 - !<SceneObject/fcc185fc-4e88-4e9e-9c71-40bd83b1b0ed>
   PrefabRemaps:
     []
