@@ -33,6 +33,7 @@ run release_detect     node tests/release_detect.test.mjs
 run release_mutants    node tests/run_release_mutants.mjs
 run spare_roll         node tests/spare_roll.test.mjs
 run reveal_layout      node tests/reveal_layout.test.mjs
+run round_tally        node tests/round_tally.test.mjs
 run ls_tsc_check       node tests/ls_tsc_check.mjs
 run python_reference   bash -c 'cd devpost/spare-reference && python3 -B -m unittest discover -s tests'
 

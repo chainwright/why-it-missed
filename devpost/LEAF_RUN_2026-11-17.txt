@@ -2226,3 +2226,174 @@ I 09:09:21.477 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 09:09:21.477 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [253.633s][s8-reveal-stills] PASSED
 I 09:09:21.486 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s8-reveal-stills completed successfully.
 
+===== session 7: c5-round-card, first run | 2026-11-17 09:15:13 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4660467
+I 09:13:47.397 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:13:47.409 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s0-smoke
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s1-board-placement
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s2-aim
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s3-dwell-timing
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s4-planned-walk
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s5-one-look
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s7-pins
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c1-leave-and-board
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c2-dwell-lock
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c3-release-and-roll
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c4-reveal
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: s8-reveal-stills
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c5-round-card
+I 09:13:47.967 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.203s]Register scenario: c5b-round-two
+I 09:13:48.190 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 14 scenario(s) from preview.
+I 09:13:48.190 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5-round-card
+I 09:13:48.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5-round-card with args: []
+I 09:13:48.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 09:13:56.824 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:14:06.590 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:14:16.346 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:129] [C5] r1 leave 2 AGAIN with C145: label MADE (case MADE), counted false
+I 09:14:26.081 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:14:35.831 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 09:14:45.548 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:14:55.343 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 09:14:55.343 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:45] [C5] planted labels DRIFT, DRIFT, START, MADE, START, DRIFT -> own counts made 1 start 2 aim 0 walk 3 mixed 0 unsure 0
+I 09:14:57.168 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5] card drawn: 14 cells + button, screen box u 0.162..0.834 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.682..0.834; other visuals 0
+I 09:14:57.168 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:53] [C5] card labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] round 1 column [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]); column 2 [ |  |  |  |  |  |  | ]
+I 09:14:58.993 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:66] [C5] after Round 2: phase CHOOSING, round 2 leave 1 rh 3, card up false, rack true, button "Next leave" shown false
+I 09:14:58.993 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:71] [C5] audited 2517 frames (387 in REVEAL, 4 on the card); allow-list failures 0
+I 09:14:58.993 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:73] [C5] checks failed: 0
+I 09:14:58.993 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 70.225s]PASSED: c5-round-card
+I 09:14:58.993 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 70.225s][c5-round-card] PASSED
+I 09:14:59.010 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5-round-card completed successfully.
+
+===== session 7: c5b-round-two, first run | 2026-11-17 09:17:11 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4684340
+I 09:15:16.380 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:15:16.392 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:15:16.926 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.155s]Register scenario: s0-smoke
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s1-board-placement
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s2-aim
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s3-dwell-timing
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s4-planned-walk
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s5-one-look
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s7-pins
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c1-leave-and-board
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c2-dwell-lock
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c3-release-and-roll
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c4-reveal
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: s8-reveal-stills
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c5-round-card
+I 09:15:16.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.157s]Register scenario: c5b-round-two
+I 09:15:17.139 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 14 scenario(s) from preview.
+I 09:15:17.139 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5b-round-two
+I 09:15:17.729 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5b-round-two with args: []
+I 09:15:17.729 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 09:15:25.775 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:15:33.832 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:15:41.891 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:15:49.942 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 09:15:58.024 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:16:06.089 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 09:16:07.897 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:44] [C5b] round 1 card: column 1 [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0], column 2 [ |  |  |  |  |  |  | ], button "Round 2"
+I 09:16:17.690 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 1 (3) case C060: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:16:25.761 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 2 (2) case C036: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:16:33.846 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 3 (9) case C204: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:16:41.934 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 4 (8) case C188: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "Next leave"
+I 09:16:49.984 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 5 (6-10) case C354: CHOOSING>LOCKED>ROLLING>REVEAL, label UNSURE (case UNSURE), counted true, button "Next leave"
+I 09:16:58.066 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 6 (4-7) case C380: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "See round"
+I 09:16:58.067 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:52] [C5b] planted round 1 DRIFT, DRIFT, START, MADE, START, DRIFT; round 2 AIM, AIM, AIM, MIXED:drift+start, UNSURE, MIXED:drift+start
+I 09:16:59.892 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5b] card drawn: 21 cells + button, screen box u 0.074..0.923 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.770..0.923; other visuals 0
+I 09:16:59.892 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:59] [C5b] round 2 card: labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] column 1 [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]) column 2 [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1] (own [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1]); button "Start over"
+I 09:17:01.712 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:79] [C5b] after Start over: phase CHOOSING, round 1 leave 1 rh 10, counts 0/0, card up false
+I 09:17:01.712 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:83] [C5b] audited 4337 frames (665 in REVEAL, 8 on the card); allow-list failures 0
+I 09:17:01.712 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:85] [C5b] checks failed: 0
+I 09:17:01.713 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [103.984s]PASSED: c5b-round-two
+I 09:17:01.713 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [103.984s][c5b-round-two] PASSED
+I 09:17:01.725 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5b-round-two completed successfully.
+
+===== session 7: c5-round-card with the Lens BROKEN ON PURPOSE (the tally counts DRIFT as aim) | 2026-11-17 09:18:58 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4739151
+I 09:17:36.823 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:17:36.834 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s0-smoke
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s1-board-placement
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s2-aim
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s3-dwell-timing
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s4-planned-walk
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s5-one-look
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s7-pins
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c1-leave-and-board
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c2-dwell-lock
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c3-release-and-roll
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c4-reveal
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s8-reveal-stills
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c5-round-card
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: c5b-round-two
+I 09:17:37.149 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.135s]Register scenario: s9-round-stills
+I 09:17:37.350 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 15 scenario(s) from preview.
+I 09:17:37.350 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5-round-card
+I 09:17:37.613 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5-round-card with args: []
+I 09:17:37.613 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 09:17:45.780 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:17:55.530 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:18:05.245 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:129] [C5] r1 leave 2 AGAIN with C145: label MADE (case MADE), counted false
+I 09:18:14.975 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:18:24.709 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 09:18:34.465 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:18:44.200 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 09:18:44.200 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:45] [C5] planted labels DRIFT, DRIFT, START, MADE, START, DRIFT -> own counts made 1 start 2 aim 0 walk 3 mixed 0 unsure 0
+I 09:18:46.045 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5] card drawn: 14 cells + button, screen box u 0.162..0.834 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.682..0.834; other visuals 0
+I 09:18:46.046 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:53] [C5] card labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] round 1 column [Round 1 | 1 of 6 |  | 2 | 3 | 0 | 0 | 0] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]); column 2 [ |  |  |  |  |  |  | ]
+I 09:18:46.046 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:76] [C5] FAIL card: round 1 column = own count of the planted labels Round 1|1 of 6||2|3|0|0|0 vs Round 1|1 of 6||2|0|3|0|0
+I 09:18:46.046 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:76] [C5] FAIL the Lens's tally = own counts
+I 09:18:47.889 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:66] [C5] after Round 2: phase CHOOSING, round 2 leave 1 rh 3, card up false, rack true, button "Next leave" shown false
+I 09:18:47.890 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:71] [C5] audited 2527 frames (388 in REVEAL, 4 on the card); allow-list failures 0
+I 09:18:47.890 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:73] [C5] checks failed: 2
+I 09:18:47.890 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 70.278s]FAILED: c5-round-card - AssertionError: Expected: "0" - Received: "2"
+I 09:18:47.890 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 70.278s][c5-round-card] FAILED - AssertionError: Expected: "0" - Received: "2"
+I 09:18:47.900 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c5-round-card failed.
+
+===== session 7: c5b-round-two with the Lens BROKEN ON PURPOSE (the card after round 2 shows only the round just played) | 2026-11-17 09:21:10 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4784945
+I 09:19:10.617 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:19:10.628 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:19:11.082 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.149s]Register scenario: s0-smoke
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s1-board-placement
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s2-aim
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s3-dwell-timing
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s4-planned-walk
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s5-one-look
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s7-pins
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c1-leave-and-board
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c2-dwell-lock
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c3-release-and-roll
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c4-reveal
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s8-reveal-stills
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c5-round-card
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: c5b-round-two
+I 09:19:11.083 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.150s]Register scenario: s9-round-stills
+I 09:19:11.300 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 15 scenario(s) from preview.
+I 09:19:11.300 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5b-round-two
+I 09:19:11.820 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5b-round-two with args: []
+I 09:19:11.820 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 09:19:19.864 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:19:27.939 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 09:19:36.010 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:19:44.098 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 09:19:52.154 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 09:20:00.235 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 09:20:02.137 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:44] [C5b] round 1 card: column 1 [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0], column 2 [ |  |  |  |  |  |  | ], button "Round 2"
+I 09:20:11.952 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 1 (3) case C060: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:20:20.023 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 2 (2) case C036: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:20:28.088 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 3 (9) case C204: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 09:20:36.155 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 4 (8) case C188: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "Next leave"
+I 09:20:44.199 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 5 (6-10) case C354: CHOOSING>LOCKED>ROLLING>REVEAL, label UNSURE (case UNSURE), counted true, button "Next leave"
+I 09:20:52.262 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 6 (4-7) case C380: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "See round"
+I 09:20:52.262 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:52] [C5b] planted round 1 DRIFT, DRIFT, START, MADE, START, DRIFT; round 2 AIM, AIM, AIM, MIXED:drift+start, UNSURE, MIXED:drift+start
+I 09:20:54.107 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:76] [C5b] FAIL card: 21 cells drawn 14
+I 09:20:54.107 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5b] card drawn: 14 cells + button, screen box u 0.162..0.834 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.682..0.834; other visuals 0
+I 09:20:54.108 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:59] [C5b] round 2 card: labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] column 1 [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]) column 2 [ |  |  |  |  |  |  | ] (own [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1]); button "Start over"
+I 09:20:54.108 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:76] [C5b] FAIL round 2 card: round 1 column = own count of round 1's planted labels Round 2|0 of 6||0|3|0|2|1 vs Round 1|1 of 6||2|0|3|0|0
+I 09:20:54.108 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:76] [C5b] FAIL round 2 card: round 2 column = own count of round 2's planted labels ||||||| vs Round 2|0 of 6||0|3|0|2|1
+I 09:20:55.913 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:79] [C5b] after Start over: phase CHOOSING, round 1 leave 1 rh 10, counts 0/0, card up false
+I 09:20:55.914 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:83] [C5b] audited 4260 frames (643 in REVEAL, 8 on the card); allow-list failures 0
+I 09:20:55.914 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:85] [C5b] checks failed: 3
+I 09:20:55.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [104.094s]FAILED: c5b-round-two - AssertionError: Expected: "0" - Received: "3"
+I 09:20:55.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [104.094s][c5b-round-two] FAILED - AssertionError: Expected: "0" - Received: "3"
+I 09:20:55.926 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c5b-round-two failed.
+

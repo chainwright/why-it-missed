@@ -41,15 +41,19 @@ export interface DriveRun {
   track: { t: number; x: number; z: number }[];
 }
 
-export async function driveCase(a: FrameAudit, id: string, walkThrough: boolean = false, maxS: number = 9): Promise<DriveRun> {
+export async function driveCase(a: FrameAudit, id: string, walkThrough: boolean = false, maxS: number = 9, afterRevealS: number = 1.6): Promise<DriveRun> {
   const h = a.h;
   const flow = h.main.flow;
-  // "deal:start:aim:foul" drives the leave already dealt (flow.deal) with these numbers; otherwise plant case `id`
+  // "deal:start:aim:foul" drives the leave already dealt (flow.deal) with these numbers;
+  // "round:Cxxx" plants case Cxxx on the leave already dealt in the round (flow.plantRoundCase: the roll counts
+  // in the round); otherwise plant case `id` outside the rounds
   let p = null as ReturnType<typeof flow.plantCase>;
   if (id.indexOf("deal:") === 0) {
     const n = id.substring(5).split(":").map(Number);
     p = { hand: flow.state.hand, leave: flow.state.leave.slice(), rhLeave: flow.state.rhLeave.slice(), start: n[0], aim: n[1], foul: n[2],
       expected: "", expectedDrift: 0, reportedMade: null };
+  } else if (id.indexOf("round:") === 0) {
+    p = flow.plantRoundCase(id.substring(6));
   } else {
     p = flow.plantCase(id);
   }
@@ -116,7 +120,7 @@ export async function driveCase(a: FrameAudit, id: string, walkThrough: boolean 
       const bp = lb.ball.getTransform().getLocalPosition();
       run.ball.push({ t: h.state.time, x: bp.x, y: bp.y, z: bp.z });
     }
-    if (f.phase === "REVEAL" && h.state.time - run.revealT > 1.6) break;
+    if (f.phase === "REVEAL" && h.state.time - run.revealT > afterRevealS) break;
     if (walkThrough && t > HOLD_S + WALK_S + 2.0) break;
   }
   run.releases = flow.state.rollCount - rc0;

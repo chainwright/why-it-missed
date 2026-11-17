@@ -20,6 +20,7 @@ import type { RackPose, UiMesh } from "./UiLayout";
 import { rackDots } from "../Spare/SpareRound";
 import type { Hand, V3 } from "../Lane/LaneLayout";
 import { RevealView } from "../Reveal/RevealView";
+import { RoundCardView } from "../Reveal/RoundCardView";
 
 // Fixed copy, in code on purpose (not @input defaults).
 export const LABEL_TEXT = "Stand-in lane. On a real lane, two pinches anchor the real boards.";
@@ -88,6 +89,8 @@ export class WimUI extends BaseScriptComponent {
   rackPlacements = 0;
   /** the reveal (marks, sentence, buttons, made check); session 6 */
   reveal: RevealView | null = null;
+  /** the round card (session 7) */
+  card: RoundCardView | null = null;
 
   private built = false;
   private sizeLogged = false;
@@ -141,6 +144,7 @@ export class WimUI extends BaseScriptComponent {
 
     // the reveal (built once, disabled until a roll ends)
     this.reveal = new RevealView(this.sceneObject, rack, this.baseMaterial, TEXT_SIZE_PER_CAP_CM);
+    this.card = new RoundCardView(this.sceneObject, TEXT_SIZE_PER_CAP_CM);
 
     // readout: flat on the floor, its top toward the pins
     this.readout = this.makeText(this.sceneObject, "Board Readout", READOUT_CAP_CM, TEXT_RGBA, ORDER_READOUT, HorizontalAlignment.Center, VerticalAlignment.Center, 30);
@@ -187,15 +191,17 @@ export class WimUI extends BaseScriptComponent {
 
   /**
    * One frame. `eye` and `yawDeg` lane-local; `laneOrigin` the Lane root's
-   * world position (the root is never rotated); `readoutText` "" = hidden.
+   * world position (the root is never rotated); `readoutText` "" = hidden;
+   * `rackOn` false hides the leave rack (the round card: no leave is up).
    */
-  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, showLabel: boolean, laneOrigin: vec3, camT: Transform): void {
+  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, showLabel: boolean, laneOrigin: vec3, camT: Transform, rackOn: boolean = true): void {
     if (!this.built || !this.rack || !this.readout || !this.label || !this.tag) return;
     const root = this.sceneObject.getTransform();
     root.setWorldRotation(quat.quatIdentity());
     root.setWorldPosition(laneOrigin);
 
     // rack: lazy follow, faces the eye (during the reveal the reveal holds it in the sentence's row)
+    if (this.rack.enabled !== rackOn) this.rack.enabled = rackOn;
     const held = this.reveal !== null && this.reveal.rackHeld;
     if (held) this.rackPose = null; // re-placed on the first frame after the reveal clears
     if (!held && isFinite(eye.x) && rackNeedsReplace(this.rackPose, eye, yawDeg)) {

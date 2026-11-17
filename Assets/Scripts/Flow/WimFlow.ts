@@ -1,5 +1,6 @@
-// The Lens's flow, first states only: CHOOSING (a leave is up, nothing
-// locked) and LOCKED (start and aim held by the dwell lock). Plain module, no
+// The Lens's flow: CHOOSING (a leave is up, nothing locked) -> LOCKED (start
+// and aim held by the dwell lock) -> ROLLING -> REVEAL -> (after the round's
+// sixth leave) ROUND_CARD. Plain module, no
 // Lens API; node tests it (tests/wim_flow.test.mjs). WhyItMissedMain feeds it
 // the per-frame lane state (Lane/LaneState.ts) and draws what it says.
 //
@@ -7,6 +8,13 @@
 // Spare/DwellLock.ts (the 1.0 s rule). Hooks left for later sessions:
 // nextLeave() (the "Next leave" button), again() (the "Again" button) and
 // planted (the plant the demo autopilot and the reveal will read).
+//
+// Rounds (session 7): a round is six leaves (SpareRound ROUND_1, then
+// ROUND_2). Each leave's FIRST roll is counted in `tally` (Flow/RoundTally.ts)
+// when its reveal starts; an "Again" roll is practice and is not counted. On
+// the sixth leave's reveal the "next" button reads "See round" and opens the
+// round card (ROUND_CARD); from the card it reads "Round 2" after round 1 and
+// "Start over" after round 2 (which clears the counts).
 //
 // Nothing here knows the system's boards: the plan (stand / target) is never
 // put in the state, so nothing downstream can draw it before the roll.
@@ -18,11 +26,18 @@ import type { RollResult } from "../Spare/SpareRoll";
 import type { DwellPose } from "../Spare/DwellLock";
 import { ROUNDS, bowlerLeave, leaveName, plantCase as roundPlantCase, plantLeave as roundPlantLeave, rhEquivalent } from "../Spare/SpareRound";
 import type { Plant } from "../Spare/SpareRound";
+import { RoundTally } from "./RoundTally";
 import { HALF_W_CM } from "../Lane/LaneLayout";
 import type { Hand } from "../Lane/LaneLayout";
 import type { WimState } from "../Lane/LaneState";
 
-export type Phase = "CHOOSING" | "LOCKED" | "ROLLING" | "REVEAL";
+export type Phase = "CHOOSING" | "LOCKED" | "ROLLING" | "REVEAL" | "ROUND_CARD";
+
+// The one "next" button's words, fixed in code on purpose.
+export const NEXT_LEAVE_LABEL = "Next leave";
+export const SEE_ROUND_LABEL = "See round";
+export const ROUND_2_LABEL = "Round 2";
+export const START_OVER_LABEL = "Start over";
 
 export interface FlowState {
   phase: Phase;
@@ -59,6 +74,8 @@ export interface FlowState {
   revealTime: number;
   /** releases since start (one per roll) */
   rollCount: number;
+  /** did the roll on show count toward its round? (false: an "Again" roll, or a leave planted outside the rounds) */
+  rollCounted: boolean;
 }
 
 /** Board to the nearest half board, as shown: "31", "29.5". */
@@ -101,6 +118,8 @@ export interface FlowStep {
   justRevealed: boolean;
   /** true when the leave changed this frame (show the new pins) */
   leaveChanged: boolean;
+  /** true on exactly the first frame of ROUND_CARD (the reveal clears, the card shows) */
+  cardOpened: boolean;
 }
 
 export class WimFlow {
@@ -108,6 +127,9 @@ export class WimFlow {
   private lock: DwellLock;
   private release: ReleaseDetect;
   private leaveDirty = true;
+  private cardDirty = false;
+  /** the rounds' counts: each leave's first roll (Flow/RoundTally.ts) */
+  readonly tally: RoundTally = new RoundTally(ROUNDS.length, ROUNDS[0].length);
   /** the roll's result, set at the release (null before). It holds the plan (for the reveal only). */
   roll: RollResult | null = null;
   /** ball offset (boards right of the slide foot) and the declared walk; Setup is a later session */
@@ -122,7 +144,7 @@ export class WimFlow {
     this.state = {
       phase: "CHOOSING", hand: hand, leave: [], rhLeave: [], leaveName: "", round: 1, leaveIndex: 0,
       plantedCase: null, start: NaN, aim: NaN, lockTime: NaN, stillFor: 0, tickCount: 0, readout: "", leavesDealt: 0,
-      foul: NaN, releaseTime: NaN, revealTime: NaN, rollCount: 0,
+      foul: NaN, releaseTime: NaN, revealTime: NaN, rollCount: 0, rollCounted: false,
     };
     this.planted = roundPlantLeave([10], hand);
     this.deal(1, 0);
@@ -134,19 +156,58 @@ export class WimFlow {
     this.setLeave(bowlerLeave(rh, this.state.hand), this.state.hand, round, index, null);
   }
 
-  /** Hook for "Next leave" (later session): the next leave of the round, then round 2. */
+  /** Is the leave on show the last of its round? */
+  lastOfRound(): boolean {
+    const r = this.state.round;
+    return r >= 1 && r <= ROUNDS.length && this.state.leaveIndex === ROUNDS[r - 1].length - 1;
+  }
+
+  /** What the one "next" button says now. */
+  nextLabel(): string {
+    if (this.state.phase === "ROUND_CARD") return this.state.round >= ROUNDS.length ? START_OVER_LABEL : ROUND_2_LABEL;
+    if (this.state.phase === "REVEAL" && this.lastOfRound()) return SEE_ROUND_LABEL;
+    return NEXT_LEAVE_LABEL;
+  }
+
+  /**
+   * The "next" button. On the reveal of a round's last leave: open the round
+   * card. On the card: the first leave of round 2, or (after round 2) start
+   * over. Otherwise the next leave of the round (walking past a round's end
+   * without its card goes on to the next round; past round 2 it starts over).
+   */
   nextLeave(): void {
+    if (this.state.phase === "ROUND_CARD") {
+      if (this.state.round >= ROUNDS.length) this.startOver();
+      else this.deal(this.state.round + 1, 0);
+      return;
+    }
+    if (this.state.phase === "REVEAL" && this.lastOfRound()) {
+      this.state.phase = "ROUND_CARD";
+      this.cardDirty = true;
+      return;
+    }
     let r = this.state.round < 1 ? 1 : this.state.round;
     let i = this.state.leaveIndex + 1;
     if (i >= ROUNDS[r - 1].length) {
       i = 0;
-      r = r >= ROUNDS.length ? 1 : r + 1;
+      if (r >= ROUNDS.length) {
+        this.startOver();
+        return;
+      }
+      r = r + 1;
     }
     this.deal(r, i);
   }
 
-  /** "Again": the same leave, unlocked, back to CHOOSING (the reveal clears). */
+  /** Clear both rounds' counts and deal round 1, leave 1. */
+  startOver(): void {
+    this.tally.reset();
+    this.deal(1, 0);
+  }
+
+  /** "Again": the same leave, unlocked, back to CHOOSING (the reveal clears). Not offered on the round card. */
   again(): void {
+    if (this.state.phase === "ROUND_CARD") return;
     this.unlock();
     this.leaveDirty = true;
   }
@@ -182,19 +243,40 @@ export class WimFlow {
     return p;
   }
 
+  /**
+   * Plant reference case `caseId` on the leave ALREADY DEALT in the round
+   * (same hand, same pins), keeping the round position, so its roll counts in
+   * the round: the demo autopilot and LEAF c5. Null (nothing changes) if there
+   * is no such case or it is for another hand or leave.
+   */
+  plantRoundCase(caseId: string): Plant | null {
+    const p = roundPlantCase(caseId);
+    if (p === null || this.state.round < 1 || p.hand !== this.state.hand) return null;
+    if (p.leave.slice().sort((a, b) => a - b).join("-") !== this.state.leave.join("-")) return null;
+    this.unlock();
+    this.state.plantedCase = caseId;
+    this.planted = p;
+    this.leaveDirty = true;
+    return p;
+  }
+
   /** Feed one frame of lane state. Call once per frame, after updateState. */
   update(s: WimState): FlowStep {
     const leaveChanged = this.leaveDirty;
     this.leaveDirty = false;
+    const cardOpened = this.cardDirty;
+    this.cardDirty = false;
     let justLocked = false;
     let justReleased = false;
     let justRevealed = false;
-    if (this.state.phase === "REVEAL") {
-      // stays until Again / Next leave
+    if (this.state.phase === "REVEAL" || this.state.phase === "ROUND_CARD") {
+      // stays until Again / the next button
     } else if (this.state.phase === "ROLLING") {
       if (s.time - this.state.releaseTime >= ROLL_S + REVEAL_DELAY_S - 1e-6) {
         this.state.phase = "REVEAL";
         this.state.revealTime = s.time;
+        // the round's count: this leave's first roll only (false for an Again roll or a leave outside the rounds)
+        this.state.rollCounted = this.roll !== null && this.tally.record(this.state.round, this.state.leaveIndex, this.roll.label);
         justRevealed = true;
       }
     } else if (this.state.phase === "LOCKED") {
@@ -221,7 +303,7 @@ export class WimFlow {
       }
     }
     this.state.readout = readoutText(this.state.phase, s);
-    return { justLocked: justLocked, justReleased: justReleased, justRevealed: justRevealed, leaveChanged: leaveChanged };
+    return { justLocked: justLocked, justReleased: justReleased, justRevealed: justRevealed, leaveChanged: leaveChanged, cardOpened: cardOpened };
   }
 
   /** Seconds since the release (NaN before). */
@@ -243,6 +325,8 @@ export class WimFlow {
     this.lock.reset();
     this.release.reset();
     this.roll = null;
+    this.cardDirty = false;
+    this.state.rollCounted = false;
     this.state.foul = NaN;
     this.state.releaseTime = NaN;
     this.state.revealTime = NaN;

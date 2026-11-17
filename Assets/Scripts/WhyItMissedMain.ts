@@ -25,6 +25,7 @@ import type { RollResult } from "./Spare/SpareRoll";
 import { BALL_DIAM_CM, GUTTER_W_CM, HALF_W_CM, boardToX } from "./Lane/LaneLayout";
 import { Y_GUTTER } from "./Lane/LaneMeshes";
 import { LANE_MARK_DIM, laneMarkDim } from "./Reveal/RevealLayout";
+import { cardRounds, cardTable, placeCard } from "./Reveal/RoundCardLayout";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -101,7 +102,11 @@ export class WhyItMissedMain extends BaseScriptComponent {
     return { x: boardToX(ballBoardAt(r.laydown, r.aim, d), r.hand), y: rad, z: -d, d: d };
   }
 
-  /** The "Next leave" button: the next leave of the round. */
+  /**
+   * The "next" button: the next leave of the round; on the round's sixth
+   * reveal it opens the round card; on the card it goes on to round 2 or
+   * starts over (the flow decides: Flow/WimFlow.ts nextLeave).
+   */
   nextLeave(): void {
     this.showStandInLabel = false;
     this.flow.nextLeave();
@@ -144,6 +149,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
         lane.setBall(false);
       }
       if (ui && ui.reveal) ui.reveal.clear();
+      if (ui && ui.card) ui.card.hide();
     }
     // the lane's own dots and arrows dim while reveal marks are up (never for a make), full colour otherwise
     if (lane && lane.isBuilt()) {
@@ -172,13 +178,24 @@ export class WhyItMissedMain extends BaseScriptComponent {
         console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"`);
       }
       if (f.phase === "REVEAL" && ui.reveal) ui.reveal.update(this.flow.revealAge(this.state.time));
+      // the round card: the reveal clears, the table stands in the sentence's place, the one button beside it
+      if (step.cardOpened && ui.reveal && ui.card) {
+        ui.reveal.clear();
+        const rounds = cardRounds(f.round);
+        const table = cardTable(this.flow.tally, rounds);
+        ui.card.show(table, placeCard(this.state.camLocal, this.state.yawDeg, rounds.length), this.state.camLocal);
+        const bp = ui.card.buttonPlace();
+        if (bp) ui.reveal.showNextAlone(bp.pos, bp.rot);
+        console.log(`[WhyItMissedMain] ROUND CARD after round ${f.round}: ` + table.rows.filter((r) => r.label !== "" && r.cells[0] !== "").map((r) => `${r.label} ${r.cells.join(" / ")}`).join("; "));
+      }
+      if (ui.reveal) ui.reveal.setNextLabel(this.flow.nextLabel());
       if (step.leaveChanged || ui.litPins().join("-") !== key) ui.setLeave(f.leave, f.leaveName);
       if (step.justLocked) {
         ui.playTick({ x: this.state.camLocal.x, y: 0, z: this.state.camLocal.z });
         // log only (nothing is drawn at the lock)
         console.log(`[WhyItMissedMain] LOCKED t ${f.lockTime.toFixed(3)} start ${f.start.toFixed(3)} aim ${f.aim.toFixed(3)} (${f.hand}, ${f.leaveName})`);
       }
-      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT);
+      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD");
     }
   }
 }

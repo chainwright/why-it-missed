@@ -16,11 +16,12 @@ import { bracketMesh, checkMesh, ovalMesh, ringOvalMesh, stripMesh, tickMesh } f
 import type { MeshData } from "../Lane/LaneMeshes";
 import type { RollResult } from "../Spare/SpareRoll";
 import type { V3 } from "../Lane/LaneLayout";
+import { NEXT_LEAVE_LABEL } from "../Flow/WimFlow";
 import { Button } from "SpectaclesUIKit.lspkg/Scripts/Components/Button/Button";
 
 // Fixed copy, in code on purpose.
 export const AGAIN_LABEL = "Again";
-export const NEXT_LABEL = "Next leave";
+export const NEXT_LABEL = NEXT_LEAVE_LABEL;
 export const AGAIN_BUTTON_NAME = "Again Button";
 export const NEXT_BUTTON_NAME = "Next Leave Button";
 
@@ -55,6 +56,10 @@ export class RevealView {
   readonly check: SceneObject;
   readonly againObj: SceneObject;
   readonly nextObj: SceneObject;
+  /** the "next" button's own label (the flow words it: Next leave / See round / Round 2 / Start over) */
+  readonly nextText: Text;
+  /** true while the round card holds the "next" button alone (no Again, no reveal) */
+  cardMode = false;
   marks: MarkView[] = [];
   /** the result on show (null = none) */
   result: RollResult | null = null;
@@ -121,11 +126,13 @@ export class RevealView {
     this.againObj = this.makeButton(uiRoot, AGAIN_BUTTON_NAME, AGAIN_LABEL, () => {
       this.againPresses++;
       if (this.onAgain) this.onAgain();
-    });
-    this.nextObj = this.makeButton(uiRoot, NEXT_BUTTON_NAME, NEXT_LABEL, () => {
+    }).obj;
+    const nb = this.makeButton(uiRoot, NEXT_BUTTON_NAME, NEXT_LABEL, () => {
       this.nextPresses++;
       if (this.onNext) this.onNext();
     });
+    this.nextObj = nb.obj;
+    this.nextText = nb.label;
     this.root.enabled = false;
   }
 
@@ -159,8 +166,23 @@ export class RevealView {
     this.rackHeld = true;
   }
 
+  /** Word the "next" button (the flow decides: Next leave / See round / Round 2 / Start over). */
+  setNextLabel(text: string): void {
+    if (this.nextText.text !== text) this.nextText.text = text;
+  }
+
+  /** The round card: the "next" button alone, at lane-local `pos` facing `rot` (no Again, no reveal). */
+  showNextAlone(pos: vec3, rot: quat): void {
+    this.cardMode = true;
+    const t = this.nextObj.getTransform();
+    t.setLocalPosition(pos);
+    t.setLocalRotation(rot);
+    this.showButtons(true);
+  }
+
   /** Clear everything (Again / Next leave / a new leave). WimUI re-places the rack when rackHeld drops. */
   clear(): void {
+    this.cardMode = false;
     if (this.rackHeld) {
       this.rack.getTransform().setLocalScale(vec3.one());
       this.rackHeld = false;
@@ -259,7 +281,7 @@ export class RevealView {
     return { mark: m, obj: o, rmv: rmv, mat: mat, base: base };
   }
 
-  private makeButton(parent: SceneObject, name: string, label: string, onPress: () => void): SceneObject {
+  private makeButton(parent: SceneObject, name: string, label: string, onPress: () => void): { obj: SceneObject; label: Text } {
     const o = this.child(parent, name);
     const b = o.createComponent(Button.getTypeName()) as Button;
     b.setVariant({ theme: "SnapOS3", shape: "Rectangle", style: "Prism" });
@@ -279,9 +301,9 @@ export class RevealView {
     t.setRenderOrder(ORDER_SENTENCE + 2);
     b.onInitialized.add(() => {
       this.buttonsReady++;
-      o.enabled = this.buttonsWanted;
+      o.enabled = this.buttonsWanted && !(this.cardMode && name === AGAIN_BUTTON_NAME);
     });
-    return o;
+    return { obj: o, label: t };
   }
 
   private placeInBlock(o: SceneObject, x: number, y: number): void {
@@ -297,7 +319,8 @@ export class RevealView {
   private showButtons(on: boolean): void {
     this.buttonsWanted = on;
     if (this.buttonsReady >= 2) {
-      if (this.againObj.enabled !== on) this.againObj.enabled = on;
+      const againOn = on && !this.cardMode;
+      if (this.againObj.enabled !== againOn) this.againObj.enabled = againOn;
       if (this.nextObj.enabled !== on) this.nextObj.enabled = on;
     }
   }

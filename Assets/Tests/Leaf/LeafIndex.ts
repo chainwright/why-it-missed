@@ -13,6 +13,9 @@ import { C2DwellLock } from "./C2DwellLock";
 import { C3ReleaseAndRoll } from "./C3ReleaseAndRoll";
 import { C4Reveal } from "./C4Reveal";
 import { S8RevealStills } from "./S8RevealStills";
+import { C5RoundCard } from "./C5RoundCard";
+import { C5bRoundTwo } from "./C5bRoundTwo";
+import { S9RoundStills } from "./S9RoundStills";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -30,5 +33,8 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "c3-release-and-roll", typename: C3ReleaseAndRoll.getTypeName() },
     { id: "c4-reveal", typename: C4Reveal.getTypeName() },
     { id: "s8-reveal-stills", typename: S8RevealStills.getTypeName() },
+    { id: "c5-round-card", typename: C5RoundCard.getTypeName() },
+    { id: "c5b-round-two", typename: C5bRoundTwo.getTypeName() },
+    { id: "s9-round-stills", typename: S9RoundStills.getTypeName() },
   ];
 }

@@ -138,6 +138,8 @@ export class FrameAudit {
   stats: AuditStats = { frames: 0, failures: [] };
   /** session 6: frames seen in REVEAL (not allow-listed: the reveal is checked by c4 itself) */
   revealFrames = 0;
+  /** session 7: frames seen on the round card (not allow-listed here: c5 checks what is drawn itself) */
+  cardFrames = 0;
   each: (() => void) | null = null;
 
   constructor(h: Head) {
@@ -163,6 +165,11 @@ export class FrameAudit {
     const f = this.h.main.flow.state;
     if (f.phase === "REVEAL") {
       this.revealFrames++;
+      if (this.each) this.each();
+      return;
+    }
+    if (f.phase === "ROUND_CARD") {
+      this.cardFrames++;
       if (this.each) this.each();
       return;
     }
