@@ -22,6 +22,22 @@
 // - Again and Next leave pinched with real SIK pinches (LeafHandInteractor):
 //   Again -> CHOOSING, same leave, marks gone; Next leave (on a dealt leave of
 //   round 1) -> the next leave of the round, marks gone.
+// Session 7 (readability fixes from the day-3 stills), each numeric:
+// - the lane's own dots and arrows dim while marks are up: the "Lane/Marks"
+//   material's luminance during the reveal <= 0.55 of its luminance before,
+//   every amber mark >= 0.3 brighter than it and every green mark >= 0.08
+//   (own luminance formula); unchanged for a make; full again after Again;
+// - the target ring reads outside the aim dot: its inner edge (read from the
+//   ring mesh's vertices) is >= 0.5 board outside the dot's edge across the
+//   lane and >= 1 board along it, its line is >= 0.5 board, and it is drawn
+//   after the dot (render order);
+// - the stalk is as tall as the text it carries (within 0.3 cm of the text's
+//   measured height) and absent for "Made.";
+// - the row sits inside the frame with margin: rack's left edge at u >= 0.04,
+//   the buttons' right edge at u <= 0.96; the one-time label is not drawn
+//   while the reveal holds the rack;
+// - the text block is no taller than its band (it steps the cap down for a
+//   long sentence, measured on THAT sentence) and "Made." is at 4 cm.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { LeafHandInteractor } from "Leaf.lspkg/Interactors/interactor/LeafTwoHandInteractor";
@@ -63,9 +79,12 @@ export class C4Reveal extends Scenario {
     };
     // per-frame sampling of the marks during REVEAL
     let seen: { [n: string]: MarkSeen } = {};
+    // ages of the REVEAL frames seen, in order (the first is the reveal's own frame, age 0)
+    let ages: number[] = [];
     a.each = (): void => {
       if (flow.state.phase !== "REVEAL") return;
       const age = flow.revealAge(h.state.time);
+      if (ages.length < 4) ages.push(age);
       for (const v of view.marks) {
         const s = seen[v.mark.name] || (seen[v.mark.name] = { firstOn: NaN, maxScale: 0, minScale: 99, maxBright: 0, minBright: 9 });
         if (v.obj.enabled && isNaN(s.firstOn)) s.firstOn = age;
@@ -81,9 +100,21 @@ export class C4Reveal extends Scenario {
       }
     };
     const inFrame = (x: number, y: number, z: number): boolean => h.screen(x, y, z).inside;
+    // session 7: the lane's own marks (dots, arrows), read from the drawn object's material
+    const lum = (c: vec4): number => 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+    let laneMarks: RenderMeshVisual | null = null;
+    for (let i = 0; i < h.main.laneRoot.getChildrenCount(); i++) {
+      const o = h.main.laneRoot.getChild(i);
+      if (o.name === "Marks") laneMarks = o.getComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+    }
+    const laneLum = (): number => (laneMarks ? lum(laneMarks.mainMaterial.mainPass.baseColor as vec4) : NaN);
+    const laneFull = laneLum();
+    print(`[C4] lane marks luminance before any reveal ${fmt(laneFull, 3)}`);
+    check("lane marks found, full colour before the reveal", laneFull > 0.8, fmt(laneFull, 3));
     try {
       for (const id of IDS) {
         seen = {};
+        ages = [];
         const r: DriveRun = await driveCase(a, id);
         const row = CASES.filter((c) => c[0] === id)[0];
         const hand = r.hand as HandK;
@@ -147,7 +178,9 @@ export class C4Reveal extends Scenario {
           }
           const on = (n: string): number => (seen[n] ? seen[n].firstOn : NaN);
           print(`[C4] ${id} bloom: strip ${fmt(on("Start Strip"), 3)} tick ${fmt(on("Plan Tick"), 3)} bracket ${fmt(on("Walk Bracket"), 3)} dot ${fmt(on("Aim Dot"), 3)} ring ${fmt(on("Target Ring"), 3)} s; glow ${Object.keys(seen).map((n) => n + " " + fmt(seen[n].maxScale, 3)).join(", ")}`);
-          check(`${id} bloom order`, on("Start Strip") < 0.1 && on("Walk Bracket") >= 0.3 - 0.06 && on("Walk Bracket") < 0.4 && on("Aim Dot") >= 0.6 - 0.06 && on("Aim Dot") < 0.7);
+          // the start marks are on by the first frame after the reveal's own (session 7: one 150 ms preview frame
+          // put that frame at 0.175 s and failed the old "< 0.1 s" form of this check, with the Lens correct)
+          check(`${id} bloom order`, on("Start Strip") <= Math.max(ages.length > 1 ? ages[1] : 0, 0.1) + 1e-6 && on("Start Strip") < 0.3 && on("Walk Bracket") >= 0.3 - 0.06 && on("Walk Bracket") < 0.4 && on("Aim Dot") >= 0.6 - 0.06 && on("Aim Dot") < 0.7);
           // marks inside the frame
           for (const v of view.marks) {
             const p = v.obj.getTransform().getLocalPosition();
@@ -189,6 +222,54 @@ export class C4Reveal extends Scenario {
         check(`${id} rack in frame`, rackR[0] >= 0 && rackR[1] >= 0 && rackR[2] <= 1 && rackR[3] <= 1 && (ui.rack as SceneObject).isEnabledInHierarchy);
         check(`${id} rack / text / buttons do not overlap`, apart(rackR, textR) && apart(rackR, aR) && apart(rackR, nR) && apart(textR, aR) && apart(textR, nR) && apart(aR, nR));
         check(`${id} buttons shown and in frame`, bIn(view.againObj) && bIn(view.nextObj));
+
+        // ---- session 7: the text block stays inside its band (the fit must measure THIS sentence, not the one before)
+        const maxH = view.pose ? view.pose.maxHeightCm : NaN;
+        check(`${id} text block inside its band`, mx.y - mn.y <= maxH + 0.3, `${fmt(mx.y - mn.y, 2)} vs band ${fmt(maxH, 2)} cm`);
+        check(`${id} cap 4 cm unless the block would not fit`, view.capCm >= 4 - 1e-6 || dg.label.indexOf("MIXED") === 0 || dg.label === "UNSURE", fmt(view.capCm, 2));
+        check(`${id} cap never under 2.6 cm`, view.capCm >= 2.6 - 1e-6, fmt(view.capCm, 2));
+        // ---- session 7: readability
+        const ll = laneLum();
+        const labelOn = (ui.label as Text).getSceneObject().isEnabledInHierarchy;
+        const edgeL = rackR[0], edgeR = Math.max(aR[2], nR[2]);
+        check(`${id} row margin: rack u0 >= 0.04, buttons u1 <= 0.96`, edgeL >= 0.04 && edgeR <= 0.96, `${fmt(edgeL, 3)} ${fmt(edgeR, 3)}`);
+        check(`${id} one-time label not drawn during the reveal`, !labelOn);
+        const srmv = view.stalk.getComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+        const stalkH = (srmv.mesh.aabbMax.y - srmv.mesh.aabbMin.y) * view.stalk.getTransform().getLocalScale().y;
+        const textH = mx.y - mn.y;
+        if (dg.label === "MADE") {
+          check(`${id} MADE: no stalk`, !view.stalk.isEnabledInHierarchy);
+          check(`${id} MADE: lane marks not dimmed`, Math.abs(ll - laneFull) < 1e-4, fmt(ll, 3));
+          print(`[C4] ${id} s7: lane marks ${fmt(ll, 3)} (full ${fmt(laneFull, 3)}); stalk on ${view.stalk.isEnabledInHierarchy}; row u ${fmt(edgeL, 3)}..${fmt(edgeR, 3)}; label drawn ${labelOn}`);
+        } else {
+          check(`${id} stalk as tall as the text`, view.stalk.isEnabledInHierarchy && Math.abs(stalkH - textH) <= 0.3, `${fmt(stalkH, 2)} vs ${fmt(textH, 2)}`);
+          check(`${id} lane marks dimmed to <= 0.55 of full`, ll <= 0.55 * laneFull, `${fmt(ll, 3)} vs ${fmt(laneFull, 3)}`);
+          let minAmber = 9, minGreen = 9;
+          for (const v of view.marks) {
+            const base = seen[v.mark.name] ? seen[v.mark.name].minBright : NaN;
+            const c = v.rmv.mainMaterial.mainPass.baseColor as vec4;
+            if (c.r > c.g) minAmber = Math.min(minAmber, base); else minGreen = Math.min(minGreen, base);
+          }
+          check(`${id} amber marks >= 0.3 brighter than the lane's marks`, minAmber === 9 || minAmber - ll >= 0.3, fmt(minAmber - ll, 3));
+          check(`${id} green marks >= 0.08 brighter than the lane's marks`, minGreen === 9 || minGreen - ll >= 0.08, fmt(minGreen - ll, 3));
+          // the ring against the dot, from the meshes
+          const ringV = view.marks.filter((m) => m.mark.name === "Target Ring")[0];
+          const dotV = view.marks.filter((m) => m.mark.name === "Aim Dot")[0];
+          const pos = ringV.rmv.mesh.extractVerticesForAttribute("position");
+          let innerX = 1e9, innerZ = 1e9;
+          for (let i = 0; i + 2 < pos.length; i += 3) {
+            if (Math.abs(pos[i + 2]) < 1e-3) innerX = Math.min(innerX, Math.abs(pos[i]));
+            if (Math.abs(pos[i]) < 1e-3) innerZ = Math.min(innerZ, Math.abs(pos[i + 2]));
+          }
+          const outerX = ringV.rmv.mesh.aabbMax.x, dotX = dotV.rmv.mesh.aabbMax.x, dotZ = dotV.rmv.mesh.aabbMax.z;
+          const gapX = (innerX - dotX) / BOARD_CM, gapZ = (innerZ - dotZ) / BOARD_CM, line = (outerX - innerX) / BOARD_CM;
+          const oR = ringV.rmv.getRenderOrder(), oD = dotV.rmv.getRenderOrder();
+          check(`${id} ring gap across >= 0.5 board`, gapX >= 0.5, fmt(gapX, 3));
+          check(`${id} ring gap along >= 1 board`, gapZ >= 1, fmt(gapZ, 3));
+          check(`${id} ring line >= 0.5 board`, line >= 0.5, fmt(line, 3));
+          check(`${id} ring drawn after the dot`, oR > oD, `${oR} vs ${oD}`);
+          print(`[C4] ${id} s7: lane marks ${fmt(ll, 3)} (full ${fmt(laneFull, 3)}), amber - lane ${minAmber === 9 ? "n/a" : fmt(minAmber - ll, 3)}, green - lane ${minGreen === 9 ? "n/a" : fmt(minGreen - ll, 3)}; ring gap ${fmt(gapX, 2)} / ${fmt(gapZ, 2)} boards, line ${fmt(line, 2)}, order ring ${oR} dot ${oD}; stalk ${fmt(stalkH, 2)} cm vs text ${fmt(textH, 2)} cm; row u ${fmt(edgeL, 3)}..${fmt(edgeR, 3)}; label drawn ${labelOn}`);
+        }
       }
 
       // ---- Again, with a real SIK pinch
@@ -200,6 +281,7 @@ export class C4Reveal extends Scenario {
         for (let i = 0; i < 3; i++) await nextFrame();
         print(`[C4] Again pinched: presses ${n0} -> ${view.againPresses}, phase ${flow.state.phase}, leave ${flow.state.leave.join("-")} (was ${leave0}), marks ${view.marks.length}, reveal up ${view.root.enabled}, buttons ${view.againObj.enabled}/${view.nextObj.enabled}`);
         check("Again: one press", view.againPresses === n0 + 1);
+        check("Again: lane marks back to full colour", Math.abs(laneLum() - laneFull) < 1e-4, fmt(laneLum(), 3));
         check("Again: CHOOSING, same leave, cleared", flow.state.phase === "CHOOSING" && flow.state.leave.join("-") === leave0 && view.marks.length === 0 && !view.root.enabled && !view.againObj.enabled);
       }
       // ---- Next leave, on a dealt leave of round 1 (the 6 pin), with a real SIK pinch

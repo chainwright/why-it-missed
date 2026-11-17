@@ -24,6 +24,7 @@ import { PIN_FALL_S, ROLL_S, ballBoardAt, ballDistanceAt } from "./Spare/SpareRo
 import type { RollResult } from "./Spare/SpareRoll";
 import { BALL_DIAM_CM, GUTTER_W_CM, HALF_W_CM, boardToX } from "./Lane/LaneLayout";
 import { Y_GUTTER } from "./Lane/LaneMeshes";
+import { LANE_MARK_DIM, laneMarkDim } from "./Reveal/RevealLayout";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -143,6 +144,11 @@ export class WhyItMissedMain extends BaseScriptComponent {
         lane.setBall(false);
       }
       if (ui && ui.reveal) ui.reveal.clear();
+    }
+    // the lane's own dots and arrows dim while reveal marks are up (never for a make), full colour otherwise
+    if (lane && lane.isBuilt()) {
+      const up = f.phase === "REVEAL" && this.flow.roll !== null;
+      lane.setMarksDim(up && this.flow.roll ? laneMarkDim(this.flow.roll.label, this.flow.revealAge(this.state.time)) : 0, LANE_MARK_DIM);
     }
     // the roll: the ball along the port's path, touched pins tip over when it reaches them
     const roll = this.flow.roll;

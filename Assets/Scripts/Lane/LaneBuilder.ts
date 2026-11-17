@@ -48,6 +48,9 @@ export class LaneBuilder extends BaseScriptComponent {
   ball: SceneObject | null = null;
   /** per pin 1..10: 0 = upright .. 1 = lying (index 0 unused) */
   pinFall: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  /** 0 = the lane's dots and arrows at full colour .. 1 = fully dimmed (while reveal marks are up) */
+  marksDim = 0;
+  private marksMat: Material | null = null;
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.build());
@@ -116,7 +119,7 @@ export class LaneBuilder extends BaseScriptComponent {
     this.addPart("Wood", woodMesh(), WOOD_RGBA, ORDER_WOOD, false);
     this.addPart("BoardLines", boardLineMesh(), BOARD_LINE_RGBA, ORDER_BOARD_LINES, true);
     this.addPart("FoulLine", foulLineMesh(), FOUL_RGBA, ORDER_FOUL, true);
-    this.addPart("Marks", marksMesh(), MARK_RGBA, ORDER_MARKS, true);
+    this.marksMat = this.addPart("Marks", marksMesh(), MARK_RGBA, ORDER_MARKS, true);
 
     const pinRender = this.makeMesh(pinMesh());
     const pinMat = this.makeMaterial(PIN_RGBA, false);
@@ -147,13 +150,27 @@ export class LaneBuilder extends BaseScriptComponent {
     console.log("[LaneBuilder] lane built: wood, gutters, board lines, foul line, dots, arrows, 10 pins");
   }
 
-  private addPart(name: string, data: MeshData, rgba: number[], order: number, overlay: boolean): void {
+  /**
+   * Dim the lane's own dots and arrows: k = 0 full colour .. 1 = `to` of it
+   * (the reveal: Reveal/RevealLayout.ts LANE_MARK_DIM). Colour only; nothing moves.
+   */
+  setMarksDim(k: number, to: number): void {
+    const kk = Math.min(Math.max(k, 0), 1);
+    if (!this.marksMat || kk === this.marksDim) return;
+    this.marksDim = kk;
+    const f = 1 - (1 - to) * kk;
+    this.marksMat.mainPass.baseColor = new vec4(MARK_RGBA[0] * f, MARK_RGBA[1] * f, MARK_RGBA[2] * f, MARK_RGBA[3]);
+  }
+
+  private addPart(name: string, data: MeshData, rgba: number[], order: number, overlay: boolean): Material {
     const o = global.scene.createSceneObject(name);
     o.setParent(this.sceneObject);
     const rmv = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
     rmv.mesh = this.makeMesh(data);
-    rmv.mainMaterial = this.makeMaterial(rgba, overlay);
+    const mat = this.makeMaterial(rgba, overlay);
+    rmv.mainMaterial = mat;
     rmv.setRenderOrder(order);
+    return mat;
   }
 
   private makeMaterial(rgba: number[], overlay: boolean): Material {

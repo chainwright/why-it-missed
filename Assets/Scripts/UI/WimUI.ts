@@ -207,8 +207,10 @@ export class WimUI extends BaseScriptComponent {
       const toEye = new vec3(r.eye.x - r.pos.x, r.eye.y - r.pos.y, r.eye.z - r.pos.z).normalize();
       rt.setLocalRotation(quat.lookAt(toEye, vec3.up()));
     }
+    // the one-time label is dropped while the reveal holds the rack at 0.6 scale (0.6 cm caps do not read)
     const lo = this.label.getSceneObject();
-    if (lo.enabled !== showLabel) lo.enabled = showLabel;
+    const labelOn = showLabel && !held;
+    if (lo.enabled !== labelOn) lo.enabled = labelOn;
 
     // readout
     const ro = this.readout.getSceneObject();

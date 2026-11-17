@@ -10,7 +10,7 @@
 // stalk and buttons above the rack (20..22).
 
 import { BLOOM_S, BUTTON_GAP_CM, BUTTON_H_CM, BUTTON_W_CM, BUTTONS_SIDE_GAP_CM, GLOW_AT_S, GLOW_MIX, GLOW_SCALE, GREEN_RGBA,
-  AMBER_RGBA, revealRackLocal, SENTENCE_CAP_CM, SENTENCE_MIN_CAP_CM, SENTENCE_WRAP_CM, bloom, glowPulse, placeSentence, revealMarks } from "./RevealLayout";
+  AMBER_RGBA, MADE_CHECK_SIZE_CM, MADE_CHECK_X_CM, MADE_CHECK_Y_CM, revealRackLocal, stalkHeight, SENTENCE_CAP_CM, SENTENCE_MIN_CAP_CM, SENTENCE_WRAP_CM, bloom, glowPulse, placeSentence, revealMarks } from "./RevealLayout";
 import type { Mark, SentencePose } from "./RevealLayout";
 import { bracketMesh, checkMesh, ovalMesh, ringOvalMesh, stripMesh, tickMesh } from "./RevealMeshes";
 import type { MeshData } from "../Lane/LaneMeshes";
@@ -28,8 +28,12 @@ const TEXT_RGBA = [0.95, 0.95, 0.9, 1];
 const STALK_RGBA = [0.55, 0.55, 0.52, 1];
 const CHECK_RGBA = [0.45, 1.0, 0.5, 1];
 const Y_MARK = 0.15; // above the lane's own marks (0.1)
+const FIT_WAIT_FRAMES = 2;
+const STALK_W_CM = 0.5;
+const STALK_GAP_CM = 0.9; // stalk -> text
 
-const ORDER: { [k: string]: number } = { ring: 5, tick: 5, strip: 6, bracket: 6, dot: 7 };
+// the ring is drawn after the dot (it sits outside it with a gap; it must never hide under it)
+const ORDER: { [k: string]: number } = { tick: 5, strip: 6, bracket: 6, dot: 7, ring: 8 };
 const ORDER_SENTENCE = 23;
 const ORDER_STALK = 22;
 const ORDER_CHECK = 24;
@@ -59,6 +63,8 @@ export class RevealView {
   capCm = SENTENCE_CAP_CM;
   sentenceShown = false;
   fitDone = false;
+  /** the stalk's height as drawn (cm): the text block's height; 0 = no stalk ("Made.") */
+  stalkCm = 0;
   /** button presses seen (for LEAF) */
   againPresses = 0;
   nextPresses = 0;
@@ -71,6 +77,8 @@ export class RevealView {
   private base: Material;
   private textSizePerCm: number;
   private buttonsReady = 0;
+  /** frames to wait after a text / size change before its bounds are read */
+  private fitWait = 0;
   private buttonsWanted = false;
 
   constructor(uiRoot: SceneObject, rack: SceneObject, base: Material, textSizePerCm: number) {
@@ -92,12 +100,19 @@ export class RevealView {
     const srmv = this.stalk.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
     srmv.mainMaterial = this.material(STALK_RGBA);
     srmv.setRenderOrder(ORDER_STALK);
+    // a unit-height bar at the block's left edge, hanging from the text's top; scaled (y) to the text it carries
+    const sm: MeshData = { verts: [], indices: [] };
+    const sx0 = -SENTENCE_WRAP_CM / 2 - STALK_GAP_CM - STALK_W_CM;
+    sm.verts.push(sx0, 0, 0, 0, 0, 1, 0, 0, sx0 + STALK_W_CM, 0, 0, 0, 0, 1, 1, 0, sx0 + STALK_W_CM, -1, 0, 0, 0, 1, 1, 1, sx0, -1, 0, 0, 0, 1, 0, 1);
+    sm.indices.push(0, 2, 1, 0, 3, 2);
+    srmv.mesh = this.mesh(sm);
+    this.stalk.enabled = false;
 
     // the green check on the rack (top right of the dots)
     this.check = this.child(rack, "Made Check");
-    this.check.getTransform().setLocalPosition(new vec3(12.5, 7.5, 0.1));
+    this.check.getTransform().setLocalPosition(new vec3(MADE_CHECK_X_CM, MADE_CHECK_Y_CM, 0.1));
     const crmv = this.check.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
-    crmv.mesh = this.mesh(checkMesh(4.5));
+    crmv.mesh = this.mesh(checkMesh(MADE_CHECK_SIZE_CM));
     crmv.mainMaterial = this.material(CHECK_RGBA);
     crmv.setRenderOrder(ORDER_CHECK);
     this.check.enabled = false;
@@ -166,7 +181,10 @@ export class RevealView {
     if (!r) return;
     const made = r.label === "MADE";
     // fit the sentence into its band (one step per frame) before it shows
-    if (!this.fitDone && this.pose) {
+    // (the Text's bounds still describe the PREVIOUS text / size on the frame after a change: session 7
+    // found "Made." at 3.8 cm after a long sentence and a 6-line sentence left unfitted; so wait FIT_WAIT_FRAMES)
+    if (this.fitWait > 0) this.fitWait--;
+    else if (!this.fitDone && this.pose) {
       const mn = this.sentence.localAabbMin(), mx = this.sentence.localAabbMax();
       const h = mx.y - mn.y;
       if (mx.y >= mn.y && h > 0) {
@@ -182,6 +200,11 @@ export class RevealView {
     if (!this.sentenceShown && age >= showAt && (this.fitDone || age >= showAt + 0.5)) {
       this.sentenceShown = true;
       this.setSentenceAlpha(1);
+      // the stalk: as tall as the text it carries; none for "Made."
+      const mn = this.sentence.localAabbMin(), mx = this.sentence.localAabbMax();
+      this.stalkCm = stalkHeight(r.label, mx.y - mn.y);
+      this.stalk.getTransform().setLocalScale(new vec3(1, Math.max(this.stalkCm, 0.001), 1));
+      this.stalk.enabled = this.stalkCm > 0;
       this.showButtons(true);
       if (made) this.check.enabled = true;
     }
@@ -208,17 +231,12 @@ export class RevealView {
     t.size = this.capCm * this.textSizePerCm;
     t.layoutRect = Rect.create(-SENTENCE_WRAP_CM / 2, SENTENCE_WRAP_CM / 2, -maxH, 0);
     t.text = text;
-    // the stalk: a thin bar at the block's left edge, as tall as the band
-    const m: MeshData = { verts: [], indices: [] };
-    const x0 = -SENTENCE_WRAP_CM / 2 - 1.4, w = 0.5;
-    m.verts.push(x0, 0, 0, 0, 0, 1, 0, 0, x0 + w, 0, 0, 0, 0, 1, 1, 0, x0 + w, -maxH, 0, 0, 0, 1, 1, 1, x0, -maxH, 0, 0, 0, 1, 0, 1);
-    m.indices.push(0, 2, 1, 0, 3, 2);
-    (this.stalk.getComponent("Component.RenderMeshVisual") as RenderMeshVisual).mesh = this.mesh(m);
+    this.fitWait = FIT_WAIT_FRAMES;
   }
 
   private setSentenceAlpha(a: number): void {
     this.sentence.textFill.color = new vec4(TEXT_RGBA[0], TEXT_RGBA[1], TEXT_RGBA[2], a);
-    this.stalk.enabled = a > 0;
+    if (!(a > 0)) this.stalk.enabled = false;
   }
 
   private makeMark(m: Mark): MarkView {

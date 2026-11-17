@@ -17,9 +17,19 @@
 //           wide, centred on the foul board).
 //   aim     "Aim Dot" a filled oval at the arrows (457.2 cm) on the locked aim
 //           board, and "Target Ring", a hollow oval on the system's target.
-//           Both 3 boards across and stretched along the lane (the floor is
-//           seen at about 18 deg from the foul line, so 3 x 3 boards would
+//           The dot is 3 boards across and stretched along the lane (the floor
+//           is seen at about 18 deg from the foul line, so 3 x 3 boards would
 //           read as a sliver: session 4 measured a 1-board dot at 13 x 4 px).
+//           The ring is 5.6 boards across with a 0.6-board line, so its inner
+//           edge is 0.7 board outside the dot all round (0.43 at the glow's
+//           peak) and it is drawn AFTER the dot: session 6's ring (inner edge
+//           0.05 board from the dot, drawn under it) read as one oval with the
+//           dot when the aim was on target.
+// The lane's own dots and arrows dim to LANE_MARK_DIM of their colour while
+// marks are up (not for a make): session 6 measured amber marks at grey 227
+// against lane dots 226 and arrows 224, i.e. told apart by shape and place
+// only. Dimmed, the lane's marks stay visible (they are the reference the
+// boards are counted from) but sit well under every reveal mark.
 // Colour per PART: green when that part's error is under 1 board, amber at 1
 // board or more; the part's two marks share it, the shapes differ (strip /
 // tick / bracket / dot / ring). Greyscale: amber is BRIGHT, green is DIM
@@ -47,8 +57,8 @@ export const BRACKET_LEG_CM = 9; // legs point back toward the bowler
 export const BRACKET_LEG_W_CM = 0.9;
 export const DOT_W_BOARDS = 3; // aim dot / ring across the lane
 export const DOT_STRETCH = 2.6; // along-lane length / width
-export const RING_W_BOARDS = 4.2;
-export const RING_LINE_BOARDS = 0.55;
+export const RING_W_BOARDS = 5.6;
+export const RING_LINE_BOARDS = 0.6;
 export const MIN_BRACKET_DRIFT = 0.5;
 
 export const BLOOM_S = 0.3;
@@ -63,6 +73,28 @@ export const GREEN_RGBA = [0.3, 0.68, 0.36, 1];
 export const AMBER_RGBA = [1.0, 0.8, 0.38, 1];
 /** glow: the part's colour pushed toward white */
 export const GLOW_MIX = 0.45;
+/** The lane's own dots and arrows are drawn at this fraction of their colour while reveal marks are up. */
+export const LANE_MARK_DIM = 0.5;
+
+/**
+ * 0..1: how far the lane's own marks have dimmed `age` s after the reveal
+ * starts (with the first bloom). A make draws no marks, so nothing dims.
+ * The lane's mark colour is its own colour x (1 - (1 - LANE_MARK_DIM) x this).
+ */
+export function laneMarkDim(label: string, age: number): number {
+  if (label === "MADE" || !(age > 0)) return 0;
+  return Math.min(age / BLOOM_S, 1);
+}
+
+/**
+ * The stalk beside the sentence: as tall as the text block it carries
+ * (`textHeightCm`, measured from the drawn text), never the whole band; none
+ * for "Made." (session 6: a full-height pole beside one word read as a divider).
+ */
+export function stalkHeight(label: string, textHeightCm: number): number {
+  if (label === "MADE" || !(textHeightCm > 0)) return 0;
+  return textHeightCm;
+}
 
 export type Part = "start" | "walk" | "aim";
 export type MarkKind = "strip" | "tick" | "bracket" | "dot" | "ring";
@@ -145,14 +177,23 @@ export function glowPulse(t: number): number {
 export const SENTENCE_AHEAD_CM = 120; // floor distance ahead of the eye
 export const SENTENCE_CAP_CM = 4; // preferred cap height
 export const SENTENCE_MIN_CAP_CM = 2.6; // long two-part sentences step down to fit the band
-export const SENTENCE_WRAP_CM = 40; // text block width
+// 33 cm (was 40): the row rack | text | buttons is 63 cm wide, and the frame is
+// about 71 cm wide at the block (c4, session 6: the 70 cm row left the rack at
+// u 0.022 and the buttons at u 0.978). c4 now measures u 0.070 .. 0.930 with a 63 cm row.
+export const SENTENCE_WRAP_CM = 33; // text block width
 // During the reveal the leave rack joins the sentence's row (session 6: the
 // rack's 25 deg spot and the sentence's band are the same 20..32 deg slot from
 // the foul line, so the first still had the text over the rack): scaled
 // REVEAL_RACK_SCALE, its top level with the text's top, left of the text.
 // Row, left to right: rack | gap | text | gap | buttons.
 export const REVEAL_RACK_SCALE = 0.6;
-export const REVEAL_RACK_GAP_CM = 3;
+// 4.5 cm (was 3): the made check hangs off the rack's top right corner, and at 3 cm its tip touched the "M"
+// of "Made." (day-4 still 03). Now it is clear of the text by madeCheckClearCm() = 1.4 cm.
+export const REVEAL_RACK_GAP_CM = 4.5;
+/** The green check after a make: rack-local centre (cm, at rack scale 1) and size. */
+export const MADE_CHECK_X_CM = 12.5;
+export const MADE_CHECK_Y_CM = 7.5;
+export const MADE_CHECK_SIZE_CM = 4.5;
 /** the rack's full width and its extent above its centre at scale 1 (UiLayout: 20 cm, +9.5 cm) */
 export const RACK_W_AT_1_CM = 20;
 export const RACK_TOP_AT_1_CM = 9.5;
@@ -223,6 +264,13 @@ export function placeSentence(p: V3, yawDeg: number): SentencePose {
     top: { x: cx, y: topY, z: cz }, foot: { x: cx, y: 0, z: cz }, maxHeightCm: maxH,
     again: btn(BUTTON_H_CM / 2), next: btn(BUTTON_H_CM * 1.5 + BUTTON_GAP_CM), right: right, yawDeg: yawDeg,
   };
+}
+
+/** Clear space (cm) between the made check's right tip and the text's left edge during the reveal. */
+export function madeCheckClearCm(): number {
+  // the check mesh reaches 0.5 x size right of its centre, plus half its stroke (0.16 x size / 2)
+  const tip = (MADE_CHECK_X_CM + MADE_CHECK_SIZE_CM * (0.5 + 0.08)) * REVEAL_RACK_SCALE;
+  return (RACK_W_AT_1_CM * REVEAL_RACK_SCALE) / 2 + REVEAL_RACK_GAP_CM - tip;
 }
 
 /** The rack's position in the sentence block's plane during the reveal (block-local cm: x right, y up from the text's top). */

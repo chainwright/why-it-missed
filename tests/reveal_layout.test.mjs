@@ -77,7 +77,31 @@ for (const z of [0, 20, 40, -10]) {
   const botY = p.top.y - p.maxHeightCm;
   const corners = [ang(left, p.top.y, p.top.z), ang(right, p.top.y, p.top.z), ang(left, botY, p.top.z), ang(right, botY, p.top.z)];
   check(`z ${z}: rack, block and buttons inside the frame`, corners.every((c) => RL.insideFrame(c.h, c.v)), JSON.stringify(corners.map((c) => [c.h.toFixed(1), c.v.toFixed(1)])));
+  // session 7: the row keeps a margin of 0.04 of the frame's width each side (own projection)
+  const uOf = (c) => 0.5 + Math.tan(c.h / R2D) / (2 * Math.tan(32.28 / 2 / R2D));
+  check(`z ${z}: row inside u 0.04..0.96`, corners.every((c) => uOf(c) >= 0.04 && uOf(c) <= 0.96), corners.map((c) => uOf(c).toFixed(3)).join(" "));
   check(`z ${z}: buttons 3 cm apart, beside the block`, Math.abs((p.again.y - p.next.y) - (RL.BUTTON_H_CM + RL.BUTTON_GAP_CM)) < 1e-9 && p.again.x - p.top.x > RL.SENTENCE_WRAP_CM / 2);
 }
+
+// ---- session 7 readability fixes
+// ring: its inner edge stays outside the dot with a visible gap, at rest and at the dot's glow peak
+{
+  const inner = RL.RING_W_BOARDS / 2 - RL.RING_LINE_BOARDS, dot = RL.DOT_W_BOARDS / 2;
+  check("ring inner edge >= 0.5 board outside the dot", inner - dot >= 0.5, inner - dot);
+  check("ring still outside the dot at the glow's peak (>= 0.3 board)", inner - dot * RL.GLOW_SCALE >= 0.3, inner - dot * RL.GLOW_SCALE);
+  check("ring line >= 0.5 board", RL.RING_LINE_BOARDS >= 0.5);
+}
+// lane marks dim while marks are up; own colour numbers (LaneBuilder: marks 0.9, 0.86, 0.72; wood 0.46, 0.33, 0.2)
+{
+  check("no dim for a make", RL.laneMarkDim("MADE", 5) === 0);
+  check("no dim before the reveal", RL.laneMarkDim("DRIFT", 0) === 0 && RL.laneMarkDim("DRIFT", NaN) === 0);
+  check("dim follows the first bloom", near(RL.laneMarkDim("DRIFT", 0.15), 0.5) && RL.laneMarkDim("AIM", 0.3) === 1 && RL.laneMarkDim("UNSURE", 9) === 1);
+  const lane = grey([0.9, 0.86, 0.72]) * RL.LANE_MARK_DIM, wood = grey([0.46, 0.33, 0.2]);
+  check("amber is >= 0.3 brighter than the dimmed lane marks", grey(RL.AMBER_RGBA) - lane >= 0.3, grey(RL.AMBER_RGBA) - lane);
+  check("green is brighter than the dimmed lane marks (>= 0.08)", grey(RL.GREEN_RGBA) - lane >= 0.08, grey(RL.GREEN_RGBA) - lane);
+  check("dimmed lane marks stay above the wood (>= 0.05)", lane - wood >= 0.05, lane - wood);
+}
+check("made check clear of the text by >= 1 cm", RL.madeCheckClearCm() >= 1, RL.madeCheckClearCm());
+check("stalk: none for Made., the text's height for a miss", RL.stalkHeight("MADE", 4) === 0 && RL.stalkHeight("DRIFT", 9.7) === 9.7 && RL.stalkHeight("AIM", 0) === 0);
 console.log(`reveal_layout: ${n} checks, ${bad} failed (labels ${JSON.stringify(kinds)})`);
 process.exitCode = bad === 0 ? 0 : 1;

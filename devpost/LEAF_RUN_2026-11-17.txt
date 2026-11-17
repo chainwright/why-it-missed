@@ -1803,3 +1803,426 @@ I 02:29:17.557 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 02:29:17.557 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.633s][c4-reveal] PASSED
 I 02:29:17.564 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
 
+===== session 7: c4-reveal with the readability checks (fixes in), first run | 2026-11-17 08:49:54 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4239322
+I 08:47:42.207 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:47:42.256 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s0-smoke
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s1-board-placement
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s2-aim
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s3-dwell-timing
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s4-planned-walk
+I 08:47:42.679 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s5-one-look
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s7-pins
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c1-leave-and-board
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c2-dwell-lock
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c3-release-and-roll
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c4-reveal
+I 08:47:42.680 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s8-reveal-stills
+I 08:47:42.841 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 08:47:42.841 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 08:47:43.202 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 08:47:43.202 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 08:47:43.225 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:107] [C4] lane marks luminance before any reveal 0.856
+I 08:47:51.608 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:47:51.645 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C219 bloom: strip 0.025 tick 0.025 bracket 0.311 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:47:51.646 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:47:51.649 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:47:51.650 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C219 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:48:00.045 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:48:00.047 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C224 bloom: strip 0.023 tick 0.023 bracket 0.307 dot 0.601 ring 0.601 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:48:00.047 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C224 sentence block 31.9 x 13.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:00.047 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.702,0.457 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:00.047 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C224 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 13.62 cm vs text 13.62 cm; row u 0.070..0.930; label drawn false
+I 08:48:08.439 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 08:48:08.439 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C231 bloom: strip 0.023 tick 0.023 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 08:48:08.439 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C231 sentence block 34.2 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:08.439 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.733,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:08.439 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C231 s7: lane marks 0.428 (full 0.856), amber - lane 0.387, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:48:16.810 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:48:16.810 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C284 bloom: strip 0.025 tick 0.025 bracket 0.310 dot 0.622 ring 0.622 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:48:16.810 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C284 sentence block 33.8 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:16.810 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.727,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:16.810 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C284 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:48:25.174 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:48:25.174 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C287 bloom: strip 0.025 tick 0.025 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:48:25.174 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C287 sentence block 33.2 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:25.174 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.719,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:25.175 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C287 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:48:33.551 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 08:48:33.551 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C234 bloom: strip 0.022 tick 0.022 bracket 0.302 dot 0.613 ring 0.613 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:48:33.551 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C234 sentence block 32.2 x 28.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:33.551 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.705,0.631 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:33.551 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C234 s7: lane marks 0.428 (full 0.856), amber - lane n/a, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 28.63 cm vs text 28.63 cm; row u 0.070..0.930; label drawn false
+I 08:48:41.952 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 3.80 cm; marks 0; check true
+I 08:48:41.952 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C217 sentence block 10.9 x 3.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:41.952 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.416,0.341 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:41.952 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:230] [C4] C217 s7: lane marks 0.856 (full 0.856); stalk on false; row u 0.070..0.930; label drawn false
+I 08:48:50.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:48:50.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C603 bloom: strip 0.025 tick 0.025 bracket 0.322 dot 0.620 ring 0.620 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:48:50.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:50.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.401 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:50.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C603 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 8.83 cm vs text 8.83 cm; row u 0.070..0.930; label drawn false
+I 08:48:58.707 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:126] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:48:58.707 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:174] [C4] C551 bloom: strip 0.024 tick 0.024 bracket 0.310 dot 0.601 ring 0.601 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:48:58.708 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:195] [C4] C551 sentence block 32.1 x 23.9 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:48:58.708 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:213] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.705,0.577 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:48:58.708 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:258] [C4] C551 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.93 cm vs text 23.93 cm; row u 0.070..0.930; label drawn false
+I 08:49:08.854 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:269] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 08:49:18.943 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:285] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 08:49:18.944 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:289] [C4] audited 4091 frames (796 in REVEAL); allow-list failures before the reveal 0
+I 08:49:18.944 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:291] [C4] checks failed: 0
+I 08:49:18.944 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.743s]PASSED: c4-reveal
+I 08:49:18.944 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.743s][c4-reveal] PASSED
+I 08:49:18.955 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
+
+===== session 7: c4-reveal with the Lens BROKEN ON PURPOSE (lane marks not dimmed, ring 4.2 boards under the dot, stalk at band height, wrap 40 cm, label kept) | 2026-11-17 08:54:19 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4321772
+I 08:50:31.327 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:50:31.336 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s0-smoke
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s1-board-placement
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s2-aim
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s3-dwell-timing
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s4-planned-walk
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s5-one-look
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s7-pins
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c1-leave-and-board
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c2-dwell-lock
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c3-release-and-roll
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c4-reveal
+I 08:50:31.768 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s8-reveal-stills
+I 08:50:31.941 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 08:50:31.941 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 08:50:32.334 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 08:50:32.334 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 08:50:32.446 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:109] [C4] lane marks luminance before any reveal 0.856
+I 08:50:40.861 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:50:40.862 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C219 bloom: strip 0.029 tick 0.029 bracket 0.311 dot 0.600 ring 0.600 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:50:40.862 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.660,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 one-time label not drawn during the reveal
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 stalk as tall as the text 28.14 vs 9.65
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 amber marks >= 0.3 brighter than the lane's marks -0.042
+I 08:50:40.863 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:50:40.864 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 ring gap across >= 0.5 board 0.050
+I 08:50:40.864 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 ring gap along >= 1 board 0.130
+I 08:50:40.864 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C219 ring drawn after the dot 5 vs 7
+I 08:50:40.864 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C219 s7: lane marks 0.856 (full 0.856), amber - lane -0.042, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 9.65 cm; row u 0.022..0.978; label drawn true
+I 08:50:49.241 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C224 bloom: strip 0.028 tick 0.028 bracket 0.307 dot 0.605 ring 0.605 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C224 sentence block 35.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.709,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 one-time label not drawn during the reveal
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 stalk as tall as the text 28.14 vs 9.65
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 amber marks >= 0.3 brighter than the lane's marks -0.042
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 ring gap across >= 0.5 board 0.050
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 ring gap along >= 1 board 0.130
+I 08:50:49.350 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C224 ring drawn after the dot 5 vs 7
+I 08:50:49.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C224 s7: lane marks 0.856 (full 0.856), amber - lane -0.042, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 9.65 cm; row u 0.022..0.978; label drawn true
+I 08:50:58.236 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 08:50:58.237 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C231 bloom: strip 0.175 tick 0.175 bracket 0.310 dot 0.611 ring 0.611 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 08:50:58.237 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 bloom order
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C231 sentence block 40.6 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.773,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 one-time label not drawn during the reveal
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 stalk as tall as the text 28.14 vs 9.65
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 amber marks >= 0.3 brighter than the lane's marks -0.042
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 ring gap across >= 0.5 board 0.050
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 ring gap along >= 1 board 0.130
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C231 ring drawn after the dot 5 vs 7
+I 08:50:58.239 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C231 s7: lane marks 0.856 (full 0.856), amber - lane -0.042, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 9.65 cm; row u 0.022..0.978; label drawn true
+I 08:51:06.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:51:06.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C284 bloom: strip 0.033 tick 0.033 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C284 sentence block 39.5 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.758,0.508 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 one-time label not drawn during the reveal
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 stalk as tall as the text 28.14 vs 18.32
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 amber marks >= 0.3 brighter than the lane's marks -0.042
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 ring gap across >= 0.5 board 0.050
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 ring gap along >= 1 board 0.130
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C284 ring drawn after the dot 5 vs 7
+I 08:51:06.660 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C284 s7: lane marks 0.856 (full 0.856), amber - lane -0.042, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 18.32 cm; row u 0.022..0.978; label drawn true
+I 08:51:15.045 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.331 dot 0.603 ring 0.603 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C287 sentence block 40.9 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.508 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 one-time label not drawn during the reveal
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 stalk as tall as the text 28.14 vs 18.32
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 amber marks >= 0.3 brighter than the lane's marks -0.043
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 ring gap across >= 0.5 board 0.050
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 ring gap along >= 1 board 0.130
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C287 ring drawn after the dot 5 vs 7
+I 08:51:15.046 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C287 s7: lane marks 0.856 (full 0.856), amber - lane -0.043, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 18.32 cm; row u 0.022..0.978; label drawn true
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C234 bloom: strip 0.023 tick 0.023 bracket 0.311 dot 0.603 ring 0.603 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C234 sentence block 41.0 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.516 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 one-time label not drawn during the reveal
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 stalk as tall as the text 28.14 vs 19.06
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 ring gap across >= 0.5 board 0.050
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 ring gap along >= 1 board 0.130
+I 08:51:23.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 ring drawn after the dot 5 vs 7
+I 08:51:23.428 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C234 s7: lane marks 0.856 (full 0.856), amber - lane n/a, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 19.06 cm; row u 0.022..0.978; label drawn true
+I 08:51:31.818 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 08:51:31.818 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:31.818 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.376,0.339 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:31.819 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C217 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:31.819 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C217 one-time label not drawn during the reveal
+I 08:51:31.819 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C217 MADE: no stalk
+I 08:51:31.819 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:237] [C4] C217 s7: lane marks 0.856 (full 0.856); stalk on true; row u 0.022..0.978; label drawn true
+I 08:51:40.192 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C603 bloom: strip 0.023 tick 0.023 bracket 0.311 dot 0.612 ring 0.612 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.660,0.396 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 one-time label not drawn during the reveal
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 stalk as tall as the text 28.14 vs 8.83
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 amber marks >= 0.3 brighter than the lane's marks -0.043
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 ring gap across >= 0.5 board 0.050
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 ring gap along >= 1 board 0.130
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C603 ring drawn after the dot 5 vs 7
+I 08:51:40.193 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C603 s7: lane marks 0.856 (full 0.856), amber - lane -0.043, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 8.83 cm; row u 0.022..0.978; label drawn true
+I 08:51:48.606 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C551 bloom: strip 0.023 tick 0.023 bracket 0.305 dot 0.615 ring 0.615 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C551 sentence block 40.9 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.517 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 row margin: rack u0 >= 0.04, buttons u1 <= 0.96 0.022 0.978
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 one-time label not drawn during the reveal
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 stalk as tall as the text 28.14 vs 19.14
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 lane marks dimmed to <= 0.55 of full 0.856 vs 0.856
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 amber marks >= 0.3 brighter than the lane's marks -0.041
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 green marks >= 0.08 brighter than the lane's marks -0.326
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 ring gap across >= 0.5 board 0.050
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 ring gap along >= 1 board 0.130
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C551 ring drawn after the dot 5 vs 7
+I 08:51:48.607 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C551 s7: lane marks 0.856 (full 0.856), amber - lane -0.041, green - lane -0.326; ring gap 0.05 / 0.13 boards, line 0.55, order ring 5 dot 7; stalk 28.14 cm vs text 19.14 cm; row u 0.022..0.978; label drawn true
+I 08:51:58.716 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:276] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 08:52:08.865 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:292] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 08:52:08.865 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:296] [C4] audited 3976 frames (785 in REVEAL); allow-list failures before the reveal 0
+I 08:52:08.865 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:298] [C4] checks failed: 75
+I 08:52:08.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 96.532s]FAILED: c4-reveal - AssertionError: Expected: "0" - Received: "75"
+I 08:52:08.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 96.532s][c4-reveal] FAILED - AssertionError: Expected: "0" - Received: "75"
+I 08:52:08.889 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c4-reveal failed.
+
+===== session 7: c4-reveal, four fixes restored, the sentence fit still measuring the previous text (the bug found this session): the two new fit checks fail | 2026-11-17 08:57:07 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4412032
+I 08:54:37.027 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:54:37.035 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s0-smoke
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s1-board-placement
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s2-aim
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s3-dwell-timing
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s4-planned-walk
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s5-one-look
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s7-pins
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c1-leave-and-board
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c2-dwell-lock
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c3-release-and-roll
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c4-reveal
+I 08:54:37.441 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s8-reveal-stills
+I 08:54:37.610 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 08:54:37.610 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 08:54:37.924 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 08:54:37.924 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 08:54:38.036 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:109] [C4] lane marks luminance before any reveal 0.856
+I 08:54:46.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:54:46.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C219 bloom: strip 0.027 tick 0.027 bracket 0.310 dot 0.623 ring 0.623 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:54:46.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:54:46.400 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:54:46.401 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C219 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:54:54.786 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:54:54.787 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C224 bloom: strip 0.020 tick 0.020 bracket 0.308 dot 0.617 ring 0.617 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:54:54.787 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C224 sentence block 31.9 x 13.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:54:54.787 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.702,0.457 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:54:54.787 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C224 s7: lane marks 0.428 (full 0.856), amber - lane 0.385, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 13.62 cm vs text 13.62 cm; row u 0.070..0.930; label drawn false
+I 08:55:03.152 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 08:55:03.152 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C231 bloom: strip 0.022 tick 0.022 bracket 0.309 dot 0.604 ring 0.604 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 08:55:03.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C231 sentence block 34.2 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:03.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.733,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:03.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C231 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:55:11.532 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:55:11.532 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C284 bloom: strip 0.024 tick 0.024 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:55:11.532 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C284 sentence block 33.8 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:11.532 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.727,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:11.532 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C284 s7: lane marks 0.428 (full 0.856), amber - lane 0.387, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:55:19.917 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:55:19.917 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.312 dot 0.623 ring 0.623 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:55:19.917 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C287 sentence block 33.2 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:19.918 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.719,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:19.918 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C287 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:55:28.327 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 08:55:28.328 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C234 bloom: strip 0.023 tick 0.023 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:55:28.328 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C234 sentence block 32.2 x 28.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:28.328 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.705,0.631 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:28.328 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C234 text block inside its band 28.63 vs band 27.70 cm
+I 08:55:28.328 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C234 s7: lane marks 0.428 (full 0.856), amber - lane n/a, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 28.63 cm vs text 28.63 cm; row u 0.070..0.930; label drawn false
+I 08:55:36.768 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 3.80 cm; marks 0; check true
+I 08:55:36.769 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C217 sentence block 10.9 x 3.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:36.769 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.416,0.341 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:36.769 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:77] [C4] FAIL C217 cap 4 cm unless the block would not fit 3.80
+I 08:55:36.769 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:237] [C4] C217 s7: lane marks 0.856 (full 0.856); stalk on false; row u 0.070..0.930; label drawn false
+I 08:55:45.127 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:55:45.127 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C603 bloom: strip 0.022 tick 0.022 bracket 0.304 dot 0.622 ring 0.622 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:55:45.128 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:45.128 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.401 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:45.128 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C603 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 8.83 cm vs text 8.83 cm; row u 0.070..0.930; label drawn false
+I 08:55:53.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:128] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:55:53.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:176] [C4] C551 bloom: strip 0.022 tick 0.022 bracket 0.315 dot 0.603 ring 0.603 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:55:53.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] C551 sentence block 32.1 x 23.9 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:55:53.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:215] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.705,0.577 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:55:53.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:265] [C4] C551 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.93 cm vs text 23.93 cm; row u 0.070..0.930; label drawn false
+I 08:56:03.588 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:276] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 08:56:13.714 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:292] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 08:56:13.719 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:296] [C4] audited 4032 frames (805 in REVEAL); allow-list failures before the reveal 0
+I 08:56:13.719 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:298] [C4] checks failed: 2
+I 08:56:13.719 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 95.796s]FAILED: c4-reveal - AssertionError: Expected: "0" - Received: "2"
+I 08:56:13.719 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 95.796s][c4-reveal] FAILED - AssertionError: Expected: "0" - Received: "2"
+I 08:56:13.746 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c4-reveal failed.
+
+===== session 7: c4-reveal on the fixed code (four readability fixes + the sentence fit measuring its own text) | 2026-11-17 09:00:48 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4493737
+I 08:57:59.114 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:57:59.123 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 08:57:59.522 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s0-smoke
+I 08:57:59.522 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s1-board-placement
+I 08:57:59.522 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.139s]Register scenario: s2-aim
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s3-dwell-timing
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s4-planned-walk
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s5-one-look
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s7-pins
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c1-leave-and-board
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c2-dwell-lock
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c3-release-and-roll
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: c4-reveal
+I 08:57:59.523 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.140s]Register scenario: s8-reveal-stills
+I 08:57:59.700 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 08:57:59.700 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 08:58:00.002 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 08:58:00.002 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 08:58:00.025 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:112] [C4] lane marks luminance before any reveal 0.856
+I 08:58:08.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:58:08.427 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C219 bloom: strip 0.028 tick 0.028 bracket 0.312 dot 0.622 ring 0.622 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:58:08.428 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:08.428 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:08.429 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C219 s7: lane marks 0.428 (full 0.856), amber - lane 0.387, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:58:16.807 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:58:16.808 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C224 bloom: strip 0.024 tick 0.024 bracket 0.307 dot 0.616 ring 0.616 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:58:16.808 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C224 sentence block 31.9 x 13.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:16.808 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.702,0.457 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:16.808 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C224 s7: lane marks 0.428 (full 0.856), amber - lane 0.385, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 13.62 cm vs text 13.62 cm; row u 0.070..0.930; label drawn false
+I 08:58:25.183 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 08:58:25.183 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C231 bloom: strip 0.022 tick 0.022 bracket 0.313 dot 0.600 ring 0.600 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 08:58:25.184 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C231 sentence block 34.2 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:25.184 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.733,0.410 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:25.184 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C231 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 9.65 cm vs text 9.65 cm; row u 0.070..0.930; label drawn false
+I 08:58:33.584 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 08:58:33.584 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C284 bloom: strip 0.024 tick 0.024 bracket 0.305 dot 0.616 ring 0.616 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:58:33.584 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C284 sentence block 33.8 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:33.584 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.727,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:33.584 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C284 s7: lane marks 0.428 (full 0.856), amber - lane 0.387, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:58:41.961 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:58:41.961 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.309 dot 0.604 ring 0.604 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:58:41.961 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C287 sentence block 33.2 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:41.961 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.719,0.568 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:41.962 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C287 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.11 cm vs text 23.11 cm; row u 0.070..0.930; label drawn false
+I 08:58:50.316 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 3.80 cm; marks 5; check false
+I 08:58:50.316 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C234 bloom: strip 0.025 tick 0.025 bracket 0.307 dot 0.603 ring 0.603 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 08:58:50.317 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C234 sentence block 33.6 x 22.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:50.317 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.725,0.562 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:50.317 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C234 s7: lane marks 0.428 (full 0.856), amber - lane n/a, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 22.66 cm vs text 22.66 cm; row u 0.070..0.930; label drawn false
+I 08:58:58.696 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 08:58:58.696 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:58:58.696 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.423,0.344 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:58:58.696 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:243] [C4] C217 s7: lane marks 0.856 (full 0.856); stalk on false; row u 0.070..0.930; label drawn false
+I 08:59:07.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 08:59:07.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C603 bloom: strip 0.022 tick 0.022 bracket 0.312 dot 0.623 ring 0.623 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 08:59:07.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:59:07.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.266,0.295,0.707,0.401 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:59:07.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C603 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 8.83 cm vs text 8.83 cm; row u 0.070..0.930; label drawn false
+I 08:59:15.442 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 08:59:15.442 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C551 bloom: strip 0.019 tick 0.019 bracket 0.307 dot 0.614 ring 0.614 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 08:59:15.442 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C551 sentence block 32.1 x 23.9 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 08:59:15.442 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.070,0.291,0.238,0.469 text 0.267,0.296,0.705,0.577 Again 0.777,0.291,0.930,0.410 Next 0.773,0.445,0.924,0.561
+I 08:59:15.442 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C551 s7: lane marks 0.428 (full 0.856), amber - lane 0.387, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 8 dot 7; stalk 23.93 cm vs text 23.93 cm; row u 0.070..0.930; label drawn false
+I 08:59:25.531 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:282] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 08:59:35.642 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:298] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 08:59:35.642 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:302] [C4] audited 4144 frames (809 in REVEAL); allow-list failures before the reveal 0
+I 08:59:35.642 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:304] [C4] checks failed: 0
+I 08:59:35.643 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.641s]PASSED: c4-reveal
+I 08:59:35.643 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.641s][c4-reveal] PASSED
+I 08:59:35.656 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
+
+===== session 7: s8-reveal-stills (day-4 stills: C219, C141, C217, C284; PX = sample points for the grey levels) | 2026-11-17 09:10:37 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 4563528
+I 09:05:06.983 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:05:06.994 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s0-smoke
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s1-board-placement
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s2-aim
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s3-dwell-timing
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s4-planned-walk
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s5-one-look
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s7-pins
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: c1-leave-and-board
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: c2-dwell-lock
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: c3-release-and-roll
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: c4-reveal
+I 09:05:07.341 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.124s]Register scenario: s8-reveal-stills
+I 09:05:07.515 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 09:05:07.515 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s8-reveal-stills
+I 09:05:07.844 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s8-reveal-stills with args: []
+I 09:05:07.844 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:37] [S8] HOLD C219 DRIFT "Your walk drifted 3 boards right."
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 strip:green 0.3959 0.7480
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 tick:green 0.3828 0.7482
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 bracket:amber-glow 0.4256 0.6384
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 dot:green 0.5229 0.2368
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 ring:green 0.5475 0.2366
+I 09:05:16.246 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 lane-dot 0.7040 0.6840
+I 09:05:16.247 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 arrow 0.6249 0.2468
+I 09:05:16.247 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C219 wood 0.5178 0.4609
+I 09:06:56.259 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:56] [S8] END C219
+I 09:07:04.637 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:37] [S8] HOLD C141 DRIFT "Your walk drifted 3 boards left."
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 strip:amber 0.5128 0.7459
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 tick:amber 0.5188 0.7458
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 bracket:amber-glow 0.4793 0.6376
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 dot:green 0.5795 0.2364
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 ring:green 0.6040 0.2362
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 lane-dot 0.8045 0.6826
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 arrow 0.6823 0.2464
+I 09:07:04.638 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C141 wood 0.5966 0.4600
+I 09:07:44.653 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:56] [S8] END C141
+I 09:07:53.050 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:37] [S8] HOLD C217 MADE "Made."
+I 09:07:53.051 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C217 lane-dot 0.7577 0.6831
+I 09:07:53.051 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C217 arrow 0.6548 0.2466
+I 09:07:53.051 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C217 wood 0.5595 0.4604
+I 09:08:33.056 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:56] [S8] END C217
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:37] [S8] HOLD C284 MIXED:drift+start "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark."
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 strip:amber-glow 0.4958 0.7463
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 tick:amber-glow 0.5209 0.7459
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 bracket:amber-glow 0.4729 0.6377
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 dot:green 0.5673 0.2365
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 ring:green 0.5919 0.2363
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 lane-dot 0.7800 0.6832
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 arrow 0.6699 0.2466
+I 09:08:41.453 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:40] [S8] PX C284 wood 0.5781 0.4603
+I 09:09:21.476 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:56] [S8] END C284
+I 09:09:21.477 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [253.633s]PASSED: s8-reveal-stills
+I 09:09:21.477 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [253.633s][s8-reveal-stills] PASSED
+I 09:09:21.486 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s8-reveal-stills completed successfully.
+
