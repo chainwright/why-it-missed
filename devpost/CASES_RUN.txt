@@ -1,0 +1,60 @@
+Why It Missed: TypeScript port vs the Python reference (devpost/spare-reference)
+cases.json: 776 cases; port: Assets/Scripts/Spare/{SpareGeometry,SparePyMath,SpareSystem,SpareCauses}.ts; node v24.15.0
+
+## Per group (label == lens_says)
+  aim                          128/128
+  control:cancel-start-drift   32/32
+  control:correct              32/32
+  control:declared-drift       1/1
+  control:own-line             32/32
+  control:sub-band             32/32
+  drift                        192/192
+  human:arrows-at-13ft         1/1
+  human:deflection             1/1
+  human:hook                   1/1
+  human:measurement-bias       1/1
+  human:offset-changed         1/1
+  human:shoulders-open         1/1
+  human:taught-drift           1/1
+  start                        128/128
+  three:opposite-large         32/32
+  two:aim-dominant             32/32
+  two:aim-lever                32/32
+  two:drift-dominant           32/32
+  two:equal                    32/32
+  two:opposite                 32/32
+
+## Labels the port gave
+  AIM                          114
+  DRIFT                        212
+  MADE                         238
+  MIXED:aim+drift              32
+  MIXED:drift+start            32
+  START                        134
+  UNSURE                       14
+
+## Negative controls (groups starting with "control")
+  129 control cases; cause named (not MADE/UNSURE): 0
+
+## Label mismatches (port label != lens_says)
+  none
+
+## Parity with python (tests/py_dump.py, run live; numbers abs tol 1e-9, strings exact)
+  cases: 776/776 identical (label, errors, effects, total, made, made_geometry, key_pin, sentence)
+  leaves: 44/44 identical (stand, target, laydown, made, margin, laydown_tol, best_margin, classify); port ALL_LEAVES 44
+  compared 6492 numbers and 1596 strings; largest abs difference 0
+  problems: none
+
+RESULT model 769/769 human 7/7 parity 776/776 controls-blamed 0
+
+## Mutants (node tests/run_mutants.mjs)
+  unmutated port (control)        fails 0/776
+  ignore direction                 fails  32/776  CAUGHT  e.g. C022 START->MIXED:aim+start, C046 START->MIXED:aim+start, C070 START->MIXED:aim+start
+  no measurement band              fails  10/776  CAUGHT  e.g. C234 UNSURE->MIXED:aim+start, C306 UNSURE->MIXED:aim+start, C330 UNSURE->MIXED:aim+start
+  always blame drift               fails  64/776  CAUGHT  e.g. C022 START->MIXED:drift+start, C024 AIM->MIXED:aim+drift, C046 START->MIXED:drift+start
+  blame made shots                 fails 238/776  CAUGHT  e.g. C001 MADE->UNSURE, C004 MADE->DRIFT, C005 MADE->DRIFT
+  aim treated like feet (x3)       fails  32/776  CAUGHT  e.g. C023 MIXED:aim+drift->DRIFT, C047 MIXED:aim+drift->DRIFT, C071 MIXED:aim+drift->DRIFT
+  never mixed                      fails  64/776  CAUGHT  e.g. C020 MIXED:drift+start->START, C023 MIXED:aim+drift->DRIFT, C044 MIXED:drift+start->START
+MUTANTS caught 6/6
+
+Run 17 Nov 2026 00:51 CST ; run_cases exit 0 ; run_mutants exit 0
