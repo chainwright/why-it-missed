@@ -1,0 +1,220 @@
+// Where the reveal's marks, glow and sentence go. Plain module, no Lens API;
+// node tests it (tests/reveal_layout.test.mjs). Lane-local cm
+// (Lane/LaneLayout.ts: +x bowler's right, +y up, z = cm behind the foul
+// line, so a point d cm past it has z = -d).
+//
+// The marks (on the lane's own boards):
+//   start   "Start Strip"  solid strip on the start board, and "Plan Tick", a
+//           hollow outline on the system's start board for this leave
+//           (recommend().stand minus the declared walk), on one row just SHORT
+//           of the lane dots (centre STRIP_DIST_CM = 197 cm past the foul
+//           line; the dots are at 213.36 cm): the marks are offset from the
+//           dots row, not drawn over the dots, so they never merge with them.
+//   walk    "Walk Bracket" a thin bar just PAST the dots row (BRACKET_DIST_CM
+//           = 229 cm) from the start board's centre to the foul board's
+//           centre, with a leg at each end pointing back toward the bowler;
+//           drift under half a board draws the minimal bracket (one board
+//           wide, centred on the foul board).
+//   aim     "Aim Dot" a filled oval at the arrows (457.2 cm) on the locked aim
+//           board, and "Target Ring", a hollow oval on the system's target.
+//           Both 3 boards across and stretched along the lane (the floor is
+//           seen at about 18 deg from the foul line, so 3 x 3 boards would
+//           read as a sliver: session 4 measured a 1-board dot at 13 x 4 px).
+// Colour per PART: green when that part's error is under 1 board, amber at 1
+// board or more; the part's two marks share it, the shapes differ (strip /
+// tick / bracket / dot / ring). Greyscale: amber is BRIGHT, green is DIM
+// (both well above the wood), so they differ in brightness, not only hue
+// (session 4: the first pair was 5 grey levels apart).
+// Glow: the part(s) the rule names (DRIFT -> walk, MIXED -> both, UNSURE ->
+// none, MADE -> no marks at all).
+// Timeline after the reveal starts: start blooms 0..0.3 s, walk 0.3..0.6,
+// aim 0.6..0.9; then the glow and the sentence.
+
+import { ARROWS_DIST_CM, BOARD_W_CM, LANE_DOTS_DIST_CM, boardToX } from "../Lane/LaneLayout";
+import type { Hand, V3 } from "../Lane/LaneLayout";
+import { FOV_H_DEG, FOV_V_DEG } from "../UI/UiLayout";
+import type { RollResult } from "../Spare/SpareRoll";
+
+export const STRIP_DIST_CM = Math.round(LANE_DOTS_DIST_CM - 16.36); // 197: centre of the start row, cm past the foul line
+export const STRIP_LEN_CM = 18; // along the lane (ends at 206: 7.4 cm short of the dots row)
+export const STRIP_W_BOARDS = 1; // the strip is one board wide
+export const TICK_W_BOARDS = 1.7; // the plan tick's outline: wider than a board, so a strip inside it shows
+export const TICK_LEN_CM = 24;
+export const TICK_LINE_CM = 0.9;
+export const BRACKET_DIST_CM = Math.round(LANE_DOTS_DIST_CM + 15.64); // 229: the bar's centre (15.6 cm past the dots row)
+export const BRACKET_BAR_CM = 1.6; // bar thickness along the lane
+export const BRACKET_LEG_CM = 9; // legs point back toward the bowler
+export const BRACKET_LEG_W_CM = 0.9;
+export const DOT_W_BOARDS = 3; // aim dot / ring across the lane
+export const DOT_STRETCH = 2.6; // along-lane length / width
+export const RING_W_BOARDS = 4.2;
+export const RING_LINE_BOARDS = 0.55;
+export const MIN_BRACKET_DRIFT = 0.5;
+
+export const BLOOM_S = 0.3;
+export const PART_ORDER = ["start", "walk", "aim"];
+export const GLOW_AT_S = 3 * BLOOM_S;
+/** Glow: brighter and up to this much larger, pulsing. */
+export const GLOW_SCALE = 1.18;
+export const GLOW_PERIOD_S = 1.2;
+
+/** Linear RGBA. Amber bright, green dim, both light enough on the additive display. */
+export const GREEN_RGBA = [0.3, 0.68, 0.36, 1];
+export const AMBER_RGBA = [1.0, 0.8, 0.38, 1];
+/** glow: the part's colour pushed toward white */
+export const GLOW_MIX = 0.45;
+
+export type Part = "start" | "walk" | "aim";
+export type MarkKind = "strip" | "tick" | "bracket" | "dot" | "ring";
+
+export interface Mark {
+  name: string;
+  part: Part;
+  kind: MarkKind;
+  /** the board the mark sits on (bracket: the start board) */
+  board: number;
+  /** bracket only: the foul board */
+  board2: number;
+  /** lane-local centre */
+  x: number;
+  z: number;
+  /** across (x) and along (z) size, cm */
+  w: number;
+  len: number;
+  amber: boolean;
+  glow: boolean;
+}
+
+/** Errors per part, as the rule computes them (diagnose's errors). */
+export function partErrors(r: RollResult): { start: number; walk: number; aim: number } {
+  const e = r.diagnosis.errors;
+  return { start: e.start, walk: e.drift, aim: e.aim };
+}
+
+/** The parts the label names. */
+export function glowParts(label: string): Part[] {
+  if (label === "START") return ["start"];
+  if (label === "DRIFT") return ["walk"];
+  if (label === "AIM") return ["aim"];
+  if (label.indexOf("MIXED:") === 0) {
+    return label.substring(6).split("+").map((p) => (p === "drift" ? "walk" : p) as Part);
+  }
+  return [];
+}
+
+export function isAmber(err: number): boolean {
+  return Math.abs(err) >= 1;
+}
+
+/** The five marks for a miss; [] for a make. */
+export function revealMarks(r: RollResult): Mark[] {
+  if (r.label === "MADE") return [];
+  const hand: Hand = r.hand;
+  const err = partErrors(r);
+  const glow = glowParts(r.label);
+  const g = (p: Part): boolean => glow.indexOf(p) >= 0;
+  const mk = (name: string, part: Part, kind: MarkKind, board: number, board2: number, x: number, dist: number, w: number, len: number): Mark => ({
+    name: name, part: part, kind: kind, board: board, board2: board2, x: x, z: -dist, w: w, len: len,
+    amber: isAmber(err[part]), glow: g(part),
+  });
+  const out: Mark[] = [];
+  out.push(mk("Start Strip", "start", "strip", r.start, NaN, boardToX(r.start, hand), STRIP_DIST_CM, STRIP_W_BOARDS * BOARD_W_CM, STRIP_LEN_CM));
+  out.push(mk("Plan Tick", "start", "tick", r.planStart, NaN, boardToX(r.planStart, hand), STRIP_DIST_CM, TICK_W_BOARDS * BOARD_W_CM, TICK_LEN_CM));
+  const xa = boardToX(r.start, hand), xb = boardToX(r.foul, hand);
+  const minimal = Math.abs(r.foul - r.start) < MIN_BRACKET_DRIFT;
+  out.push(mk("Walk Bracket", "walk", "bracket", r.start, r.foul, minimal ? xb : (xa + xb) / 2, BRACKET_DIST_CM,
+    minimal ? BOARD_W_CM : Math.abs(xb - xa), BRACKET_BAR_CM));
+  out.push(mk("Aim Dot", "aim", "dot", r.aim, NaN, boardToX(r.aim, hand), ARROWS_DIST_CM, DOT_W_BOARDS * BOARD_W_CM, DOT_W_BOARDS * BOARD_W_CM * DOT_STRETCH));
+  out.push(mk("Target Ring", "aim", "ring", r.planTarget, NaN, boardToX(r.planTarget, hand), ARROWS_DIST_CM, RING_W_BOARDS * BOARD_W_CM, RING_W_BOARDS * BOARD_W_CM * DOT_STRETCH));
+  return out;
+}
+
+/** 0..1: how far a part's bloom has gone `t` s after the reveal starts. */
+export function bloom(part: Part, t: number): number {
+  const i = PART_ORDER.indexOf(part);
+  return Math.min(Math.max((t - i * BLOOM_S) / BLOOM_S, 0), 1);
+}
+
+/** Glow pulse 0..1 at `t` s after the reveal starts (0 before GLOW_AT_S). */
+export function glowPulse(t: number): number {
+  if (t < GLOW_AT_S) return 0;
+  return 0.5 - 0.5 * Math.cos(((t - GLOW_AT_S) / GLOW_PERIOD_S) * 2 * Math.PI);
+}
+
+// ---- the sentence on its stalk, and the buttons beside it
+export const SENTENCE_AHEAD_CM = 120; // floor distance ahead of the eye
+export const SENTENCE_CAP_CM = 4; // preferred cap height
+export const SENTENCE_MIN_CAP_CM = 2.6; // long two-part sentences step down to fit the band
+export const SENTENCE_WRAP_CM = 46; // text block width
+export const BUTTON_W_CM = 11;
+export const BUTTON_H_CM = 10;
+export const BUTTON_GAP_CM = 3;
+export const BUTTONS_SIDE_GAP_CM = 4; // sentence block -> button column
+/** Keep this much angle between the text block and the marks above / below it (deg). */
+export const SENTENCE_CLEAR_DEG = 1.2;
+
+const R2D = 180 / Math.PI;
+
+/**
+ * The band of depressions (deg below level) between the aim marks (above)
+ * and the dots-row marks (below), from an eye at lane-local p. The sentence
+ * block lives in it so it covers no mark.
+ */
+export function sentenceBand(p: V3): { top: number; bottom: number } {
+  const h = p.y;
+  const ringFar = p.z + ARROWS_DIST_CM - (RING_W_BOARDS * BOARD_W_CM * DOT_STRETCH) / 2; // nearest edge of the aim marks
+  const nearMark = p.z + STRIP_DIST_CM + Math.max(STRIP_LEN_CM, TICK_LEN_CM) / 2; // far edge of the start row
+  const bracketFar = p.z + BRACKET_DIST_CM + BRACKET_BAR_CM / 2;
+  const top = Math.atan2(h, ringFar) * R2D + SENTENCE_CLEAR_DEG;
+  const bottom = Math.atan2(h, Math.max(bracketFar, nearMark)) * R2D - SENTENCE_CLEAR_DEG;
+  return { top: top, bottom: bottom };
+}
+
+export interface SentencePose {
+  /** the block's top-centre anchor, lane-local */
+  top: V3;
+  /** the stalk's foot on the floor */
+  foot: V3;
+  /** the most block height (cm, in its plane) that stays in the band */
+  maxHeightCm: number;
+  /** button centres, lane-local, in the block's plane (Again above, Next leave below) */
+  again: V3;
+  next: V3;
+  /** right vector (unit, lane-local) of the block's plane */
+  right: V3;
+  yawDeg: number;
+}
+
+/**
+ * Place the sentence for an eye at p, heading yaw: the stalk stands
+ * SENTENCE_AHEAD_CM ahead; the block's top sits at the band's top, the block
+ * faces the eye, the buttons are a column beside it (to the right), top-aligned.
+ * The whole thing is shifted left so block + buttons are centred on the heading.
+ */
+export function placeSentence(p: V3, yawDeg: number): SentencePose {
+  const band = sentenceBand(p);
+  const yr = yawDeg / R2D;
+  const fwd = { x: Math.sin(yr), z: -Math.cos(yr) };
+  const right = { x: Math.cos(yr), y: 0, z: Math.sin(yr) };
+  const total = SENTENCE_WRAP_CM + BUTTONS_SIDE_GAP_CM + BUTTON_W_CM;
+  const shift = -(total / 2 - SENTENCE_WRAP_CM / 2); // block centre left of the heading
+  const a = SENTENCE_AHEAD_CM;
+  const topY = p.y - Math.tan(band.top / R2D) * a;
+  const botY = p.y - Math.tan(band.bottom / R2D) * a;
+  const cx = p.x + fwd.x * a + right.x * shift;
+  const cz = p.z + fwd.z * a + right.z * shift;
+  // the block faces the eye, tilted: its height in its own plane is about the vertical span / cos(mean depression)
+  const mean = ((band.top + band.bottom) / 2) / R2D;
+  const maxH = (topY - botY) * Math.cos(mean);
+  const bx = SENTENCE_WRAP_CM / 2 + BUTTONS_SIDE_GAP_CM + BUTTON_W_CM / 2;
+  const btn = (dy: number): V3 => ({ x: cx + right.x * bx, y: topY - dy, z: cz + right.z * bx });
+  return {
+    top: { x: cx, y: topY, z: cz }, foot: { x: cx, y: 0, z: cz }, maxHeightCm: maxH,
+    again: btn(BUTTON_H_CM / 2), next: btn(BUTTON_H_CM * 1.5 + BUTTON_GAP_CM), right: right, yawDeg: yawDeg,
+  };
+}
+
+/** Is a direction (deg off the view axis, horizontal / vertical) inside the measured frame? */
+export function insideFrame(hDeg: number, vDeg: number): boolean {
+  return Math.abs(hDeg) <= FOV_H_DEG / 2 && Math.abs(vDeg) <= FOV_V_DEG / 2;
+}

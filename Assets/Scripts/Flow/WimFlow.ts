@@ -12,6 +12,9 @@
 // put in the state, so nothing downstream can draw it before the roll.
 
 import { DwellLock } from "../Spare/DwellLock";
+import { ReleaseDetect } from "../Spare/ReleaseDetect";
+import { REVEAL_DELAY_S, ROLL_S, computeRoll } from "../Spare/SpareRoll";
+import type { RollResult } from "../Spare/SpareRoll";
 import type { DwellPose } from "../Spare/DwellLock";
 import { ROUNDS, bowlerLeave, leaveName, plantCase as roundPlantCase, plantLeave as roundPlantLeave, rhEquivalent } from "../Spare/SpareRound";
 import type { Plant } from "../Spare/SpareRound";
@@ -19,7 +22,7 @@ import { HALF_W_CM } from "../Lane/LaneLayout";
 import type { Hand } from "../Lane/LaneLayout";
 import type { WimState } from "../Lane/LaneState";
 
-export type Phase = "CHOOSING" | "LOCKED";
+export type Phase = "CHOOSING" | "LOCKED" | "ROLLING" | "REVEAL";
 
 export interface FlowState {
   phase: Phase;
@@ -49,6 +52,13 @@ export interface FlowState {
   readout: string;
   /** leaves dealt since the Lens started (1 = the first leave) */
   leavesDealt: number;
+  /** float board under the slide foot at the release (NaN until released). Shown nowhere before the reveal. */
+  foul: number;
+  /** Lens time of the release / of the reveal's start; NaN until then */
+  releaseTime: number;
+  revealTime: number;
+  /** releases since start (one per roll) */
+  rollCount: number;
 }
 
 /** Board to the nearest half board, as shown: "31", "29.5". */
@@ -85,6 +95,10 @@ export function poseOf(s: WimState): DwellPose {
 export interface FlowStep {
   /** true on exactly the frame the lock happens: play the tick once */
   justLocked: boolean;
+  /** true on exactly the release frame (the roll starts) */
+  justReleased: boolean;
+  /** true on exactly the frame the reveal starts */
+  justRevealed: boolean;
   /** true when the leave changed this frame (show the new pins) */
   leaveChanged: boolean;
 }
@@ -92,15 +106,23 @@ export interface FlowStep {
 export class WimFlow {
   readonly state: FlowState;
   private lock: DwellLock;
+  private release: ReleaseDetect;
   private leaveDirty = true;
+  /** the roll's result, set at the release (null before). It holds the plan (for the reveal only). */
+  roll: RollResult | null = null;
+  /** ball offset (boards right of the slide foot) and the declared walk; Setup is a later session */
+  offset = 6;
+  declaredWalk = 0;
   /** the plant the later autopilot / reveal reads (the plan for a dealt leave, the case for a planted case) */
   planted: Plant;
 
   constructor(hand: Hand = "R") {
     this.lock = new DwellLock(hand);
+    this.release = new ReleaseDetect(hand);
     this.state = {
       phase: "CHOOSING", hand: hand, leave: [], rhLeave: [], leaveName: "", round: 1, leaveIndex: 0,
       plantedCase: null, start: NaN, aim: NaN, lockTime: NaN, stillFor: 0, tickCount: 0, readout: "", leavesDealt: 0,
+      foul: NaN, releaseTime: NaN, revealTime: NaN, rollCount: 0,
     };
     this.planted = roundPlantLeave([10], hand);
     this.deal(1, 0);
@@ -123,16 +145,17 @@ export class WimFlow {
     this.deal(r, i);
   }
 
-  /** Hook for "Again" (later session): the same leave, unlocked. */
+  /** "Again": the same leave, unlocked, back to CHOOSING (the reveal clears). */
   again(): void {
     this.unlock();
+    this.leaveDirty = true;
   }
 
   /** Switch hands: same round position, the mirrored leave, unlocked. */
   setHand(hand: Hand): void {
     const rh = this.state.rhLeave.slice();
     this.state.hand = hand;
-    this.lock = new DwellLock(hand);
+    this.newHand(hand);
     this.setLeave(bowlerLeave(rh, hand), hand, this.state.round, this.state.leaveIndex, null);
   }
 
@@ -140,7 +163,7 @@ export class WimFlow {
   plantLeave(leave: number[], hand: Hand): Plant {
     if (hand !== this.state.hand) {
       this.state.hand = hand;
-      this.lock = new DwellLock(hand);
+      this.newHand(hand);
     }
     this.setLeave(leave.slice(), hand, 0, -1, null);
     return this.planted;
@@ -152,7 +175,7 @@ export class WimFlow {
     if (p === null) return null;
     if (p.hand !== this.state.hand) {
       this.state.hand = p.hand;
-      this.lock = new DwellLock(p.hand);
+      this.newHand(p.hand);
     }
     this.setLeave(p.leave, p.hand, 0, -1, caseId);
     this.planted = p;
@@ -164,7 +187,28 @@ export class WimFlow {
     const leaveChanged = this.leaveDirty;
     this.leaveDirty = false;
     let justLocked = false;
-    if (this.state.phase === "CHOOSING") {
+    let justReleased = false;
+    let justRevealed = false;
+    if (this.state.phase === "REVEAL") {
+      // stays until Again / Next leave
+    } else if (this.state.phase === "ROLLING") {
+      if (s.time - this.state.releaseTime >= ROLL_S + REVEAL_DELAY_S - 1e-6) {
+        this.state.phase = "REVEAL";
+        this.state.revealTime = s.time;
+        justRevealed = true;
+      }
+    } else if (this.state.phase === "LOCKED") {
+      const r = this.release.update(poseOf(s));
+      if (r.justReleased && r.foul !== undefined) {
+        this.state.phase = "ROLLING";
+        this.state.foul = r.foul;
+        this.state.releaseTime = s.time;
+        this.state.rollCount += 1;
+        this.roll = computeRoll(this.state.hand, this.state.leave, this.state.start, this.state.aim, r.foul,
+          { offset: this.offset, expectedDrift: this.declaredWalk });
+        justReleased = true;
+      }
+    } else if (this.state.phase === "CHOOSING") {
       const r = this.lock.update(poseOf(s));
       this.state.stillFor = r.stillFor;
       if (r.justLocked) {
@@ -177,11 +221,31 @@ export class WimFlow {
       }
     }
     this.state.readout = readoutText(this.state.phase, s);
-    return { justLocked: justLocked, leaveChanged: leaveChanged };
+    return { justLocked: justLocked, justReleased: justReleased, justRevealed: justRevealed, leaveChanged: leaveChanged };
+  }
+
+  /** Seconds since the release (NaN before). */
+  rollTime(now: number): number {
+    return now - this.state.releaseTime;
+  }
+
+  /** Seconds since the reveal started (NaN before). */
+  revealAge(now: number): number {
+    return now - this.state.revealTime;
+  }
+
+  private newHand(hand: Hand): void {
+    this.lock = new DwellLock(hand);
+    this.release = new ReleaseDetect(hand);
   }
 
   private unlock(): void {
     this.lock.reset();
+    this.release.reset();
+    this.roll = null;
+    this.state.foul = NaN;
+    this.state.releaseTime = NaN;
+    this.state.revealTime = NaN;
     this.state.phase = "CHOOSING";
     this.state.start = NaN;
     this.state.aim = NaN;
