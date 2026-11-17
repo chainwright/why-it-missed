@@ -26,3 +26,7 @@ spk_debug_key.pem
 leaf_plugin_settings.json
 tempAssetGen/
 .virtual-scene.json
+
+# Python caches
+__pycache__/
+*.pyc

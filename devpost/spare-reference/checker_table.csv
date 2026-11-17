@@ -1,0 +1,45 @@
+leave,lh_leave,side,stand,target,laydown,made,margin,per_pin,tol,class,flag
+1,1,centre,26,20.0,20.0,True,6.23,1:Y +6.2/19.5,-2.0/+2.0,MODEL,
+2,3,left,17.5,15.0,11.5,True,6.17,2:Y +6.2/11.0,-2.0/+2.0,MODEL,
+3,2,right,28,20.0,22.0,True,5.76,3:Y +5.8/13.4,-2.1/+1.9,MODEL,
+4,6,left,16,15.0,10.0,True,5.53,4:Y +5.5/8.9,-2.2/+1.8,MODEL,
+5,5,centre,26,20.0,20.0,True,6.23,5:Y +6.2/19.5,-2.0/+2.0,MODEL,
+6,4,right,29.5,20.0,23.5,True,5.86,6:Y +5.9/8.6,-1.9/+2.1,MODEL,
+7,10,left,14.5,15.0,8.5,True,3.87,7:Y +4.9/3.9,-1.2/+1.6,MODEL,
+8,9,left,17.5,15.0,11.5,True,5.77,8:Y +5.8/11.0,-1.8/+2.1,MODEL,
+9,8,right,28,20.0,22.0,True,5.53,9:Y +5.5/13.2,-2.1/+1.7,MODEL,
+10,7,right,31,20.0,25.0,True,3.63,10:Y +5.2/3.6,-1.6/+1.1,MODEL,
+2-8,3-9,left,17.5,15.0,11.5,True,5.77,2:Y +6.2/11.0; 8:Y +5.8/11.0,-1.8/+2.0,MODEL+DEFLECTION,
+3-9,2-8,right,28,20.0,22.0,True,5.53,3:Y +5.8/13.4; 9:Y +5.5/13.2,-2.1/+1.7,MODEL+DEFLECTION,
+3-6,2-4,right,29,20.0,23.0,True,2.7,3:Y +2.7/10.3; 6:Y +4.3/10.2,-1.4/+0.8,MODEL+DEFLECTION,
+2-4,3-6,left,16.5,15.0,10.5,True,3.11,2:Y +3.1/10.0; 4:Y +4.0/10.0,-1.0/+1.2,MODEL+DEFLECTION,
+6-10,4-7,right,30.5,20.0,24.5,True,3.49,6:Y +3.5/5.5; 10:Y +3.6/5.2,-1.1/+1.1,MODEL+DEFLECTION,
+4-7,6-10,left,15,15.0,9.0,True,3.36,4:Y +3.8/5.8; 7:Y +3.4/5.5,-1.2/+1.1,MODEL+DEFLECTION,
+3-10,2-7,right,29.5,20.0,23.5,True,0.43,3:Y +1.2/8.8; 10:Y +0.4/8.4,-0.1/+0.3,HUMAN,thin (<1 board) -> bowler check
+2-7,3-10,left,16,15.0,10.0,True,0.19,2:Y +1.6/9.2; 7:Y +0.2/8.6,-0.5/+0.1,HUMAN,thin (<1 board) -> bowler check
+1-2,1-3,left,18.5,15.0,12.5,True,3.24,1:Y +3.7/12.0; 2:Y +3.2/12.0,-1.2/+1.1,MODEL+DEFLECTION,
+1-3,1-2,right,27,20.0,21.0,True,3.23,1:Y +3.2/16.5; 3:Y +3.7/16.4,-1.1/+1.1,MODEL+DEFLECTION,
+2-5,3-5,left,18.5,15.0,12.5,True,3.24,2:Y +3.2/12.0; 5:Y +3.4/12.0,-1.1/+1.1,MODEL+DEFLECTION,
+3-5,2-5,right,27,20.0,21.0,True,3.12,3:Y +3.7/16.4; 5:Y +3.1/16.4,-1.1/+1.0,MODEL+DEFLECTION,
+5-8,5-9,left,18.5,15.0,12.5,True,3.45,5:Y +3.4/12.0; 8:Y +3.5/12.0,-1.1/+1.1,MODEL+DEFLECTION,
+5-9,5-8,right,27,20.0,21.0,True,3.12,5:Y +3.1/16.4; 9:Y +3.8/16.3,-1.1/+1.0,MODEL+DEFLECTION,
+2-4-5,3-5-6,left,17.5,15.0,11.5,True,0.33,2:Y +6.2/11.0; 4:Y +0.9/11.0; 5:Y +0.3/11.0,-0.1/+0.2,HUMAN,thin (<1 board) -> bowler check
+3-5-6,2-4-5,right,28,20.0,22.0,True,0.0,3:Y +5.8/13.4; 5:Y +0.0/13.3; 6:Y +1.2/13.3,-0.3/+0.0,HUMAN,thin (<1 board) -> bowler check
+2-4-5-8,3-5-6-9,left,17.5,15.0,11.5,True,0.33,2:Y +6.2/11.0; 4:Y +0.9/11.0; 5:Y +0.3/11.0; 8:Y +5.8/11.0,-0.1/+0.2,HUMAN,thin (<1 board) -> bowler check
+3-5-6-9,2-4-5-8,right,28,20.0,22.0,True,0.0,3:Y +5.8/13.4; 5:Y +0.0/13.3; 6:Y +1.2/13.3; 9:Y +5.5/13.2,-0.3/+0.0,HUMAN,thin (<1 board) -> bowler check
+3-6-10,2-4-7,right,29.5,20.0,23.5,True,0.43,3:Y +1.2/8.8; 6:Y +5.9/8.6; 10:Y +0.4/8.4,-0.1/+0.3,HUMAN,thin (<1 board) -> bowler check
+2-4-7,3-6-10,left,16,15.0,10.0,True,0.19,2:Y +1.6/9.2; 4:Y +5.5/8.9; 7:Y +0.2/8.6,-0.5/+0.1,HUMAN,thin (<1 board) -> bowler check
+1-2-4,1-3-6,left,17.5,15.0,11.5,True,0.73,1:Y +0.7/11.0; 2:Y +6.2/11.0; 4:Y +0.9/11.0,-0.2/+0.2,HUMAN,thin (<1 board) -> bowler check
+1-3-6,1-2-4,right,28,20.0,22.0,True,0.23,1:Y +0.2/13.5; 3:Y +5.8/13.4; 6:Y +1.2/13.3,-0.3/+0.1,HUMAN,thin (<1 board) -> bowler check
+1-2-4-7,1-3-6-10,left,16.5,15.0,10.5,False,-2.26,1:N -2.3/10.0; 2:Y +3.1/10.0; 4:Y +4.0/10.0; 7:N -1.4/10.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+1-3-6-10,1-2-4-7,right,29,20.0,23.0,False,-2.77,1:N -2.8/10.5; 3:Y +2.7/10.3; 6:Y +4.3/10.2; 10:N -1.2/10.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+7-10,7-10,centre,26,20.0,20.0,False,-10.68,7:N -10.7/19.5; 10:N -10.7/19.5,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+4-6,4-6,centre,26,20.0,20.0,False,-5.04,4:N -5.0/19.5; 6:N -5.0/19.5,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+6-7-10,4-7-10,right,26,20.0,20.0,False,-10.68,6:N -5.0/19.5; 7:N -10.7/19.5; 10:N -10.7/19.5,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+4-7-10,6-7-10,left,19.5,15.0,13.5,False,-10.92,4:N -5.4/13.0; 7:N -10.9/13.0; 10:N -10.4/13.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+5-7,5-10,left,16.5,15.0,10.5,False,-2.78,5:N -2.8/10.0; 7:N -1.4/10.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+5-10,5-7,right,28.5,20.0,22.5,False,-2.75,5:N -1.6/11.7; 10:N -2.7/11.6,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+8-10,7-9,right,28,20.0,22.0,False,-5.75,8:N -5.8/13.2; 10:N -4.3/13.2,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+7-9,8-10,left,17.5,15.0,11.5,False,-5.51,7:N -4.6/11.0; 9:N -5.5/11.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+1-2-10,1-3-7,right,28,20.0,22.0,False,-5.52,1:Y +0.2/13.5; 2:N -5.5/13.4; 10:N -4.3/13.2,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
+1-3-7,1-2-10,left,17.5,15.0,11.5,False,-5.1,1:Y +0.7/11.0; 3:N -5.1/11.0; 7:N -4.6/11.0,,NOT_OFFERED,MISS: no straight line touches every pin -> not offered
