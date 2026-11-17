@@ -1,0 +1,28 @@
+# BEGIN Lens Studio managed Agents-Docs block
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+.codex/config.toml
+.claude/settings.local.json
+# END Lens Studio managed Agents-Docs block
+
+# Generated / local
+Cache/
+Workspaces/
+PluginsUserPreferences/
+Support/
+BackUp/
+.vscode/
+*.lock
+.DS_Store
+
+# signing keys never go in the repo
+spk_debug_key.pem
+*.pem
+*.key
+*.p12
+
+# Added by Lens Studio plugins (LEAF)
+leaf_plugin_settings.json
+tempAssetGen/
+.virtual-scene.json
