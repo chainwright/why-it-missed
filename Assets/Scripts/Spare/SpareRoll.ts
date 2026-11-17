@@ -11,13 +11,13 @@
 //   touched = contact(path, pin) for each standing pin (direct contact only,
 //             the gutter rule included); made = every pin touched
 //   label   = diagnose(rhLeave, start, aim, foul) (offset, declared walk)
-//   words   = sentence(label, hand)
+//   words   = spoken(sentence(label, hand)) ("1 boards" -> "1 board")
 // The roll timeline (the Lens's ball) is here too, so node can check it.
 
 import { ARROW_Y, HEAD_PIN_Y, LANE_WIDTH, MIRROR, Path, evaluate, pin_xy } from "./SpareGeometry";
 import type { Leave } from "./SpareGeometry";
 import { DEFAULT_OFFSET, recommend } from "./SpareSystem";
-import { diagnose, sentence } from "./SpareCauses";
+import { diagnose, sentence, spoken } from "./SpareCauses";
 import type { Diagnosis } from "./SpareCauses";
 import { rhEquivalent } from "./SpareRound";
 import type { Hand } from "./SpareRound";
@@ -126,7 +126,7 @@ export function computeRoll(hand: Hand, leave: Leave, start: number, aim: number
   return {
     hand: hand, leave: leave.slice().sort((a, b) => a - b), rhLeave: rh, start: start, aim: aim, foul: foul,
     offset: offset, expectedDrift: expectedDrift, laydown: laydown, made: ev.made, pins: pins, standing: standing,
-    gutterDistCm: g.dist, gutterSide: g.side, diagnosis: dg, label: dg.label, sentence: sentence(dg, hand),
+    gutterDistCm: g.dist, gutterSide: g.side, diagnosis: dg, label: dg.label, sentence: spoken(sentence(dg, hand)),
     planStart: rec.stand - expectedDrift, planTarget: rec.target,
   };
 }

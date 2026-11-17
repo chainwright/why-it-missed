@@ -128,3 +128,10 @@ export function sentence(result: Diagnosis, hand: string = "R"): string {
   const s = bits[lab.toLowerCase()];
   return s.charAt(0).toUpperCase() + s.substring(1) + ".";
 }
+
+/** What the Lens shows: the port's sentence with one fix of English, "1 boards" -> "1 board".
+ * sentence() stays the exact port of causes.py (parity with the Python reference); only the
+ * display goes through this. "11 boards" is untouched (word boundary before the 1). */
+export function spoken(s: string): string {
+  return s.replace(/\b1 boards\b/g, "1 board");
+}

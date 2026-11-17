@@ -29,12 +29,14 @@ function ownTouched(lay, aim, rhPin) {
 }
 
 const cases = loadCases();
-let gutters = 0, lefties = 0, made = 0, doubles = 0;
+let gutters = 0, lefties = 0, made = 0, doubles = 0, singular = 0;
 for (const c of cases) {
   const leave = leaveOf(c.leave);
   const r = SR.computeRoll(c.hand, leave, c.start, c.aim, c.foul, { expectedDrift: c.expected_drift, reportedMade: c.reported_made });
   check(`${c.id} label`, r.label === c.lens_says, `${r.label} vs ${c.lens_says}`);
-  check(`${c.id} sentence`, r.sentence === SC.sentence(r.diagnosis, c.hand));
+  check(`${c.id} sentence`, r.sentence === SC.spoken(SC.sentence(r.diagnosis, c.hand)));
+  check(`${c.id} no "1 boards"`, !/\b1 boards\b/.test(r.sentence), r.sentence);
+  if (r.sentence !== SC.sentence(r.diagnosis, c.hand)) singular++;
   const rh = leaveOf(c.rh_equivalent);
   const ownStandRh = rh.filter((p) => !ownTouched(c.foul - 6, c.aim, p));
   const ownStand = ownStandRh.map((p) => (c.hand === "L" ? MIR[p] : p)).sort((a, b) => a - b);
@@ -56,5 +58,5 @@ for (const c of cases) {
 check("some gutter paths", gutters > 0, gutters);
 check("ball distance clamps", SR.ballDistanceAt(-1) === 0 && Math.abs(SR.ballDistanceAt(9) - SR.ROLL_END_DIST_CM) < 1e-9);
 check("roll end = back of the deck (60 ft + 34 3/16 in)", Math.abs(SR.ROLL_END_DIST_CM - (720 + 34.1875) * 2.54) < 1e-9);
-console.log(`spare_roll: ${cases.length} cases (${lefties} left-handed, ${doubles} doubles, ${made} made by geometry, ${gutters} reach the gutter), ${n} checks, ${bad} failed`);
+console.log(`spare_roll: ${cases.length} cases (${lefties} left-handed, ${doubles} doubles, ${made} made by geometry, ${gutters} reach the gutter, ${singular} say "1 board"), ${n} checks, ${bad} failed`);
 process.exitCode = bad === 0 ? 0 : 1;

@@ -37,7 +37,7 @@ import { RevealView, AGAIN_BUTTON_NAME, NEXT_BUTTON_NAME } from "../../Scripts/R
 import { BRACKET_LEG_W_CM } from "../../Scripts/Reveal/RevealLayout";
 import { CASES } from "../../Scripts/Spare/SpareCasesData";
 import { recommend } from "../../Scripts/Spare/SpareSystem";
-import { diagnose, sentence } from "../../Scripts/Spare/SpareCauses";
+import { diagnose, sentence, spoken } from "../../Scripts/Spare/SpareCauses";
 import { ROUND_1 } from "../../Scripts/Spare/SpareRound";
 
 const IDS = ["C219", "C224", "C231", "C284", "C287", "C234", "C217", "C603", "C551"];
@@ -90,7 +90,7 @@ export class C4Reveal extends Scenario {
         const rh = r.leave.map((p) => (hand === "L" ? MIR[p] : p)).sort((x, y) => x - y);
         const drift0 = row[9];
         const dg = diagnose(rh, r.ownStart, r.ownAim, r.ownFoul, { expected_drift: drift0, reported_made: row[10] });
-        const words = sentence(dg, hand);
+        const words = spoken(sentence(dg, hand));
         const rec = recommend(rh);
         const planStart = rec.stand - drift0;
         const text = view.sentence.text;
