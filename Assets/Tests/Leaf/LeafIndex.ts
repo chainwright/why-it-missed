@@ -2,11 +2,23 @@
 import { scenariosIndex } from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator";
 import { ScenarioMetadata } from "Leaf.lspkg/Scenarios/scenario/ScenarioMetadata";
 import { SmokeScenario } from "./SmokeScenario";
+import { S1BoardPlacement } from "./S1BoardPlacement";
+import { S2Aim } from "./S2Aim";
+import { S3DwellTiming } from "./S3DwellTiming";
+import { S4PlannedWalk } from "./S4PlannedWalk";
+import { S5OneLook } from "./S5OneLook";
+import { S7Pins } from "./S7Pins";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
   @scenariosIndex
   static scenariosIndex: ScenarioMetadata[] = [
     { id: "s0-smoke", typename: SmokeScenario.getTypeName() },
+    { id: "s1-board-placement", typename: S1BoardPlacement.getTypeName() },
+    { id: "s2-aim", typename: S2Aim.getTypeName() },
+    { id: "s3-dwell-timing", typename: S3DwellTiming.getTypeName() },
+    { id: "s4-planned-walk", typename: S4PlannedWalk.getTypeName() },
+    { id: "s5-one-look", typename: S5OneLook.getTypeName() },
+    { id: "s7-pins", typename: S7Pins.getTypeName() },
   ];
 }
