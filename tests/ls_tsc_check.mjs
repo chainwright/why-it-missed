@@ -2,6 +2,7 @@
 // (lensifyts tsc-only), standalone, outside the editor. Used when the editor
 // cannot compile (e.g. a modal dialog holds the asset manager), and as a
 // stricter check (strict + noUnusedLocals) than the project needs.
+// strictPropertyInitialization is off: @input fields are filled by Lens Studio.
 //
 // lensifyts exits 0 even on type errors, so this script reads its output and
 // exits 1 if any "error TS" line appears.
@@ -13,7 +14,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT } from "./case_runner.mjs";
 
-const LENSIFYTS = "/Applications/Lens Studio.app/Contents/Plugins/Es_TypeScriptCompilationManager.bundle/lensifyts";
+const BUNDLE = "/Applications/Lens Studio.app/Contents/Plugins/Es_TypeScriptCompilationManager.bundle";
+const LENSIFYTS = join(BUNDLE, "lensifyts");
+// Lens Studio's own declarations: StudioLib (this project's Support/) and the
+// component layer (BaseScriptComponent, @component/@input decorators) shipped
+// with the app.
+const DECL = join(BUNDLE, "TypeScript", "lib", "LensifyTS", "Declarations");
 
 function walk(d) {
   let out = [];
@@ -32,9 +38,9 @@ writeFileSync(cfg, JSON.stringify({
   compilerOptions: {
     module: "commonjs", target: "es2021", isolatedModules: true, noEmit: true,
     skipDefaultLibCheck: true, lib: ["es2021"], types: [],
-    strict: true, noImplicitReturns: true, noUnusedLocals: true,
+    strict: true, strictPropertyInitialization: false, noImplicitReturns: true, noUnusedLocals: true,
   },
-  files: [join(ROOT, "Support", "StudioLib.d.ts")].concat(files),
+  files: [join(ROOT, "Support", "StudioLib.d.ts"), join(DECL, "BaseScriptComponent.d.ts"), join(DECL, "Decorators.d.ts"), join(DECL, "UIControl.d.ts")].concat(files),
 }, null, 1));
 let text = "";
 try {

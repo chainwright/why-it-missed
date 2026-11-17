@@ -1,0 +1,135 @@
+// Builds the stand-in lane at real size under this SceneObject (the "Lane"
+// root) from LaneLayout / LaneMeshes, so every number has one source.
+// Wiring happens in OnStartEvent, never in onAwake.
+//
+// The display is additive (black = transparent): wood is mid-tone, board
+// lines faint, marks and pins light. Flat overlays (board lines, foul line,
+// dots, arrows) write no depth and skip the depth test; their order is set by
+// hand with renderOrder, never left to the engine's sort.
+//
+// Before the roll NOTHING of the system is drawn here: no recommended board,
+// no target highlight, no line. This builds only the lane itself.
+
+import { FLOATS_PER_VERTEX, boardLineMesh, foulLineMesh, gutterMesh, marksMesh, pinMesh, woodMesh } from "./LaneMeshes";
+import type { MeshData } from "./LaneMeshes";
+import { pinPos } from "./LaneLayout";
+
+// colours (linear RGBA), fixed in code on purpose (not @input defaults)
+const WOOD_RGBA = [0.46, 0.33, 0.2, 1];
+const GUTTER_RGBA = [0.2, 0.2, 0.22, 1];
+const BOARD_LINE_RGBA = [0.56, 0.42, 0.27, 1];
+const FOUL_RGBA = [0.85, 0.85, 0.82, 1];
+const MARK_RGBA = [0.9, 0.86, 0.72, 1];
+const PIN_RGBA = [0.92, 0.92, 0.9, 1];
+
+// draw order, by hand
+const ORDER_GUTTER = 0;
+const ORDER_WOOD = 1;
+const ORDER_BOARD_LINES = 2;
+const ORDER_FOUL = 3;
+const ORDER_MARKS = 4;
+const ORDER_PINS = 10;
+
+@component
+export class LaneBuilder extends BaseScriptComponent {
+  @input
+  @hint("A plain unlit material; it is cloned per colour")
+  baseMaterial: Material;
+
+  static instance: LaneBuilder | null = null;
+
+  private pins: SceneObject[] = [];
+  private built = false;
+
+  onAwake(): void {
+    this.createEvent("OnStartEvent").bind(() => this.build());
+  }
+
+  /** True once the lane geometry exists. */
+  isBuilt(): boolean {
+    return this.built;
+  }
+
+  /** Show or hide pin 1..10 (by pin number). */
+  setPinVisible(pin: number, visible: boolean): void {
+    const o = this.pins[pin - 1];
+    if (o) o.enabled = visible;
+  }
+
+  isPinVisible(pin: number): boolean {
+    const o = this.pins[pin - 1];
+    return o ? o.enabled : false;
+  }
+
+  /** Show exactly the pins in `standing`, hide the rest. */
+  showPins(standing: number[]): void {
+    for (let p = 1; p <= 10; p++) this.setPinVisible(p, standing.indexOf(p) >= 0);
+  }
+
+  private build(): void {
+    if (this.built) return;
+    if (!this.baseMaterial) {
+      console.error("[LaneBuilder] baseMaterial is not assigned; lane not built");
+      return;
+    }
+    LaneBuilder.instance = this;
+    this.addPart("Gutters", gutterMesh(), GUTTER_RGBA, ORDER_GUTTER, false);
+    this.addPart("Wood", woodMesh(), WOOD_RGBA, ORDER_WOOD, false);
+    this.addPart("BoardLines", boardLineMesh(), BOARD_LINE_RGBA, ORDER_BOARD_LINES, true);
+    this.addPart("FoulLine", foulLineMesh(), FOUL_RGBA, ORDER_FOUL, true);
+    this.addPart("Marks", marksMesh(), MARK_RGBA, ORDER_MARKS, true);
+
+    const pinRender = this.makeMesh(pinMesh());
+    const pinMat = this.makeMaterial(PIN_RGBA, false);
+    const deck = global.scene.createSceneObject("Pins");
+    deck.setParent(this.sceneObject);
+    for (let p = 1; p <= 10; p++) {
+      const o = global.scene.createSceneObject("Pin " + p);
+      o.setParent(deck);
+      const pos = pinPos(p);
+      o.getTransform().setLocalPosition(new vec3(pos.x, 0, pos.z));
+      const rmv = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+      rmv.mesh = pinRender;
+      rmv.mainMaterial = pinMat;
+      rmv.setRenderOrder(ORDER_PINS);
+      this.pins.push(o);
+    }
+    this.built = true;
+    console.log("[LaneBuilder] lane built: wood, gutters, board lines, foul line, dots, arrows, 10 pins");
+  }
+
+  private addPart(name: string, data: MeshData, rgba: number[], order: number, overlay: boolean): void {
+    const o = global.scene.createSceneObject(name);
+    o.setParent(this.sceneObject);
+    const rmv = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+    rmv.mesh = this.makeMesh(data);
+    rmv.mainMaterial = this.makeMaterial(rgba, overlay);
+    rmv.setRenderOrder(order);
+  }
+
+  private makeMaterial(rgba: number[], overlay: boolean): Material {
+    const m = this.baseMaterial.clone();
+    m.mainPass.baseColor = new vec4(rgba[0], rgba[1], rgba[2], rgba[3]);
+    m.mainPass.twoSided = true;
+    if (overlay) {
+      m.mainPass.depthWrite = false;
+      m.mainPass.depthTest = false;
+    }
+    return m;
+  }
+
+  private makeMesh(data: MeshData): RenderMesh {
+    const mb = new MeshBuilder([
+      { name: "position", components: 3 },
+      { name: "normal", components: 3, normalized: true },
+      { name: "texture0", components: 2 },
+    ]);
+    mb.topology = MeshTopology.Triangles;
+    mb.indexType = MeshIndexType.UInt16;
+    if (data.verts.length % FLOATS_PER_VERTEX !== 0) throw new Error("[LaneBuilder] bad vertex data");
+    mb.appendVerticesInterleaved(data.verts);
+    mb.appendIndices(data.indices);
+    mb.updateMesh();
+    return mb.getMesh();
+  }
+}
