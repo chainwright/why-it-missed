@@ -145,7 +145,17 @@ export function glowPulse(t: number): number {
 export const SENTENCE_AHEAD_CM = 120; // floor distance ahead of the eye
 export const SENTENCE_CAP_CM = 4; // preferred cap height
 export const SENTENCE_MIN_CAP_CM = 2.6; // long two-part sentences step down to fit the band
-export const SENTENCE_WRAP_CM = 46; // text block width
+export const SENTENCE_WRAP_CM = 40; // text block width
+// During the reveal the leave rack joins the sentence's row (session 6: the
+// rack's 25 deg spot and the sentence's band are the same 20..32 deg slot from
+// the foul line, so the first still had the text over the rack): scaled
+// REVEAL_RACK_SCALE, its top level with the text's top, left of the text.
+// Row, left to right: rack | gap | text | gap | buttons.
+export const REVEAL_RACK_SCALE = 0.6;
+export const REVEAL_RACK_GAP_CM = 3;
+/** the rack's full width and its extent above its centre at scale 1 (UiLayout: 20 cm, +9.5 cm) */
+export const RACK_W_AT_1_CM = 20;
+export const RACK_TOP_AT_1_CM = 9.5;
 export const BUTTON_W_CM = 11;
 export const BUTTON_H_CM = 10;
 export const BUTTON_GAP_CM = 3;
@@ -196,8 +206,9 @@ export function placeSentence(p: V3, yawDeg: number): SentencePose {
   const yr = yawDeg / R2D;
   const fwd = { x: Math.sin(yr), z: -Math.cos(yr) };
   const right = { x: Math.cos(yr), y: 0, z: Math.sin(yr) };
-  const total = SENTENCE_WRAP_CM + BUTTONS_SIDE_GAP_CM + BUTTON_W_CM;
-  const shift = -(total / 2 - SENTENCE_WRAP_CM / 2); // block centre left of the heading
+  const rackW = RACK_W_AT_1_CM * REVEAL_RACK_SCALE;
+  const total = rackW + REVEAL_RACK_GAP_CM + SENTENCE_WRAP_CM + BUTTONS_SIDE_GAP_CM + BUTTON_W_CM;
+  const shift = -total / 2 + rackW + REVEAL_RACK_GAP_CM + SENTENCE_WRAP_CM / 2; // the whole row centred on the heading
   const a = SENTENCE_AHEAD_CM;
   const topY = p.y - Math.tan(band.top / R2D) * a;
   const botY = p.y - Math.tan(band.bottom / R2D) * a;
@@ -211,6 +222,14 @@ export function placeSentence(p: V3, yawDeg: number): SentencePose {
   return {
     top: { x: cx, y: topY, z: cz }, foot: { x: cx, y: 0, z: cz }, maxHeightCm: maxH,
     again: btn(BUTTON_H_CM / 2), next: btn(BUTTON_H_CM * 1.5 + BUTTON_GAP_CM), right: right, yawDeg: yawDeg,
+  };
+}
+
+/** The rack's position in the sentence block's plane during the reveal (block-local cm: x right, y up from the text's top). */
+export function revealRackLocal(): { x: number; y: number; scale: number } {
+  return {
+    x: -SENTENCE_WRAP_CM / 2 - REVEAL_RACK_GAP_CM - (RACK_W_AT_1_CM * REVEAL_RACK_SCALE) / 2,
+    y: -RACK_TOP_AT_1_CM * REVEAL_RACK_SCALE, scale: REVEAL_RACK_SCALE,
   };
 }
 

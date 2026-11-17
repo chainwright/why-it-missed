@@ -44,7 +44,15 @@ export interface DriveRun {
 export async function driveCase(a: FrameAudit, id: string, walkThrough: boolean = false, maxS: number = 9): Promise<DriveRun> {
   const h = a.h;
   const flow = h.main.flow;
-  const p = flow.plantCase(id);
+  // "deal:start:aim:foul" drives the leave already dealt (flow.deal) with these numbers; otherwise plant case `id`
+  let p = null as ReturnType<typeof flow.plantCase>;
+  if (id.indexOf("deal:") === 0) {
+    const n = id.substring(5).split(":").map(Number);
+    p = { hand: flow.state.hand, leave: flow.state.leave.slice(), rhLeave: flow.state.rhLeave.slice(), start: n[0], aim: n[1], foul: n[2],
+      expected: "", expectedDrift: 0, reportedMade: null };
+  } else {
+    p = flow.plantCase(id);
+  }
   if (!p) throw new Error("no case " + id);
   const hand = p.hand as HandK;
   const lb = LaneBuilder.instance as LaneBuilder;

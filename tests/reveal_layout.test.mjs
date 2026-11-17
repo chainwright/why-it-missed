@@ -63,11 +63,20 @@ for (const z of [0, 20, 40, -10]) {
   check(`z ${z}: band between the aim marks and the dots-row marks`, band.top > markDeps[0] && band.bottom < Math.min(markDeps[1], markDeps[2]), JSON.stringify(band));
   check(`z ${z}: block top at the band top`, Math.abs(dep(p.top) - band.top) < 0.01);
   check(`z ${z}: block room >= 2 lines of 4 cm`, p.maxHeightCm >= 2 * 4 * 1.4, p.maxHeightCm);
-  // inside the frame at the working look (28 deg down): vertical +-18.3, horizontal +-16.1
-  const vTop = dep(p.top) - 28, vBot = band.bottom - 28;
-  const hLeft = Math.atan2(-RL.SENTENCE_WRAP_CM / 2 + (p.top.x), 120) * R2D;
-  const hRight = Math.atan2(p.again.x + RL.BUTTON_W_CM / 2, 120) * R2D;
-  check(`z ${z}: block and buttons inside the frame`, RL.insideFrame(hLeft, vTop) && RL.insideFrame(hRight, vBot), `${hLeft} ${hRight} ${vTop} ${vBot}`);
+  // inside the frame at the working look (28 deg down), in the camera's own frame: the row's outer corners
+  const pr = 28 / R2D;
+  const fw = { y: -Math.sin(pr), z: -Math.cos(pr) }, upv = { y: Math.cos(pr), z: -Math.sin(pr) };
+  const ang = (x, y, zz) => {
+    const rx = x - eye.x, ry = y - eye.y, rz = zz - eye.z;
+    const d = ry * fw.y + rz * fw.z;
+    return { h: Math.atan2(rx, d) * R2D, v: Math.atan2(ry * upv.y + rz * upv.z, d) * R2D };
+  };
+  const rk = RL.revealRackLocal();
+  const left = p.top.x + rk.x - (RL.RACK_W_AT_1_CM * rk.scale) / 2;
+  const right = p.again.x + RL.BUTTON_W_CM / 2;
+  const botY = p.top.y - p.maxHeightCm;
+  const corners = [ang(left, p.top.y, p.top.z), ang(right, p.top.y, p.top.z), ang(left, botY, p.top.z), ang(right, botY, p.top.z)];
+  check(`z ${z}: rack, block and buttons inside the frame`, corners.every((c) => RL.insideFrame(c.h, c.v)), JSON.stringify(corners.map((c) => [c.h.toFixed(1), c.v.toFixed(1)])));
   check(`z ${z}: buttons 3 cm apart, beside the block`, Math.abs((p.again.y - p.next.y) - (RL.BUTTON_H_CM + RL.BUTTON_GAP_CM)) < 1e-9 && p.again.x - p.top.x > RL.SENTENCE_WRAP_CM / 2);
 }
 console.log(`reveal_layout: ${n} checks, ${bad} failed (labels ${JSON.stringify(kinds)})`);

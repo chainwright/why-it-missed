@@ -195,8 +195,10 @@ export class WimUI extends BaseScriptComponent {
     root.setWorldRotation(quat.quatIdentity());
     root.setWorldPosition(laneOrigin);
 
-    // rack: lazy follow, faces the eye
-    if (isFinite(eye.x) && rackNeedsReplace(this.rackPose, eye, yawDeg)) {
+    // rack: lazy follow, faces the eye (during the reveal the reveal holds it in the sentence's row)
+    const held = this.reveal !== null && this.reveal.rackHeld;
+    if (held) this.rackPose = null; // re-placed on the first frame after the reveal clears
+    if (!held && isFinite(eye.x) && rackNeedsReplace(this.rackPose, eye, yawDeg)) {
       const r = placeRack(eye, isFinite(yawDeg) ? yawDeg : 0, hand);
       this.rackPose = r;
       this.rackPlacements++;

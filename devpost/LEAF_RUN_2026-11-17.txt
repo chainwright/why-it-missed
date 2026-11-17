@@ -1322,3 +1322,238 @@ I 02:07:17.929 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [De
 I 02:07:17.929 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 72.315s][c3-release-and-roll] FAILED - AssertionError: Expected: "0" - Received: "9"
 I 02:07:17.934 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c3-release-and-roll failed.
 
+===== session 6: c4-reveal, first run: PASSED | 2026-11-17 02:10:34 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3665738
+I 02:08:49.475 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:08:49.483 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s0-smoke
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s1-board-placement
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s2-aim
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s3-dwell-timing
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s4-planned-walk
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s5-one-look
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s7-pins
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c1-leave-and-board
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c2-dwell-lock
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c3-release-and-roll
+I 02:08:49.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c4-reveal
+I 02:08:49.888 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 11 scenario(s) from preview.
+I 02:08:49.888 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 02:08:50.018 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 02:08:50.018 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 02:08:58.411 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:08:58.411 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C219 bloom: strip 0.026 tick 0.026 bracket 0.309 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:08:58.411 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C219 sentence block 44.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:06.789 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:09:06.789 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C224 bloom: strip 0.020 tick 0.020 bracket 0.312 dot 0.602 ring 0.602 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:09:06.789 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C224 sentence block 44.7 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:15.167 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 02:09:15.167 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C231 bloom: strip 0.024 tick 0.024 bracket 0.311 dot 0.603 ring 0.603 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 02:09:15.167 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C231 sentence block 44.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:23.563 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:09:23.563 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C284 bloom: strip 0.023 tick 0.023 bracket 0.312 dot 0.622 ring 0.622 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:09:23.563 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C284 sentence block 46.4 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:31.966 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:09:31.966 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.312 dot 0.601 ring 0.601 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:09:31.966 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C287 sentence block 43.7 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:40.345 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 02:09:40.345 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C234 bloom: strip 0.022 tick 0.022 bracket 0.311 dot 0.620 ring 0.620 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:09:40.346 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C234 sentence block 45.8 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:48.702 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 02:09:48.703 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:09:57.101 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:09:57.101 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C603 bloom: strip 0.021 tick 0.021 bracket 0.310 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:09:57.101 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C603 sentence block 44.9 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:10:05.475 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:10:05.475 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C551 bloom: strip 0.023 tick 0.023 bracket 0.312 dot 0.623 ring 0.623 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:10:05.475 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C551 sentence block 41.2 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:10:15.611 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:182] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 02:10:25.702 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 02:10:25.702 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:201] [C4] audited 4149 frames (811 in REVEAL); allow-list failures before the reveal 0
+I 02:10:25.702 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] checks failed: 0
+I 02:10:25.702 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.685s]PASSED: c4-reveal
+I 02:10:25.702 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.685s][c4-reveal] PASSED
+I 02:10:25.710 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
+
+===== session 6: c4-reveal with the Lens BROKEN ON PURPOSE (marks drawn 1.35 cm = half a board off): FAILED expected | 2026-11-17 02:13:30 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3717556
+I 02:11:44.047 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:11:44.053 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s0-smoke
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s1-board-placement
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s2-aim
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s3-dwell-timing
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s4-planned-walk
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s5-one-look
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: s7-pins
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: c1-leave-and-board
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: c2-dwell-lock
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: c3-release-and-roll
+I 02:11:44.353 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: c4-reveal
+I 02:11:44.484 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 11 scenario(s) from preview.
+I 02:11:44.484 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 02:11:44.617 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 02:11:44.617 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 02:11:53.042 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C219 strip on the start board 0.499
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C219 tick on the plan start
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C219 dot on the aim board
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C219 ring on the target
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C219 bracket ends on start and foul -28.38,-20.27 vs -29.73,-21.62
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C219 bloom: strip 0.026 tick 0.026 bracket 0.311 dot 0.623 ring 0.623 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:11:53.043 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C219 sentence block 44.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C224 strip on the start board 0.499
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C224 tick on the plan start
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C224 dot on the aim board
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C224 ring on the target
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C224 minimal bracket on the foul board
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C224 bloom: strip 0.024 tick 0.024 bracket 0.312 dot 0.602 ring 0.602 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:12:01.399 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C224 sentence block 44.7 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C231 strip on the start board 0.499
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C231 tick on the plan start
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C231 dot on the aim board
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C231 ring on the target
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C231 minimal bracket on the foul board
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C231 bloom: strip 0.022 tick 0.022 bracket 0.305 dot 0.620 ring 0.620 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 02:12:09.774 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C231 sentence block 44.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C284 strip on the start board 0.499
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C284 tick on the plan start
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C284 dot on the aim board
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C284 ring on the target
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C284 bracket ends on start and foul -31.08,-25.68 vs -32.43,-27.03
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C284 bloom: strip 0.024 tick 0.024 bracket 0.309 dot 0.624 ring 0.624 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:12:18.153 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C284 sentence block 46.4 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:26.530 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:12:26.530 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C287 strip on the start board 0.499
+I 02:12:26.530 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C287 tick on the plan start
+I 02:12:26.530 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C287 dot on the aim board
+I 02:12:26.531 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C287 ring on the target
+I 02:12:26.531 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C287 bracket ends on start and foul -25.68,-20.27 vs -27.03,-21.62
+I 02:12:26.531 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.311 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:12:26.531 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C287 sentence block 43.7 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:34.908 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C234 strip on the start board 0.499
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C234 tick on the plan start
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C234 dot on the aim board
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C234 ring on the target
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C234 minimal bracket on the foul board
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C234 bloom: strip 0.023 tick 0.023 bracket 0.312 dot 0.602 ring 0.602 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:12:34.909 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C234 sentence block 45.8 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:43.311 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 02:12:43.311 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C603 strip on the start board 0.499
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C603 tick on the plan start
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C603 dot on the aim board
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C603 ring on the target
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C603 bracket ends on start and foul 22.97,31.08 vs 21.62,29.73
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C603 bloom: strip 0.022 tick 0.022 bracket 0.311 dot 0.614 ring 0.614 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:12:51.686 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C603 sentence block 44.9 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:13:00.064 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C551 strip on the start board 0.499
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C551 tick on the plan start
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C551 dot on the aim board
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C551 ring on the target
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:61] [C4] FAIL C551 bracket ends on start and foul -13.52,-8.11 vs -14.87,-9.46
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C551 bloom: strip 0.023 tick 0.023 bracket 0.311 dot 0.602 ring 0.602 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:13:00.065 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C551 sentence block 41.2 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:13:10.175 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:182] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 02:13:20.273 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:197] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 02:13:20.273 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:201] [C4] audited 4148 frames (811 in REVEAL); allow-list failures before the reveal 0
+I 02:13:20.273 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] checks failed: 40
+I 02:13:20.273 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 95.657s]FAILED: c4-reveal - AssertionError: Expected: "0" - Received: "40"
+I 02:13:20.273 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 95.657s][c4-reveal] FAILED - AssertionError: Expected: "0" - Received: "40"
+I 02:13:20.280 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c4-reveal failed.
+
+===== session 6: s8-reveal-stills (stills only; first layout, sentence over the rack) | 2026-11-17 02:15:51 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3804417
+I 02:14:03.516 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:14:03.527 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s0-smoke
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s1-board-placement
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s2-aim
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s3-dwell-timing
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s4-planned-walk
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s5-one-look
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s7-pins
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c1-leave-and-board
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c2-dwell-lock
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c3-release-and-roll
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: c4-reveal
+I 02:14:03.800 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.109s]Register scenario: s8-reveal-stills
+I 02:14:03.934 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 02:14:03.934 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s8-reveal-stills
+I 02:14:04.079 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s8-reveal-stills with args: []
+I 02:14:04.079 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 02:14:12.482 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:26] [S8] HOLD C219 DRIFT "Your walk drifted 3 boards right."
+I 02:14:26.504 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:28] [S8] END C219
+I 02:14:34.882 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:26] [S8] HOLD C217 MADE "Made."
+I 02:14:48.904 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:28] [S8] END C217
+I 02:14:57.283 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:26] [S8] HOLD C284 MIXED:drift+start "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark."
+I 02:15:11.291 [Preview 1] [Assets/Tests/Leaf/S8RevealStills.ts:28] [S8] END C284
+I 02:15:11.291 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 67.212s]PASSED: s8-reveal-stills
+I 02:15:11.291 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 67.212s][s8-reveal-stills] PASSED
+I 02:15:11.297 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s8-reveal-stills completed successfully.
+
+===== session 6: c4-reveal after the rack-in-row fix (+ no-overlap and rack-in-frame checks): PASSED | 2026-11-17 02:18:44 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3859841
+I 02:16:58.634 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:16:58.644 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s0-smoke
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s1-board-placement
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s2-aim
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s3-dwell-timing
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s4-planned-walk
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s5-one-look
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s7-pins
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: c1-leave-and-board
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: c2-dwell-lock
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: c3-release-and-roll
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: c4-reveal
+I 02:16:58.914 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.113s]Register scenario: s8-reveal-stills
+I 02:16:59.049 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 12 scenario(s) from preview.
+I 02:16:59.050 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 02:16:59.224 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 02:16:59.224 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 02:17:07.638 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:17:07.638 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C219 bloom: strip 0.025 tick 0.025 bracket 0.310 dot 0.620 ring 0.620 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:17:07.638 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:07.639 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.660,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:15.994 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:17:15.994 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C224 bloom: strip 0.022 tick 0.022 bracket 0.312 dot 0.602 ring 0.602 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:17:15.994 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C224 sentence block 35.9 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:15.994 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.709,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:24.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 02:17:24.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C231 bloom: strip 0.022 tick 0.022 bracket 0.310 dot 0.602 ring 0.602 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 02:17:24.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C231 sentence block 40.6 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:24.351 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.773,0.405 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:32.749 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 02:17:32.749 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C284 bloom: strip 0.023 tick 0.023 bracket 0.309 dot 0.621 ring 0.621 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:17:32.749 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C284 sentence block 39.5 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:32.750 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.758,0.508 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:41.106 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:17:41.106 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C287 bloom: strip 0.024 tick 0.024 bracket 0.313 dot 0.600 ring 0.600 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:17:41.106 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C287 sentence block 40.9 x 18.3 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:41.106 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.508 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:49.524 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 4.00 cm; marks 5; check false
+I 02:17:49.524 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C234 bloom: strip 0.022 tick 0.022 bracket 0.310 dot 0.601 ring 0.601 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 02:17:49.524 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C234 sentence block 41.0 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:49.524 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.516 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:17:57.907 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 02:17:57.907 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:17:57.907 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.376,0.339 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:18:06.262 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 02:18:06.263 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C603 bloom: strip 0.023 tick 0.023 bracket 0.312 dot 0.609 ring 0.609 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 02:18:06.263 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:18:06.263 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.290,0.660,0.396 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:18:14.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:101] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 boards left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 02:18:14.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:149] [C4] C551 bloom: strip 0.022 tick 0.022 bracket 0.312 dot 0.601 ring 0.601 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 02:18:14.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:170] [C4] C551 sentence block 40.9 x 19.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 02:18:14.659 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:188] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.022,0.286,0.191,0.465 text 0.218,0.291,0.778,0.517 Again 0.824,0.286,0.978,0.405 Next 0.820,0.440,0.972,0.557
+I 02:18:24.771 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:201] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 02:18:34.882 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:216] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 02:18:34.883 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:220] [C4] audited 4147 frames (808 in REVEAL); allow-list failures before the reveal 0
+I 02:18:34.883 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:222] [C4] checks failed: 0
+I 02:18:34.883 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.659s]PASSED: c4-reveal
+I 02:18:34.883 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 95.659s][c4-reveal] PASSED
+I 02:18:34.890 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
+

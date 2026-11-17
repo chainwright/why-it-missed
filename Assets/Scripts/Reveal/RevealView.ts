@@ -10,7 +10,7 @@
 // stalk and buttons above the rack (20..22).
 
 import { BLOOM_S, BUTTON_GAP_CM, BUTTON_H_CM, BUTTON_W_CM, BUTTONS_SIDE_GAP_CM, GLOW_AT_S, GLOW_MIX, GLOW_SCALE, GREEN_RGBA,
-  AMBER_RGBA, SENTENCE_CAP_CM, SENTENCE_MIN_CAP_CM, SENTENCE_WRAP_CM, bloom, glowPulse, placeSentence, revealMarks } from "./RevealLayout";
+  AMBER_RGBA, revealRackLocal, SENTENCE_CAP_CM, SENTENCE_MIN_CAP_CM, SENTENCE_WRAP_CM, bloom, glowPulse, placeSentence, revealMarks } from "./RevealLayout";
 import type { Mark, SentencePose } from "./RevealLayout";
 import { bracketMesh, checkMesh, ovalMesh, ringOvalMesh, stripMesh, tickMesh } from "./RevealMeshes";
 import type { MeshData } from "../Lane/LaneMeshes";
@@ -65,6 +65,9 @@ export class RevealView {
   onAgain: (() => void) | null = null;
   onNext: (() => void) | null = null;
 
+  /** the rack, while the reveal holds it in the sentence's row */
+  readonly rack: SceneObject;
+  rackHeld = false;
   private base: Material;
   private textSizePerCm: number;
   private buttonsReady = 0;
@@ -72,6 +75,7 @@ export class RevealView {
 
   constructor(uiRoot: SceneObject, rack: SceneObject, base: Material, textSizePerCm: number) {
     this.base = base;
+    this.rack = rack;
     this.textSizePerCm = textSizePerCm;
     this.root = this.child(uiRoot, "Reveal");
     this.block = this.child(this.root, "Sentence Block");
@@ -129,14 +133,23 @@ export class RevealView {
     this.root.enabled = true;
     // buttons sit in the block's plane, a column beside the text (right), top-aligned
     const bx = SENTENCE_WRAP_CM / 2 + BUTTONS_SIDE_GAP_CM + BUTTON_W_CM / 2;
-    this.placeButton(this.againObj, bx, -BUTTON_H_CM / 2);
-    this.placeButton(this.nextObj, bx, -BUTTON_H_CM * 1.5 - BUTTON_GAP_CM);
+    this.placeInBlock(this.againObj, bx, -BUTTON_H_CM / 2);
+    this.placeInBlock(this.nextObj, bx, -BUTTON_H_CM * 1.5 - BUTTON_GAP_CM);
     this.showButtons(false);
     this.check.enabled = false;
+    // the rack joins the row, left of the text, in the block's plane
+    const rl = revealRackLocal();
+    this.placeInBlock(this.rack, rl.x, rl.y);
+    this.rack.getTransform().setLocalScale(new vec3(rl.scale, rl.scale, rl.scale));
+    this.rackHeld = true;
   }
 
-  /** Clear everything (Again / Next leave / a new leave). */
+  /** Clear everything (Again / Next leave / a new leave). WimUI re-places the rack when rackHeld drops. */
   clear(): void {
+    if (this.rackHeld) {
+      this.rack.getTransform().setLocalScale(vec3.one());
+      this.rackHeld = false;
+    }
     for (const m of this.marks) m.obj.destroy();
     this.marks = [];
     this.result = null;
@@ -179,7 +192,8 @@ export class RevealView {
       if (v.obj.enabled !== b > 0) v.obj.enabled = b > 0;
       const g = v.mark.glow ? pulse : 0;
       const s = b * (1 + (GLOW_SCALE - 1) * g);
-      v.obj.getTransform().setLocalScale(new vec3(s, 1, s));
+      // the bracket's width IS the drift: its glow thickens it (z) but never moves its ends (x)
+      v.obj.getTransform().setLocalScale(new vec3(v.mark.kind === "bracket" ? b : s, 1, s));
       const k = GLOW_MIX * g;
       v.mat.mainPass.baseColor = new vec4(v.base[0] + (1 - v.base[0]) * k, v.base[1] + (1 - v.base[1]) * k, v.base[2] + (1 - v.base[2]) * k, 1);
     }
@@ -196,7 +210,7 @@ export class RevealView {
     t.text = text;
     // the stalk: a thin bar at the block's left edge, as tall as the band
     const m: MeshData = { verts: [], indices: [] };
-    const x0 = -SENTENCE_WRAP_CM / 2 - 2.0, w = 0.5;
+    const x0 = -SENTENCE_WRAP_CM / 2 - 1.4, w = 0.5;
     m.verts.push(x0, 0, 0, 0, 0, 1, 0, 0, x0 + w, 0, 0, 0, 0, 1, 1, 0, x0 + w, -maxH, 0, 0, 0, 1, 1, 1, x0, -maxH, 0, 0, 0, 1, 0, 1);
     m.indices.push(0, 2, 1, 0, 3, 2);
     (this.stalk.getComponent("Component.RenderMeshVisual") as RenderMeshVisual).mesh = this.mesh(m);
@@ -252,8 +266,8 @@ export class RevealView {
     return o;
   }
 
-  private placeButton(o: SceneObject, x: number, y: number): void {
-    // buttons live under the UI root; place them in the block's plane
+  private placeInBlock(o: SceneObject, x: number, y: number): void {
+    // buttons and the rack live under the UI root; place them in the block's plane
     const bt = this.block.getTransform();
     const q = bt.getLocalRotation();
     const off = q.multiplyVec3(new vec3(x, y, 0));
