@@ -76,6 +76,10 @@ export class WimUI extends BaseScriptComponent {
   tickPlays = 0;
   /** isPlaying() right after the last play() */
   tickWasPlaying = false;
+  /** frames, since the last play(), on which the AudioComponent reported isPlaying() */
+  tickPlayingFrames = 0;
+  /** the AudioComponent's own on-finish callbacks (one per completed play) */
+  tickFinished = 0;
   /** where the last tick played, lane-local cm */
   tickAt: V3 = { x: NaN, y: NaN, z: NaN };
   /** the last rack placement (lane-local) */
@@ -148,6 +152,9 @@ export class WimUI extends BaseScriptComponent {
     a.volume = TICK_VOLUME;
     a.playbackMode = Audio.PlaybackMode.LowLatency;
     a.spatialAudio.enabled = true;
+    a.setOnFinish(() => {
+      this.tickFinished++;
+    });
     this.tickAudio = a;
 
     this.built = true;
@@ -210,6 +217,8 @@ export class WimUI extends BaseScriptComponent {
       if (this.sizeLogged) console.log(`[WimUI] readout "${readoutText}" size ${this.readout.size}: local aabb x ${mn.x.toFixed(2)}..${mx.x.toFixed(2)} y ${mn.y.toFixed(2)}..${mx.y.toFixed(2)} cm`);
     }
 
+    if (this.tickAudio && this.tickAudio.isPlaying()) this.tickPlayingFrames++;
+
     // corner tag, head-locked
     const a = tagAnchor();
     const q = camT.getWorldRotation();
@@ -223,6 +232,7 @@ export class WimUI extends BaseScriptComponent {
     if (!this.tickAudio || !this.tickObj) return;
     this.tickObj.getTransform().setLocalPosition(new vec3(foot.x, foot.y, foot.z));
     this.tickAt = { x: foot.x, y: foot.y, z: foot.z };
+    this.tickPlayingFrames = 0;
     this.tickAudio.play(1);
     this.tickPlays++;
     this.tickWasPlaying = this.tickAudio.isPlaying();

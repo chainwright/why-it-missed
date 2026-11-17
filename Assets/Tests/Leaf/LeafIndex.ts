@@ -9,6 +9,7 @@ import { S4PlannedWalk } from "./S4PlannedWalk";
 import { S5OneLook } from "./S5OneLook";
 import { S7Pins } from "./S7Pins";
 import { C1LeaveAndBoard } from "./C1LeaveAndBoard";
+import { C2DwellLock } from "./C2DwellLock";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -22,5 +23,6 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "s5-one-look", typename: S5OneLook.getTypeName() },
     { id: "s7-pins", typename: S7Pins.getTypeName() },
     { id: "c1-leave-and-board", typename: C1LeaveAndBoard.getTypeName() },
+    { id: "c2-dwell-lock", typename: C2DwellLock.getTypeName() },
   ];
 }

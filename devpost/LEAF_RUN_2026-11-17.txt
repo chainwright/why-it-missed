@@ -762,3 +762,440 @@ I 01:42:02.797 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:42:02.797 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.920s][c1-leave-and-board] PASSED
 I 01:42:02.801 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c1-leave-and-board completed successfully.
 
+===== c2-dwell-lock, first run (FAILED on one check only: AudioComponent.isPlaying() false right after play(); everything else held) | 2026-11-17 01:44:12 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3035796
+I 01:43:31.718 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:43:31.729 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s0-smoke
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s1-board-placement
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s2-aim
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s3-dwell-timing
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s4-planned-walk
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s5-one-look
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s7-pins
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c1-leave-and-board
+I 01:43:31.928 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c2-dwell-lock
+I 01:43:32.028 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:43:32.028 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 01:43:32.076 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 01:43:32.076 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:43:33.143 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 1.0003 s of Lens time (previous frame 0.9786 s, max frame dt 26.6 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 01:43:33.144 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (a) tick audio playing
+I 01:43:33.812 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:96] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 01:43:35.189 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:110] [C2] (b) held 0.8220 s, stepped 5 cm (window restarts: stillFor 0.0000), 0.5 s more: phase CHOOSING, readout visible true "29"
+I 01:43:38.227 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:132] [C2] (c) creep 2.5 cm/s for 3 s: locked false, longest still window 0.6026 s
+I 01:43:41.267 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:132] [C2] (d) turn 0.4 deg/s for 3 s: locked false, longest still window 0.6310 s
+I 01:43:42.789 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:146] [C2] (e) still 140 cm from the foul line: held 1.501 s, locked false, state aim 20.00, own aim 20.00
+I 01:43:44.330 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:146] [C2] (e) still 60 cm from the foul line: held 1.518 s, locked false, state aim 20.00, own aim 20.00
+I 01:43:45.857 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:146] [C2] (f) heading away (yaw 120): held 1.505 s, locked false, state aim NaN, own aim NaN
+I 01:43:47.394 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:146] [C2] (f) heading 40 deg right (crosses off the lane): held 1.515 s, locked false, state aim -244.43, own aim -244.43
+I 01:43:48.923 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:146] [C2] (f) looking straight down: held 1.508 s, locked false, state aim NaN, own aim NaN
+I 01:43:49.967 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:156] [C2] (g) left-hander 7 pin: locked true at 1.0204 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 1 -> 2
+I 01:43:49.968 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:163] [C2] audited 803 frames; allow-list failures 0
+I 01:43:49.968 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:165] [C2] checks failed: 1
+I 01:43:49.968 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 17.892s]FAILED: c2-dwell-lock - AssertionError: Expected: "0" - Received: "1"
+I 01:43:49.968 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 17.892s][c2-dwell-lock] FAILED - AssertionError: Expected: "0" - Received: "1"
+I 01:43:49.972 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c2-dwell-lock failed.
+I 01:44:05.375 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:05.416 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:05.753 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s0-smoke
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s1-board-placement
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s2-aim
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s3-dwell-timing
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s4-planned-walk
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s5-one-look
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s7-pins
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c1-leave-and-board
+I 01:44:05.963 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c2-dwell-lock
+I 01:44:06.059 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:06.059 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I 01:44:09.500 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:09.807 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s0-smoke
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s1-board-placement
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s2-aim
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s3-dwell-timing
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s4-planned-walk
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s5-one-look
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s7-pins
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c1-leave-and-board
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c2-dwell-lock
+I 01:44:10.122 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:10.122 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+
+===== c2-dwell-lock, PASSED (the tick check now reads the AudioComponent over the following frames: isPlaying frames and its on-finish callback) | 2026-11-17 01:44:38 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3068021
+I 01:44:09.500 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:09.807 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s0-smoke
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s1-board-placement
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s2-aim
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s3-dwell-timing
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s4-planned-walk
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s5-one-look
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s7-pins
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c1-leave-and-board
+I 01:44:10.030 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c2-dwell-lock
+I 01:44:10.122 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:10.122 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I 01:44:14.340 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:14.346 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s0-smoke
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s1-board-placement
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s2-aim
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s3-dwell-timing
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s4-planned-walk
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s5-one-look
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s7-pins
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c1-leave-and-board
+I 01:44:14.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c2-dwell-lock
+I 01:44:14.653 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:14.653 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 01:44:14.702 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 01:44:14.702 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:44:15.756 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 1.0090 s of Lens time (previous frame 0.9866 s, max frame dt 24.4 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 01:44:16.422 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:95] [C2] (a) the tick's AudioComponent: isPlaying on 1 of the 30 frames after play(), on-finish callbacks 0 -> 1 (clip 0.080 s)
+I 01:44:16.422 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:99] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 01:44:17.778 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:113] [C2] (b) held 0.8121 s, stepped 5 cm (window restarts: stillFor 0.0000), 0.5 s more: phase CHOOSING, readout visible true "29"
+I 01:44:20.822 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:135] [C2] (c) creep 2.5 cm/s for 3 s: locked false, longest still window 0.6196 s
+I 01:44:23.844 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:135] [C2] (d) turn 0.4 deg/s for 3 s: locked false, longest still window 0.6448 s
+I 01:44:25.378 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (e) still 140 cm from the foul line: held 1.511 s, locked false, state aim 20.00, own aim 20.00
+I 01:44:26.912 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (e) still 60 cm from the foul line: held 1.512 s, locked false, state aim 20.00, own aim 20.00
+I 01:44:28.444 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) heading away (yaw 120): held 1.510 s, locked false, state aim NaN, own aim NaN
+I 01:44:29.978 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) heading 40 deg right (crosses off the lane): held 1.509 s, locked false, state aim -244.43, own aim -244.43
+I 01:44:31.511 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) looking straight down: held 1.510 s, locked false, state aim NaN, own aim NaN
+I 01:44:32.556 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:159] [C2] (g) left-hander 7 pin: locked true at 1.0222 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 1 -> 2
+I 01:44:32.556 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:166] [C2] audited 802 frames; allow-list failures 0
+I 01:44:32.556 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:168] [C2] checks failed: 0
+I 01:44:32.556 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.854s]PASSED: c2-dwell-lock
+I 01:44:32.556 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.854s][c2-dwell-lock] PASSED
+I 01:44:32.560 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c2-dwell-lock completed successfully.
+
+===== c2-dwell-lock, BROKEN ON PURPOSE (DwellLock DWELL_S 0.5 s); must FAIL | 2026-11-17 01:44:58 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3098929
+I 01:44:39.888 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:40.230 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s0-smoke
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s1-board-placement
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s2-aim
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s3-dwell-timing
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s4-planned-walk
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s5-one-look
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: s7-pins
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c1-leave-and-board
+I 01:44:40.421 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.041s]Register scenario: c2-dwell-lock
+I 01:44:40.514 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:40.514 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I 01:44:40.840 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:40.852 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s0-smoke
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s1-board-placement
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s2-aim
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s3-dwell-timing
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s4-planned-walk
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s5-one-look
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s7-pins
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c1-leave-and-board
+I 01:44:41.037 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c2-dwell-lock
+I 01:44:41.156 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:44:41.157 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 01:44:41.209 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 01:44:41.209 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:44:41.760 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 0.5088 s of Lens time (previous frame 0.4856 s, max frame dt 23.8 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 01:44:41.761 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (a) not before 1.0 s 0.5088
+I 01:44:42.427 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:95] [C2] (a) the tick's AudioComponent: isPlaying on 0 of the 30 frames after play(), on-finish callbacks 0 -> 1 (clip 0.080 s)
+I 01:44:42.427 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (a) the audio component reported playing
+I 01:44:42.427 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:99] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 01:44:43.783 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:113] [C2] (b) held 0.5106 s, stepped 5 cm (window restarts: stillFor 0.5106), 0.5 s more: phase LOCKED, readout visible false "31"
+I 01:44:43.783 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (b) no lock
+I 01:44:43.783 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (b) window restarted
+I 01:44:43.783 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (b) readout shows
+I 01:44:46.827 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:135] [C2] (c) creep 2.5 cm/s for 3 s: locked true, longest still window 0.5176 s
+I 01:44:46.827 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (creep 2.5 cm/s) never locks
+I 01:44:49.849 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:135] [C2] (d) turn 0.4 deg/s for 3 s: locked true, longest still window 0.5161 s
+I 01:44:49.851 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (turn 0.4 deg/s) never locks
+I 01:44:51.382 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (e) still 140 cm from the foul line: held 1.510 s, locked false, state aim 20.00, own aim 20.00
+I 01:44:52.918 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (e) still 60 cm from the foul line: held 1.513 s, locked false, state aim 20.00, own aim 20.00
+I 01:44:54.449 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) heading away (yaw 120): held 1.509 s, locked false, state aim NaN, own aim NaN
+I 01:44:55.982 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) heading 40 deg right (crosses off the lane): held 1.510 s, locked false, state aim -244.43, own aim -244.43
+I 01:44:57.517 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:149] [C2] (f) looking straight down: held 1.512 s, locked false, state aim NaN, own aim NaN
+I 01:44:58.049 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:159] [C2] (g) left-hander 7 pin: locked true at 0.5091 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 4 -> 5
+I 01:44:58.049 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:37] [C2] FAIL (g) locked
+I 01:44:58.049 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:166] [C2] audited 757 frames; allow-list failures 0
+I 01:44:58.049 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:168] [C2] checks failed: 8
+I 01:44:58.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 16.840s]FAILED: c2-dwell-lock - AssertionError: Expected: "0" - Received: "8"
+I 01:44:58.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 16.840s][c2-dwell-lock] FAILED - AssertionError: Expected: "0" - Received: "8"
+I 01:44:58.054 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c2-dwell-lock failed.
+
+===== c2-dwell-lock, restored (DWELL_S 1.0; isPlaying now printed only, on-finish exactly once checked) | 2026-11-17 01:45:31 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3147368
+I 01:45:11.865 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:45:11.901 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:45:12.188 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s0-smoke
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s1-board-placement
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s2-aim
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s3-dwell-timing
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s4-planned-walk
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s5-one-look
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: s7-pins
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: c1-leave-and-board
+I 01:45:12.396 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.040s]Register scenario: c2-dwell-lock
+I 01:45:12.492 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:45:12.492 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I 01:45:13.027 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:45:13.038 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s0-smoke
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s1-board-placement
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s2-aim
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s3-dwell-timing
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s4-planned-walk
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s5-one-look
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s7-pins
+I 01:45:13.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c1-leave-and-board
+I 01:45:13.227 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c2-dwell-lock
+I 01:45:13.328 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:45:13.328 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 01:45:13.382 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 01:45:13.382 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:45:14.433 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 1.0105 s of Lens time (previous frame 0.9896 s, max frame dt 48.7 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 01:45:15.096 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:95] [C2] (a) the tick's AudioComponent: isPlaying on 1 of the 30 frames after play(), on-finish callbacks 0 -> 1 (clip 0.080 s)
+I 01:45:15.096 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:100] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 01:45:16.450 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:114] [C2] (b) held 0.8018 s, stepped 5 cm (window restarts: stillFor 0.0000), 0.5 s more: phase CHOOSING, readout visible true "29"
+I 01:45:19.473 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (c) creep 2.5 cm/s for 3 s: locked false, longest still window 0.6011 s
+I 01:45:22.519 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (d) turn 0.4 deg/s for 3 s: locked false, longest still window 0.6490 s
+I 01:45:24.053 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 140 cm from the foul line: held 1.513 s, locked false, state aim 20.00, own aim 20.00
+I 01:45:25.584 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 60 cm from the foul line: held 1.510 s, locked false, state aim 20.00, own aim 20.00
+I 01:45:27.118 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading away (yaw 120): held 1.510 s, locked false, state aim NaN, own aim NaN
+I 01:45:28.654 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading 40 deg right (crosses off the lane): held 1.514 s, locked false, state aim -244.43, own aim -244.43
+I 01:45:30.185 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) looking straight down: held 1.509 s, locked false, state aim NaN, own aim NaN
+I 01:45:31.229 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:160] [C2] (g) left-hander 7 pin: locked true at 1.0212 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 1 -> 2
+I 01:45:31.229 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:167] [C2] audited 802 frames; allow-list failures 0
+I 01:45:31.229 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:169] [C2] checks failed: 0
+I 01:45:31.229 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.848s]PASSED: c2-dwell-lock
+I 01:45:31.229 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.848s][c2-dwell-lock] PASSED
+I 01:45:31.234 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c2-dwell-lock completed successfully.
+
+===== FINAL BUILD c1-leave-and-board | 2026-11-17 01:48:20 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3261123
+I 01:48:18.442 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:18.454 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s0-smoke
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s1-board-placement
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s2-aim
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s3-dwell-timing
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s4-planned-walk
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s5-one-look
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: s7-pins
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: c1-leave-and-board
+I 01:48:18.714 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.048s]Register scenario: c2-dwell-lock
+I 01:48:18.821 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:18.821 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c1-leave-and-board
+I 01:48:18.918 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c1-leave-and-board with args: []
+I 01:48:18.918 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:48:18.982 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave R 10: rack lit 10, name "10 pin", deck 10, state 10 pin phase CHOOSING
+I 01:48:19.024 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave R 3-9: rack lit 3-9, name "3-9", deck 3-9, state 3-9 phase CHOOSING
+I 01:48:19.067 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave L 7: rack lit 7, name "7 pin", deck 7, state 7 pin phase CHOOSING
+I 01:48:19.113 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave L 4-7: rack lit 4-7, name "4-7", deck 4-7, state 4-7 phase CHOOSING
+I 01:48:19.156 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -29.73 z 430.0: own board 31.000 -> "31", readout "31" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 14)
+I 01:48:19.178 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -25.68 z 400.0: own board 29.500 -> "29.5", readout "29.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 15)
+I 01:48:19.200 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -6.22 z 330.0: own board 22.300 -> "22.5", readout "22.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 16)
+I 01:48:19.223 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 15.51 z 260.0: own board 14.260 -> "14.5", readout "14.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 17)
+I 01:48:19.245 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 50.54 z 200.0: own board 1.300 -> "1.5", readout "1.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 18)
+I 01:48:19.266 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -50.27 z 150.0: own board 38.600 -> "38.5", readout "38.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 19)
+I 01:48:19.291 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 0.00 z 60.0: own board 20.000 -> "20", readout "20" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 20)
+I 01:48:19.312 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 30.54 z 5.0: own board 8.700 -> "8.5", readout "8.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 21)
+I 01:48:19.336 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R off right (x 54.7, z 300): readout visible false
+I 01:48:19.358 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R off left (x -54.7, z 300): readout visible false
+I 01:48:19.381 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R past the foul line (x 0.0, z -20): readout visible false
+I 01:48:19.427 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 29.73 z 430.0: own board 31.000 -> "31", readout "31" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 26)
+I 01:48:19.450 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 25.68 z 400.0: own board 29.500 -> "29.5", readout "29.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 27)
+I 01:48:19.472 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 6.22 z 330.0: own board 22.300 -> "22.5", readout "22.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 28)
+I 01:48:19.495 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -15.51 z 260.0: own board 14.260 -> "14.5", readout "14.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 29)
+I 01:48:19.518 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -50.54 z 200.0: own board 1.300 -> "1.5", readout "1.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 30)
+I 01:48:19.539 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 50.27 z 150.0: own board 38.600 -> "38.5", readout "38.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 31)
+I 01:48:19.562 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 0.00 z 60.0: own board 20.000 -> "20", readout "20" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 32)
+I 01:48:19.586 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -30.54 z 5.0: own board 8.700 -> "8.5", readout "8.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 33)
+I 01:48:19.609 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L off right (x 54.7, z 300): readout visible false
+I 01:48:19.633 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L off left (x -54.7, z 300): readout visible false
+I 01:48:19.654 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L past the foul line (x 0.0, z -20): readout visible false
+I 01:48:19.698 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:109] [C1] rack: 120.00 cm from the eye, 25.00 deg below eye level, -10.00 deg to the side, faces the eye (cos 1.0000); screen u 0.224 v 0.430 at pitch -28
+I 01:48:19.831 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:125] [C1] lazy follow: placements 26 -> 26 after a 5 cm step, -> 27 after 15 cm more, -> 28 after a 9 deg turn
+I 01:48:19.832 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:135] [C1] corner tag "Lens Studio preview · stand-in lane ·
+I 01:48:19.832 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:154] [C1] rack drawn extent (rack-local): x -10.44..10.44 cm, y -15.45..9.50 cm (layout box: y -15.6..9.5)
+I 01:48:19.832 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:157] [C1] audited 40 frames; allow-list failures 0
+I 01:48:19.832 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:159] [C1] checks failed: 0
+I 01:48:19.832 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.914s]PASSED: c1-leave-and-board
+I 01:48:19.832 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.914s][c1-leave-and-board] PASSED
+I 01:48:19.836 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c1-leave-and-board completed successfully.
+
+===== FINAL BUILD c2-dwell-lock | 2026-11-17 01:48:39 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3282504
+I 01:48:21.557 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:21.563 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s0-smoke
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s1-board-placement
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s2-aim
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s3-dwell-timing
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s4-planned-walk
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s5-one-look
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s7-pins
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c1-leave-and-board
+I 01:48:21.771 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c2-dwell-lock
+I 01:48:21.878 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:21.879 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 01:48:21.936 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 01:48:21.936 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:48:22.985 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 1.0045 s of Lens time (previous frame 0.9823 s, max frame dt 23.9 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 01:48:23.651 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:95] [C2] (a) the tick's AudioComponent: isPlaying on 0 of the 30 frames after play(), on-finish callbacks 0 -> 1 (clip 0.080 s)
+I 01:48:23.651 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:100] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 01:48:25.029 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:114] [C2] (b) held 0.8222 s, stepped 5 cm (window restarts: stillFor 0.0000), 0.5 s more: phase CHOOSING, readout visible true "29"
+I 01:48:28.074 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (c) creep 2.5 cm/s for 3 s: locked false, longest still window 0.6219 s
+I 01:48:31.116 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (d) turn 0.4 deg/s for 3 s: locked false, longest still window 0.6440 s
+I 01:48:32.651 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 140 cm from the foul line: held 1.513 s, locked false, state aim 20.00, own aim 20.00
+I 01:48:34.184 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 60 cm from the foul line: held 1.511 s, locked false, state aim 20.00, own aim 20.00
+I 01:48:35.717 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading away (yaw 120): held 1.512 s, locked false, state aim NaN, own aim NaN
+I 01:48:37.249 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading 40 deg right (crosses off the lane): held 1.508 s, locked false, state aim -244.43, own aim -244.43
+I 01:48:38.783 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) looking straight down: held 1.512 s, locked false, state aim NaN, own aim NaN
+I 01:48:39.827 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:160] [C2] (g) left-hander 7 pin: locked true at 1.0204 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 1 -> 2
+I 01:48:39.827 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:167] [C2] audited 804 frames; allow-list failures 0
+I 01:48:39.827 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:169] [C2] checks failed: 0
+I 01:48:39.827 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.891s]PASSED: c2-dwell-lock
+I 01:48:39.827 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.891s][c2-dwell-lock] PASSED
+I 01:48:39.832 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c2-dwell-lock completed successfully.
+
+===== FINAL BUILD regression s1-board-placement | 2026-11-17 01:48:45 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3298022
+I 01:48:44.155 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:44.162 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s0-smoke
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s1-board-placement
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s2-aim
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s3-dwell-timing
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s4-planned-walk
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s5-one-look
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s7-pins
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c1-leave-and-board
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c2-dwell-lock
+I 01:48:44.477 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:44.477 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s1-board-placement
+I 01:48:44.536 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s1-board-placement with args: []
+I 01:48:44.536 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:48:44.640 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 31 read 31.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.685 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 29.5 read 29.5000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.731 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 28 read 28.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.778 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 26 read 26.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.824 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 14.5 read 14.5000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.867 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 16 read 16.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.913 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 17.5 read 17.5000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.958 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 20 read 20.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.004 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 5 read 5.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.049 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 35 read 35.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.049 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:25] [S1] worst |err| 0.0000 boards over 10 targets (limit 0.5)
+I 01:48:45.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.513s]PASSED: s1-board-placement
+I 01:48:45.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.513s][s1-board-placement] PASSED
+I 01:48:45.053 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s1-board-placement completed successfully.
+
+===== FINAL BUILD regression s2-aim (this block was cut from too early an offset: it repeats the s1 run above, then s2) | 2026-11-17 01:48:47 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3301929
+perator()] [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s3-dwell-timing
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s4-planned-walk
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s5-one-look
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: s7-pins
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c1-leave-and-board
+I 01:48:44.371 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.043s]Register scenario: c2-dwell-lock
+I 01:48:44.477 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:44.477 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s1-board-placement
+I 01:48:44.536 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s1-board-placement with args: []
+I 01:48:44.536 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:48:44.640 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 31 read 31.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.685 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 29.5 read 29.5000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.731 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 28 read 28.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.778 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 26 read 26.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.824 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 14.5 read 14.5000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.867 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 16 read 16.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.913 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 17.5 read 17.5000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:44.958 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 20 read 20.0000 err 0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.004 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 5 read 5.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.049 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:22] [S1] target 35 read 35.0000 err -0.0000 boards; camLocal y 150.0 z 430.0
+I 01:48:45.049 [Preview 1] [Assets/Tests/Leaf/S1BoardPlacement.ts:25] [S1] worst |err| 0.0000 boards over 10 targets (limit 0.5)
+I 01:48:45.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.513s]PASSED: s1-board-placement
+I 01:48:45.049 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.513s][s1-board-placement] PASSED
+I 01:48:45.053 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s1-board-placement completed successfully.
+I 01:48:45.974 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:45.984 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s0-smoke
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s1-board-placement
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s2-aim
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s3-dwell-timing
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s4-planned-walk
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s5-one-look
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s7-pins
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c1-leave-and-board
+I 01:48:46.178 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c2-dwell-lock
+I 01:48:46.286 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:46.286 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s2-aim
+I 01:48:46.346 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s2-aim with args: []
+I 01:48:46.346 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:48:46.405 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 20 yaw 1.919 deg read 20.0000 err -0.0000 boards; 1 board here = 0.1744 deg
+I 01:48:46.447 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 15 yaw 2.791 deg read 15.0000 err -0.0000 boards; 1 board here = 0.1741 deg
+I 01:48:46.490 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 10 yaw 3.661 deg read 10.0000 err -0.0000 boards; 1 board here = 0.1738 deg
+I 01:48:46.535 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 25 yaw 1.047 deg read 25.0000 err 0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.582 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 30 yaw 0.175 deg read 30.0000 err 0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.627 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 5 yaw 4.529 deg read 5.0000 err -0.0000 boards; 1 board here = 0.1735 deg
+I 01:48:46.672 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 35 yaw -0.698 deg read 35.0000 err 0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.716 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 17.5 yaw 2.355 deg read 17.5000 err 0.0000 boards; 1 board here = 0.1743 deg
+I 01:48:46.761 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 22.5 yaw 1.483 deg read 22.5000 err -0.0000 boards; 1 board here = 0.1744 deg
+I 01:48:46.807 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 31 aim 12 yaw 3.313 deg read 12.0000 err -0.0000 boards; 1 board here = 0.1740 deg
+I 01:48:46.853 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 20 yaw -0.960 deg read 20.0000 err 0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.899 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 15 yaw -0.087 deg read 15.0000 err 0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.943 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 10 yaw 0.785 deg read 10.0000 err -0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:46.988 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 25 yaw -1.832 deg read 25.0000 err 0.0000 boards; 1 board here = 0.1744 deg
+I 01:48:47.035 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 30 yaw -2.704 deg read 30.0000 err 0.0000 boards; 1 board here = 0.1742 deg
+I 01:48:47.079 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 5 yaw 1.658 deg read 5.0000 err -0.0000 boards; 1 board here = 0.1744 deg
+I 01:48:47.152 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 35 yaw -3.574 deg read 35.0000 err 0.0000 boards; 1 board here = 0.1739 deg
+I 01:48:47.190 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 17.5 yaw -0.524 deg read 17.5000 err -0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:47.228 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 22.5 yaw -1.396 deg read 22.5000 err -0.0000 boards; 1 board here = 0.1744 deg
+I 01:48:47.269 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:28] [S2] stand 14.5 aim 12 yaw 0.436 deg read 12.0000 err -0.0000 boards; 1 board here = 0.1745 deg
+I 01:48:47.269 [Preview 1] [Assets/Tests/Leaf/S2Aim.ts:32] [S2] worst |err| 0.0000 boards over 20 aims (limit 0.5)
+I 01:48:47.269 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.923s]PASSED: s2-aim
+I 01:48:47.269 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.923s][s2-aim] PASSED
+I 01:48:47.273 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s2-aim completed successfully.
+
+===== FINAL BUILD regression s3-dwell-timing | 2026-11-17 01:49:03 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3328071
+I 01:48:56.739 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:56.746 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s0-smoke
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s1-board-placement
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s2-aim
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s3-dwell-timing
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s4-planned-walk
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s5-one-look
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: s7-pins
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c1-leave-and-board
+I 01:48:56.954 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.045s]Register scenario: c2-dwell-lock
+I 01:48:57.060 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:48:57.060 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s3-dwell-timing
+I 01:48:57.121 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s3-dwell-timing with args: []
+I 01:48:57.121 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:49:01.633 [Preview 1] [Assets/Tests/Leaf/S3DwellTiming.ts:44] [S3] dt over 200 frames: min 18.21 ms, median 22.13 ms, max 49.14 ms (fps at median 45.2)
+I 01:49:02.678 [Preview 1] [Assets/Tests/Leaf/S3DwellTiming.ts:61] [S3] hold 1.0 s: locked true after 1.0001 s Lens time (46 frames), stillFor 1.0001 s, start 31.0000 aim 20.0000; DWELL_S 1
+I 01:49:03.544 [Preview 1] [Assets/Tests/Leaf/S3DwellTiming.ts:86] [S3] hold 0.8 s: held 0.8003 s Lens time, max stillFor 0.8003 s, then moved 5 cm: locked false
+I 01:49:03.545 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  6.424s]PASSED: s3-dwell-timing
+I 01:49:03.545 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  6.424s][s3-dwell-timing] PASSED
+I 01:49:03.549 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s3-dwell-timing completed successfully.
+
+===== FINAL BUILD regression s4-planned-walk | 2026-11-17 01:49:07 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 3339167
+I 01:49:05.088 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:49:05.097 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s0-smoke
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s1-board-placement
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s2-aim
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s3-dwell-timing
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s4-planned-walk
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s5-one-look
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: s7-pins
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c1-leave-and-board
+I 01:49:05.326 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.044s]Register scenario: c2-dwell-lock
+I 01:49:05.434 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 9 scenario(s) from preview.
+I 01:49:05.434 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s4-planned-walk
+I 01:49:05.493 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s4-planned-walk with args: []
+I 01:49:05.493 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 01:49:07.656 [Preview 1] [Assets/Tests/Leaf/S4PlannedWalk.ts:49] [S4] start 31.0000 (plan 31), foul 34.0000 (plan 34), drift 3.0000 boards; walk 2.035 s Lens time in 91 frames, max dt 25.1 ms, max step 5.4 cm
+I 01:49:07.656 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  2.163s]PASSED: s4-planned-walk
+I 01:49:07.656 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  2.163s][s4-planned-walk] PASSED
+I 01:49:07.660 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s4-planned-walk completed successfully.
+

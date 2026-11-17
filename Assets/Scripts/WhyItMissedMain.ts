@@ -116,7 +116,11 @@ export class WhyItMissedMain extends BaseScriptComponent {
     const ui = WimUI.instance;
     if (ui && ui.isBuilt()) {
       if (step.leaveChanged || ui.litPins().join("-") !== key) ui.setLeave(f.leave, f.leaveName);
-      if (step.justLocked) ui.playTick({ x: this.state.camLocal.x, y: 0, z: this.state.camLocal.z });
+      if (step.justLocked) {
+        ui.playTick({ x: this.state.camLocal.x, y: 0, z: this.state.camLocal.z });
+        // log only (nothing is drawn at the lock)
+        console.log(`[WhyItMissedMain] LOCKED t ${f.lockTime.toFixed(3)} start ${f.start.toFixed(3)} aim ${f.aim.toFixed(3)} (${f.hand}, ${f.leaveName})`);
+      }
       ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT);
     }
   }
