@@ -10,7 +10,9 @@ import { FrameAudit } from "./WimAudit";
 import { driveCase } from "./WimDrive";
 
 const STILLS = ["C219", "C217", "C284"];
-const HOLD_S = 14;
+const HOLD_S = 45;
+/** the first hold is longer: run_leaf_scenario blocks the caller for about a minute, so the first reveal must outlast it */
+const FIRST_HOLD_S = 100;
 
 @component
 export class S8RevealStills extends Scenario {
@@ -24,7 +26,7 @@ export class S8RevealStills extends Scenario {
         const roll = h.main.flow.roll;
         if (h.main.flow.state.phase === "REVEAL") reached++;
         print(`[S8] HOLD ${id} ${roll ? roll.label : "?"} "${roll ? roll.sentence : ""}"`);
-        await a.hold(HOLD_S);
+        await a.hold(id === STILLS[0] ? FIRST_HOLD_S : HOLD_S);
         print(`[S8] END ${id}`);
       }
       expect(reached).toBe(STILLS.length);
