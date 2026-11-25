@@ -6,8 +6,8 @@
 // node-tested). Nothing here exists (enabled) before the reveal starts.
 //
 // Overlays write no depth and skip the depth test; draw order is set by hand:
-// marks between the lane's own marks (4) and the pins (10); the sentence,
-// stalk and buttons above the rack (20..22).
+// marks between the lane's own marks (5) and the pins (10); the sentence,
+// stalk and buttons above the rack (22..25). The whole table is in Lane/LaneBuilder.ts.
 
 import { BLOOM_S, BUTTON_GAP_CM, BUTTON_H_CM, BUTTON_W_CM, BUTTONS_SIDE_GAP_CM, GLOW_AT_S, GLOW_MIX, GLOW_SCALE, GREEN_RGBA,
   AMBER_RGBA, MADE_CHECK_SIZE_CM, MADE_CHECK_X_CM, MADE_CHECK_Y_CM, revealRackLocal, stalkHeight, SENTENCE_CAP_CM, SENTENCE_MIN_CAP_CM, SENTENCE_WRAP_CM, bloom, glowPulse, placeSentence, revealMarks } from "./RevealLayout";
@@ -34,7 +34,7 @@ const STALK_W_CM = 0.5;
 const STALK_GAP_CM = 0.9; // stalk -> text
 
 // the ring is drawn after the dot (it sits outside it with a gap; it must never hide under it)
-const ORDER: { [k: string]: number } = { tick: 5, strip: 6, bracket: 6, dot: 7, ring: 8 };
+const ORDER: { [k: string]: number } = { tick: 6, strip: 7, bracket: 7, dot: 8, ring: 9 };
 const ORDER_SENTENCE = 23;
 const ORDER_STALK = 22;
 const ORDER_CHECK = 24;
@@ -283,7 +283,7 @@ export class RevealView {
 
   private makeButton(parent: SceneObject, name: string, label: string, onPress: () => void): { obj: SceneObject; label: Text } {
     // one look for every button of the Lens (UI/WimButton.ts)
-    const b = makeWimButton(parent, name, label, BUTTON_W_CM, BUTTON_H_CM, this.textSizePerCm, ORDER_SENTENCE + 2, onPress, () => {
+    const b = makeWimButton(parent, name, label, BUTTON_W_CM, BUTTON_H_CM, this.textSizePerCm, ORDER_SENTENCE + 2, this.base, onPress, () => {
       this.buttonsReady++;
       b.obj.enabled = this.buttonsWanted && !(this.cardMode && name === AGAIN_BUTTON_NAME);
     });

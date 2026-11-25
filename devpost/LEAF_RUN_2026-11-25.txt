@@ -738,3 +738,1093 @@ I 10:17:26.782 [Preview 1] [Assets/Tests/Leaf/P1CaseSetInLens.ts:47] [P1] labels
 I 10:17:26.784 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.289s]PASSED: p1-case-set
 I 10:17:26.785 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.290s][p1-case-set] PASSED
 
+===== c7-off-view, first run | 2026-11-25 10:23:44 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8405950
+I 10:22:04.424 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:22:04.453 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:22:06.362 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.763s]Register scenario: s0-smoke
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s1-board-placement
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s2-aim
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s3-dwell-timing
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s4-planned-walk
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s5-one-look
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: s7-pins
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: c1-leave-and-board
+I 10:22:06.363 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.764s]Register scenario: c2-dwell-lock
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c3-release-and-roll
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c4-reveal
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: s8-reveal-stills
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c5-round-card
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c5b-round-two
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: s9-round-stills
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c6-setup
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: p1-case-set
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: c7-off-view
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: v1-visual-audit
+I 10:22:06.364 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.765s]Register scenario: s10-d7-stills
+I 10:22:09.745 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:22:09.746 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c7-off-view
+I 10:23:16.443 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c7-off-view with args: []
+I 10:23:16.444 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:23:25.518 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:90] [C7] C219 reveal (DRIFT): head yaw 1.92 pitch -28.0; target (dots row, x -25.7 cm) at screen 0.425, 0.689 inside true; arrow false; chimes 0
+I 10:23:25.628 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:98] [C7] 40 deg right: target at -0.708, 0.930 inside false; arrow true at 0.086, 0.647 pointing -157.9 deg (own -157.9), 4.50 cm long, 103.3 cm from the eye; chimes 1
+I 10:23:25.843 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:114] [C7] 40 deg left: arrow true at 0.914, 0.648 pointing -22.2 deg (own -22.2); chimes 1
+I 10:23:25.952 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:118] [C7] level look: target at v 1.565; arrow true at 0.464, 0.924 pointing -94.3 deg (own -94.3)
+I 10:23:26.061 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:122] [C7] facing away from the pins: arrow true at 0.523, 0.924 pointing -87.2 deg
+I 10:23:26.061 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL facing away: arrow drawn, inside the frame, at a side edge
+I 10:23:26.397 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:134] [C7] bottom edge at pitch -16.81: 4 deg outside true, 1 deg inside true, 3 deg inside false
+I 10:23:34.663 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:147] [C7] second reveal: chimes in total 2, at the feet? chime object present, finished 1
+I 10:23:42.882 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:157] [C7] audited 1090 frames (201 in REVEAL); allow-list failures before the reveal 0
+I 10:23:42.882 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:159] [C7] checks failed: 1
+I 10:23:42.882 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 26.442s]FAILED: c7-off-view - AssertionError: Expected: "0" - Received: "1"
+I 10:23:42.882 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 26.442s][c7-off-view] FAILED - AssertionError: Expected: "0" - Received: "1"
+I 10:23:42.918 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c7-off-view failed.
+
+===== c7-off-view, after the arrow points sideways for a target behind | 2026-11-25 10:28:50 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8449127
+I 10:24:26.046 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:24:28.581 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:24:28.582 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c7-off-view
+I 10:24:28.933 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.608s]Register scenario: s0-smoke
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.609s]Register scenario: s1-board-placement
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.609s]Register scenario: s2-aim
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.609s]Register scenario: s3-dwell-timing
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.609s]Register scenario: s4-planned-walk
+I 10:24:30.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.609s]Register scenario: s5-one-look
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: s7-pins
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c1-leave-and-board
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c2-dwell-lock
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c3-release-and-roll
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c4-reveal
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: s8-reveal-stills
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c5-round-card
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: c5b-round-two
+I 10:24:30.649 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.610s]Register scenario: s9-round-stills
+I 10:24:30.650 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.611s]Register scenario: c6-setup
+I 10:24:30.650 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.611s]Register scenario: p1-case-set
+I 10:24:30.650 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.611s]Register scenario: c7-off-view
+I 10:24:30.650 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.611s]Register scenario: v1-visual-audit
+I 10:24:30.650 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.611s]Register scenario: s10-d7-stills
+
+===== c7-off-view, after the arrow points sideways for a target behind (one dispatch at 10:24 was cut by a Lens reset) | 2026-11-25 10:33:33 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8486080
+W 10:31:56.435 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:802 log] [LeafPlugin][PluginViewModel] There is already a scenario running. The scene will be reset.
+I 10:31:56.618 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:31:56.818 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.701s]Register scenario: s0-smoke
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s1-board-placement
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s2-aim
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s3-dwell-timing
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s4-planned-walk
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s5-one-look
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: s7-pins
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: c1-leave-and-board
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: c2-dwell-lock
+I 10:31:58.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.702s]Register scenario: c3-release-and-roll
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: c4-reveal
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: s8-reveal-stills
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: c5-round-card
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: c5b-round-two
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: s9-round-stills
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: c6-setup
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: p1-case-set
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: c7-off-view
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: v1-visual-audit
+I 10:31:58.578 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.703s]Register scenario: s10-d7-stills
+I 10:32:01.849 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:32:01.850 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c7-off-view
+I 10:33:03.203 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c7-off-view with args: []
+I 10:33:03.205 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.005s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:33:15.377 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:90] [C7] C219 reveal (DRIFT): head yaw 1.92 pitch -28.0; target (dots row, x -25.7 cm) at screen 0.425, 0.689 inside true; arrow false; chimes 0
+I 10:33:15.485 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:98] [C7] 40 deg right: target at -0.708, 0.930 inside false; arrow true at 0.086, 0.647 pointing -157.9 deg (own -157.9), 4.50 cm long, 103.3 cm from the eye; chimes 1
+I 10:33:15.693 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:114] [C7] 40 deg left: arrow true at 0.914, 0.648 pointing -22.2 deg (own -22.2); chimes 1
+I 10:33:15.802 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:118] [C7] level look: target at v 1.565; arrow true at 0.464, 0.924 pointing -94.3 deg (own -94.3)
+I 10:33:15.912 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:122] [C7] facing away from the pins: arrow true at 0.914, 0.500 pointing 0.0 deg
+I 10:33:16.247 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:134] [C7] bottom edge at pitch -16.81: 4 deg outside true, 1 deg inside true, 3 deg inside false
+I 10:33:24.514 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:148] [C7] second reveal: chimes in total 2; the chime played from lane-local (-25.7, 0.0, -213.4) (own target x -25.7, dots row -213.4); on-finish callbacks 1
+I 10:33:32.691 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:159] [C7] audited 1100 frames (202 in REVEAL); allow-list failures before the reveal 0
+I 10:33:32.692 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:161] [C7] checks failed: 0
+I 10:33:32.692 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 29.492s]PASSED: c7-off-view
+I 10:33:32.692 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 29.492s][c7-off-view] PASSED
+I 10:33:32.731 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c7-off-view completed successfully.
+
+===== v1-visual-audit, first run | 2026-11-25 10:34:07 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8506707
+I 10:33:39.125 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:33:39.140 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s0-smoke
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s1-board-placement
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s2-aim
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s3-dwell-timing
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s4-planned-walk
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s5-one-look
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s7-pins
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c1-leave-and-board
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c2-dwell-lock
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c3-release-and-roll
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c4-reveal
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s8-reveal-stills
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c5-round-card
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c5b-round-two
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s9-round-stills
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c6-setup
+I 10:33:39.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: p1-case-set
+I 10:33:39.699 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.191s]Register scenario: c7-off-view
+I 10:33:39.699 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.191s]Register scenario: v1-visual-audit
+I 10:33:39.699 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.191s]Register scenario: s10-d7-stills
+I 10:33:40.421 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:33:40.422 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: v1-visual-audit
+I 10:33:51.727 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: v1-visual-audit with args: []
+I 10:33:51.727 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.002s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:33:55.350 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] setup: 83 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup label cap ("Hand"): 2.18 cm at 122 cm = 1.03 deg = 45 px (brief / design 2.2)
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup note line height (with descenders): 2.43 cm at 119 cm = 1.17 deg = 51 px
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup note 1 width: 46.32 cm at 119 cm = 21.97 deg = 955 px
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup Start button width: 11.00 cm at 121 cm = 5.20 deg = 226 px (brief / design 11)
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup Start button height: 10.00 cm at 121 cm = 4.73 deg = 205 px (brief / design 10)
+I 10:33:55.351 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup - / + button side: 7.00 cm at 119 cm = 3.36 deg = 146 px (brief / design 7)
+I 10:33:55.352 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Button label cap ("Start"): 1.82 cm at 121 cm = 0.86 deg = 37 px (brief / design 1.8)
+I 10:33:55.629 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] choosing: 83 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 10:33:55.629 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave rack width (dot edge to dot edge): 20.00 cm at 120 cm = 9.53 deg = 414 px (brief / design 20)
+I 10:33:55.630 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Rack dot diameter: 3.20 cm at 121 cm = 1.52 deg = 66 px (brief / design 3.2)
+I 10:33:55.630 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave name height ("10 pin", with the p's descender): 2.87 cm at 121 cm = 1.37 deg = 59 px
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Stand-in label block height (3 lines): 2.21 cm at 121 cm = 1.05 deg = 46 px
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Board readout digit height ("31"): 6.07 cm at 161 cm = 2.15 deg = 94 px (brief / design 6)
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Corner tag block height (2 lines): 2.15 cm at 108 cm = 1.14 deg = 49 px
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Corner tag width: 13.85 cm at 108 cm = 7.31 deg = 318 px
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:193] [V1] LANE wood x -76.20..76.20 z -1915.6..502.2; pine x -52.71..52.71, from 0.00 to 1782.84 cm past the foul line; board lines x -52.76..52.76
+I 10:33:55.631 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:79] [V1] FAIL pine from 16 ft (487.68 cm): past the arrows 0.00
+I 10:33:55.632 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Pin height: 38.10 cm at 2344 cm = 0.93 deg = 40 px (brief / design 38.1)
+I 10:33:55.632 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Pin belly width: 12.11 cm at 2344 cm = 0.30 deg = 13 px (brief / design 12.1)
+I 10:33:55.632 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:201] [V1] SIZE one board at the dots row from the stand: 2.70 cm at 661 cm = 0.23 deg = 10 px; at the arrows: 2.70 cm at 900 cm = 0.17 deg = 7 px
+I 10:34:03.909 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] reveal: 88 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:2 8:1 9:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 10:34:03.909 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Start strip width: 2.70 cm at 248 cm = 0.63 deg = 27 px (brief / design 2.7028205128205127)
+I 10:34:03.909 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Start strip length: 18.00 cm at 248 cm = 4.16 deg = 181 px (brief / design 18)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Plan tick width: 4.59 cm at 248 cm = 1.06 deg = 46 px (brief / design 4.594794871794871)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Plan tick length: 24.00 cm at 248 cm = 5.55 deg = 241 px (brief / design 24)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Walk bracket width (start to foul board + its legs; drift 2.0 boards): 6.31 cm at 274 cm = 1.32 deg = 57 px (brief / design 6.305639648437494)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Aim dot width: 8.11 cm at 482 cm = 0.96 deg = 42 px (brief / design 8.108461538461539)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Aim dot length: 21.08 cm at 482 cm = 2.50 deg = 109 px (brief / design 21.082)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Target ring width: 15.14 cm at 482 cm = 1.80 deg = 78 px (brief / design 15.13579487179487)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Target ring length: 39.35 cm at 482 cm = 4.67 deg = 203 px (brief / design 39.35306666666666)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:228] [V1] reveal sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." cap 4.00 cm, block 33.8 x 23.1 cm, stalk 23.1 cm
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Sentence cap height (set): 4.00 cm at 128 cm = 1.79 deg = 78 px
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Sentence block width: 33.75 cm at 128 cm = 15.04 deg = 654 px
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:79] [V1] FAIL sentence block inside its 33 cm wrap 33.75
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave rack width during the reveal (0.6 scale): 12.00 cm at 131 cm = 5.25 deg = 228 px (brief / design 12)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Again / next button width: 11.00 cm at 131 cm = 4.83 deg = 210 px
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Again / next button height: 10.00 cm at 132 cm = 4.35 deg = 189 px
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:238] [V1] SIZE Again -> next centre spacing 12.21 cm (10 cm button + 3 cm gap, in a plane tilted to the eye)
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:242] [V1] SIZE Off-view arrow: 4.50 x 4.50 cm at 100 cm = 2.58 deg = 112 px
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:245] [V1] audited 349 frames; allow-list failures before the reveal 0
+I 10:34:03.910 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:247] [V1] checks failed: 2
+I 10:34:03.910 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 12.185s]FAILED: v1-visual-audit - AssertionError: Expected: "0" - Received: "2"
+I 10:34:03.910 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 12.185s][v1-visual-audit] FAILED - AssertionError: Expected: "0" - Received: "2"
+I 10:34:03.947 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario v1-visual-audit failed.
+
+===== BROKEN ON PURPOSE (Start does nothing): c6-setup must FAIL | 2026-11-25 10:38:14 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8576938
+I 10:36:21.972 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:36:21.998 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s0-smoke
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s1-board-placement
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s2-aim
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s3-dwell-timing
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s4-planned-walk
+I 10:36:23.864 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s5-one-look
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: s7-pins
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c1-leave-and-board
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c2-dwell-lock
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c3-release-and-roll
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c4-reveal
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: s8-reveal-stills
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c5-round-card
+I 10:36:23.865 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.849s]Register scenario: c5b-round-two
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: s9-round-stills
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: c6-setup
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: p1-case-set
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: c7-off-view
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: v1-visual-audit
+I 10:36:23.866 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.850s]Register scenario: s10-d7-stills
+I 10:36:27.345 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:36:27.346 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c6-setup
+I 10:37:36.593 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c6-setup with args: []
+I 10:37:36.595 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.005s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:37:37.027 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:94] [C6] phase on the Lens's first update: SETUP
+I 10:37:37.527 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:116] [C6] labels [Hand | Ball offset | My walk] values [Right | 6 boards | straight] notes ["Hold the target, move your feet about 2 boards per pin." / "This Lens holds the target and moves your feet. If you move your target, it will call that aim."]
+I 10:37:37.531 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:136] [C6] panel: 120.00 cm ahead, top 2.00 deg above eye level, facing the eye 1.0000; screen box 0.072,0.447,0.917,0.895; "Hand" 2.18 cm tall, widths: labels 5.4/9.7/8.3 values 5.4/8.7/7.6 notes 46.3/40.3 cm; note heights 2.43 / 4.83 cm; drawn bottom -34.71 cm under the top
+I 10:37:38.942 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:155] [C6] 28 deg down: top -11.21 deg above eye level, screen box 0.076,0.044,0.916,0.487, placements 3
+I 10:37:54.219 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:187] [C6] after Switch: values [Left | 5 boards | 1 left], hand L, leave 7 (rh 10), deck 7, declared walk -1, phase SETUP
+I 10:37:54.412 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:202] [C6] limits: up 8 "8 boards" / 5 "5 right"; down 4 "4 boards" / -5 "5 left"
+I 10:37:56.734 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:213] [C6] after Start: phase SETUP, round 1 leave 1 (10 pin), panel true, rack false, readout ""
+I 10:37:56.735 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:62] [C6] FAIL Start: CHOOSING, round 1 leave 1 (10 pin)
+I 10:37:56.735 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:62] [C6] FAIL Start: the panel is gone, the rack and the readout are back
+I 10:38:05.789 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:223] [C6] offset 7, walk 2 left, the declared walk 30 -> 32: SETUP, laydown ? (foul NaN - 7), plan start ?, label ?
+I 10:38:05.793 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:62] [C6] FAIL roll: laydown = foul - 7
+I 10:38:05.793 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:62] [C6] FAIL roll: plan start = stand(offset 7) - 2, MADE
+I 10:38:13.427 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:232] [C6] same start, walked straight (30 -> 30): label DRIFT "Your walk drifted 2 boards right." (own, offset 7 / walk 2: DRIFT; with the defaults it would be MADE)
+I 10:38:13.427 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:236] [C6] audited 559 frames (249 in SETUP, 29 in REVEAL); allow-list failures 0
+I 10:38:13.427 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:238] [C6] checks failed: 4
+I 10:38:13.428 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 36.838s]FAILED: c6-setup - AssertionError: Expected: "0" - Received: "4"
+I 10:38:13.428 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 36.838s][c6-setup] FAILED - AssertionError: Expected: "0" - Received: "4"
+I 10:38:13.465 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c6-setup failed.
+
+===== BROKEN ON PURPOSE (the arrow never comes up): c7-off-view must FAIL | 2026-11-25 10:38:55 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8596603
+I 10:38:17.187 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:38:17.195 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s0-smoke
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s1-board-placement
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s2-aim
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s3-dwell-timing
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s4-planned-walk
+I 10:38:17.658 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.159s]Register scenario: s5-one-look
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: s7-pins
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c1-leave-and-board
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c2-dwell-lock
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c3-release-and-roll
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c4-reveal
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: s8-reveal-stills
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c5-round-card
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c5b-round-two
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: s9-round-stills
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c6-setup
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: p1-case-set
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: c7-off-view
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: v1-visual-audit
+I 10:38:17.659 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.160s]Register scenario: s10-d7-stills
+I 10:38:18.349 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:38:18.353 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c7-off-view
+I 10:38:26.434 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c7-off-view with args: []
+I 10:38:26.436 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:38:35.454 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:90] [C7] C219 reveal (DRIFT): head yaw 1.92 pitch -28.0; target (dots row, x -25.7 cm) at screen 0.425, 0.689 inside true; arrow false; chimes 0
+I 10:38:35.567 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:98] [C7] 40 deg right: target at -0.708, 0.930 inside false; arrow false at 0.834, 2.785 pointing 62.4 deg (own -157.9), 4.50 cm long, 151.6 cm from the eye; chimes 0
+I 10:38:35.567 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL 40 right: the arrow is drawn, whole, inside the frame
+I 10:38:35.567 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL 40 right: near the left edge 0.834
+I 10:38:35.567 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL 40 right: points at the target (own direction, +-3 deg) 62.4 vs -157.9
+I 10:38:35.567 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL 40 right: points left
+I 10:38:35.568 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL arrow 4.5 cm long, about 100 cm from the eye 4.50 151.6
+I 10:38:35.568 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL one chime 0
+I 10:38:35.793 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:114] [C7] 40 deg left: arrow false at 1.001, 4.077 pointing -59.1 deg (own -22.2); chimes 0
+I 10:38:35.793 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL 40 left: arrow near the right edge, pointing right at the target
+I 10:38:35.908 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:118] [C7] level look: target at v 1.565; arrow false at 52.052, 313.767 pointing 90.0 deg (own -94.3)
+I 10:38:35.908 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL level look: arrow at the bottom edge, pointing down
+I 10:38:36.019 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:122] [C7] facing away from the pins: arrow false at -0.035, 3.378 pointing -175.9 deg
+I 10:38:36.019 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL facing away: arrow drawn, inside the frame, at a side edge, pointing sideways (not down) -0.035 -175.9
+I 10:38:36.019 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL still one chime in this reveal 0
+I 10:38:36.370 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:134] [C7] bottom edge at pitch -16.81: 4 deg outside false, 1 deg inside false, 3 deg inside false
+I 10:38:36.371 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL edge: up outside, stays 1 deg inside, gone 3 deg inside
+I 10:38:44.508 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL new reveal, on the lane: no arrow, no new chime
+I 10:38:44.622 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL new reveal, away: arrow and one more chime 0
+I 10:38:44.622 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:148] [C7] second reveal: chimes in total 0; the chime played from lane-local (NaN, NaN, NaN) (own target x -25.7, dots row -213.4); on-finish callbacks 0
+I 10:38:44.623 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL the chime plays from the dots row it points back to
+I 10:38:52.828 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:43] [C7] FAIL a make, looking away: no arrow, no chime false 0
+I 10:38:52.828 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:159] [C7] audited 1097 frames (200 in REVEAL); allow-list failures before the reveal 0
+I 10:38:52.828 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:161] [C7] checks failed: 15
+I 10:38:52.829 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 26.396s]FAILED: c7-off-view - AssertionError: Expected: "0" - Received: "15"
+I 10:38:52.830 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [ 26.397s][c7-off-view] FAILED - AssertionError: Expected: "0" - Received: "15"
+I 10:38:52.874 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario c7-off-view failed.
+
+===== BROKEN ON PURPOSE (plan tick at draw order 5): v1-visual-audit must FAIL | 2026-11-25 10:39:24 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8621652
+I 10:38:56.972 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:38:56.986 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:38:57.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.161s]Register scenario: s0-smoke
+I 10:38:57.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.161s]Register scenario: s1-board-placement
+I 10:38:57.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.161s]Register scenario: s2-aim
+I 10:38:57.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.161s]Register scenario: s3-dwell-timing
+I 10:38:57.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.161s]Register scenario: s4-planned-walk
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s5-one-look
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s7-pins
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c1-leave-and-board
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c2-dwell-lock
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c3-release-and-roll
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c4-reveal
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s8-reveal-stills
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5-round-card
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5b-round-two
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s9-round-stills
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c6-setup
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: p1-case-set
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c7-off-view
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: v1-visual-audit
+I 10:38:57.529 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s10-d7-stills
+I 10:38:58.242 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:38:58.242 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: v1-visual-audit
+I 10:39:09.314 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: v1-visual-audit with args: []
+I 10:39:09.316 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.005s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:39:10.200 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] setup: 83 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup label cap ("Hand"): 2.18 cm at 122 cm = 1.03 deg = 45 px (brief / design 2.2)
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup note line height (with descenders): 2.43 cm at 119 cm = 1.17 deg = 51 px
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup note 1 width: 46.32 cm at 119 cm = 21.97 deg = 955 px
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup Start button width: 11.00 cm at 121 cm = 5.20 deg = 226 px (brief / design 11)
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup Start button height: 10.00 cm at 121 cm = 4.73 deg = 205 px (brief / design 10)
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Setup - / + button side: 7.00 cm at 119 cm = 3.36 deg = 146 px (brief / design 7)
+I 10:39:10.201 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Button label cap ("Start"): 1.82 cm at 121 cm = 0.86 deg = 37 px (brief / design 1.8)
+I 10:39:10.477 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] choosing: 83 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 10:39:10.488 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave rack width (dot edge to dot edge): 20.00 cm at 120 cm = 9.53 deg = 414 px (brief / design 20)
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Rack dot diameter: 3.20 cm at 121 cm = 1.52 deg = 66 px (brief / design 3.2)
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave name height ("10 pin", with the p's descender): -6.805646932770577e+38 cm at 121 cm = -180.00 deg = -7822 px
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Stand-in label block height (3 lines): -6.805646932770577e+38 cm at 121 cm = -180.00 deg = -7822 px
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Board readout digit height ("31"): -6.805646932770577e+38 cm at 456 cm = -180.00 deg = -7822 px (brief / design 6)
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:79] [V1] FAIL Board readout digit height ("31") = 6 +-0.4 -6.805646932770577e+38
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Corner tag block height (2 lines): 2.15 cm at 108 cm = 1.14 deg = 49 px
+I 10:39:10.490 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Corner tag width: 13.85 cm at 108 cm = 7.31 deg = 318 px
+I 10:39:10.493 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:203] [V1] LANE wood x -76.20..76.20 z -1915.6..502.2; pine x -52.71..52.71, from 487.68 (alternate boards 502.68) to 1782.84 cm past the foul line; board lines x -52.76..52.76
+I 10:39:10.493 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Pin height: 38.10 cm at 2344 cm = 0.93 deg = 40 px (brief / design 38.1)
+I 10:39:10.494 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Pin belly width: 12.11 cm at 2344 cm = 0.30 deg = 13 px (brief / design 12.1)
+I 10:39:10.494 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:211] [V1] SIZE one board at the dots row from the stand: 2.70 cm at 661 cm = 0.23 deg = 10 px; at the arrows: 2.70 cm at 900 cm = 0.17 deg = 7 px
+I 10:39:18.745 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:116] [V1] reveal: 88 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:2 8:1 9:1 10:10 11:1 20:1 21:10 22:3 23:33 24:9 25:8 30:1 31:1; wrong 1, unlisted 0, overlays with depth 0
+I 10:39:18.745 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:117] [V1] FAIL reveal: UI/Reveal/Plan Tick order 5, table 6
+I 10:39:18.745 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:79] [V1] FAIL reveal: every visual at its table order 1 / 0
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Start strip width: 2.70 cm at 248 cm = 0.63 deg = 27 px (brief / design 2.7028205128205127)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Start strip length: 18.00 cm at 248 cm = 4.16 deg = 181 px (brief / design 18)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Plan tick width: 4.59 cm at 248 cm = 1.06 deg = 46 px (brief / design 4.594794871794871)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Plan tick length: 24.00 cm at 248 cm = 5.55 deg = 241 px (brief / design 24)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Walk bracket width (start to foul board + its legs; drift 2.0 boards): 6.31 cm at 274 cm = 1.32 deg = 57 px (brief / design 6.305639648437494)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Aim dot width: 8.11 cm at 482 cm = 0.96 deg = 42 px (brief / design 8.108461538461539)
+I 10:39:18.746 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Aim dot length: 21.08 cm at 482 cm = 2.50 deg = 109 px (brief / design 21.082)
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Target ring width: 15.14 cm at 482 cm = 1.80 deg = 78 px (brief / design 15.13579487179487)
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Target ring length: 39.35 cm at 482 cm = 4.67 deg = 203 px (brief / design 39.35306666666666)
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:238] [V1] reveal sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." cap 4.00 cm, block 33.8 x 23.1 cm, stalk 23.1 cm
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Sentence cap height (set): 4.00 cm at 128 cm = 1.79 deg = 78 px
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Sentence block width: 33.75 cm at 128 cm = 15.04 deg = 654 px
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Leave rack width during the reveal (0.6 scale): 12.00 cm at 131 cm = 5.25 deg = 228 px (brief / design 12)
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Again / next button width: 11.00 cm at 131 cm = 4.83 deg = 210 px
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:131] [V1] SIZE Again / next button height: 10.00 cm at 132 cm = 4.35 deg = 189 px
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:250] [V1] SIZE Again -> next centre spacing 12.21 cm (10 cm button + 3 cm gap, in a plane tilted to the eye)
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:254] [V1] SIZE Off-view arrow: 4.50 x 4.50 cm at 100 cm = 2.58 deg = 112 px
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:257] [V1] audited 354 frames; allow-list failures before the reveal 0
+I 10:39:18.747 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:259] [V1] checks failed: 2
+I 10:39:18.747 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [  9.436s]FAILED: v1-visual-audit - AssertionError: Expected: "0" - Received: "2"
+I 10:39:18.747 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] E [DefaultLeafScenarioManager] [  9.436s][v1-visual-audit] FAILED - AssertionError: Expected: "0" - Received: "2"
+I 10:39:18.782 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ❌ Scenario v1-visual-audit failed.
+
+===== s10-d7-stills, first take (stills later retaken after the button outlines and the empty Setup deck) | 2026-11-25 10:50:19 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8701043
+t/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s10-d7-stills
+I 10:42:40.955 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s10-d7-stills with args: []
+I 10:42:40.956 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:42:44.817 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD setup start pose (board 20, 430 cm back), level look
+I 10:44:24.815 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END setup
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing lane-dot 0.6243 0.0979
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing arrow 0.6161 -0.0001
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing maple 0.5523 0.0549
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing pine 0.5379 -0.0440
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing board-line 0.5555 0.0549
+I 10:44:25.077 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:83] [S10] HOLD choosing board 31, 430 cm back, 28 deg down
+I 10:45:10.337 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:91] [S10] END choosing
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift strip:green 0.3959 0.7480
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift tick:green 0.3828 0.7482
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift bracket:amber-glow 0.4256 0.6384
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift dot:green 0.5229 0.2368
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift ring:green 0.5475 0.2366
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift lane-dot 0.7040 0.6840
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift arrow 0.6249 0.2468
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift maple 0.5178 0.4609
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift pine 0.4805 0.1187
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift board-line 0.5248 0.4608
+I 10:45:18.794 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD drift C219 DRIFT from the foul line, 28 deg down
+I 10:46:03.806 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END drift
+I 10:46:03.944 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:105] [S10] PX offview arrow 0.0864 0.6472
+I 10:46:03.945 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD offview the same reveal, head turned 40 deg right
+I 10:46:48.948 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END offview
+I 10:46:57.396 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed strip:amber-glow 0.4958 0.7463
+I 10:46:57.396 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed tick:amber-glow 0.5209 0.7459
+I 10:46:57.396 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed bracket:amber-glow 0.4729 0.6377
+I 10:46:57.396 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed dot:green 0.5673 0.2365
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed ring:green 0.5919 0.2363
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed lane-dot 0.7800 0.6832
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed arrow 0.6699 0.2466
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed maple 0.5781 0.4603
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed pine 0.5165 0.1185
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed board-line 0.5850 0.4602
+I 10:46:57.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD mixed C284 MIXED:drift+start
+I 10:47:42.397 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END mixed
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made lane-dot 0.7577 0.6831
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made arrow 0.6548 0.2466
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made maple 0.5595 0.4604
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made pine 0.5036 0.1185
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made board-line 0.5664 0.4603
+I 10:47:50.780 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD made C217 MADE
+I 10:48:35.783 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END made
+I 10:48:35.786 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [354.834s]PASSED: s10-d7-stills
+I 10:48:35.787 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [354.834s][s10-d7-stills] PASSED
+I 10:48:35.839 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s10-d7-stills completed successfully.
+I 10:49:12.337 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:49:13.008 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s0-smoke
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s1-board-placement
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s2-aim
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s3-dwell-timing
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s4-planned-walk
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s5-one-look
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s7-pins
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c1-leave-and-board
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c2-dwell-lock
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c3-release-and-roll
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c4-reveal
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s8-reveal-stills
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c5-round-card
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c5b-round-two
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: s9-round-stills
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c6-setup
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: p1-case-set
+I 10:49:13.897 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.190s]Register scenario: c7-off-view
+I 10:49:13.898 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.191s]Register scenario: v1-visual-audit
+I 10:49:13.898 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.191s]Register scenario: s10-d7-stills
+I 10:49:14.732 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:49:14.732 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I 10:49:46.940 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:49:46.973 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:49:49.043 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.846s]Register scenario: s0-smoke
+I 10:49:49.043 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.846s]Register scenario: s1-board-placement
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s2-aim
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s3-dwell-timing
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s4-planned-walk
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s5-one-look
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s7-pins
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c1-leave-and-board
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c2-dwell-lock
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c3-release-and-roll
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c4-reveal
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s8-reveal-stills
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c5-round-card
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c5b-round-two
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: s9-round-stills
+I 10:49:49.044 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: c6-setup
+I 10:49:49.045 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.847s]Register scenario: p1-case-set
+I 10:49:49.045 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: c7-off-view
+I 10:49:49.045 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: v1-visual-audit
+I 10:49:49.045 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.848s]Register scenario: s10-d7-stills
+I 10:49:52.656 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:49:52.657 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s0-smoke
+
+===== FINAL c1-leave-and-board (final code, 1 of 10) | 2026-11-25 10:52:40 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8773410
+I 10:51:14.781 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s0-smoke completed successfully.
+I 10:51:24.495 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:51:24.531 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:51:26.615 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.885s]Register scenario: s0-smoke
+I 10:51:26.616 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.886s]Register scenario: s1-board-placement
+I 10:51:26.616 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.886s]Register scenario: s2-aim
+I 10:51:26.616 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.886s]Register scenario: s3-dwell-timing
+I 10:51:26.617 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.887s]Register scenario: s4-planned-walk
+I 10:51:26.617 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.887s]Register scenario: s5-one-look
+I 10:51:26.617 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.887s]Register scenario: s7-pins
+I 10:51:26.618 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.888s]Register scenario: c1-leave-and-board
+I 10:51:26.618 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.888s]Register scenario: c2-dwell-lock
+I 10:51:26.618 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.888s]Register scenario: c3-release-and-roll
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: c4-reveal
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: s8-reveal-stills
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: c5-round-card
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: c5b-round-two
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: s9-round-stills
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: c6-setup
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: p1-case-set
+I 10:51:26.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.889s]Register scenario: c7-off-view
+I 10:51:26.620 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.890s]Register scenario: v1-visual-audit
+I 10:51:26.620 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.890s]Register scenario: s10-d7-stills
+I 10:51:29.888 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:51:29.889 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c1-leave-and-board
+I 10:52:37.144 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]RUNS: c1-leave-and-board with args: []
+I 10:52:37.146 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.005s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:52:37.870 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave R 10: rack lit 10, name "10 pin", deck 10, state 10 pin phase CHOOSING
+I 10:52:37.976 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave R 3-9: rack lit 3-9, name "3-9", deck 3-9, state 3-9 phase CHOOSING
+I 10:52:38.067 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave L 7: rack lit 7, name "7 pin", deck 7, state 7 pin phase CHOOSING
+I 10:52:38.294 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:59] [C1] leave L 4-7: rack lit 4-7, name "4-7", deck 4-7, state 4-7 phase CHOOSING
+I 10:52:38.378 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -29.73 z 430.0: own board 31.000 -> "31", readout "31" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 14)
+I 10:52:38.422 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -25.68 z 400.0: own board 29.500 -> "29.5", readout "29.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 15)
+I 10:52:38.465 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -6.22 z 330.0: own board 22.300 -> "22.5", readout "22.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 16)
+I 10:52:38.521 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 15.51 z 260.0: own board 14.260 -> "14.5", readout "14.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 17)
+I 10:52:38.558 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 50.54 z 200.0: own board 1.300 -> "1.5", readout "1.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 18)
+I 10:52:38.600 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x -50.27 z 150.0: own board 38.600 -> "38.5", readout "38.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 19)
+I 10:52:38.654 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 0.00 z 60.0: own board 20.000 -> "20", readout "20" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 20)
+I 10:52:38.696 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] R cam x 30.54 z 5.0: own board 8.700 -> "8.5", readout "8.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 21)
+I 10:52:38.746 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R off right (x 54.7, z 300): readout visible false
+I 10:52:38.797 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R off left (x -54.7, z 300): readout visible false
+I 10:52:38.833 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] R past the foul line (x 0.0, z -20): readout visible false
+I 10:52:38.916 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 29.73 z 430.0: own board 31.000 -> "31", readout "31" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 26)
+I 10:52:38.956 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 25.68 z 400.0: own board 29.500 -> "29.5", readout "29.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 27)
+I 10:52:38.998 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 6.22 z 330.0: own board 22.300 -> "22.5", readout "22.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 28)
+I 10:52:39.052 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -15.51 z 260.0: own board 14.260 -> "14.5", readout "14.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 29)
+I 10:52:39.094 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -50.54 z 200.0: own board 1.300 -> "1.5", readout "1.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 30)
+I 10:52:39.145 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 50.27 z 150.0: own board 38.600 -> "38.5", readout "38.5" visible true, 60.0 cm ahead, y 0.30, text height 5.94 cm (Lens frame 31)
+I 10:52:39.185 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x 0.00 z 60.0: own board 20.000 -> "20", readout "20" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 32)
+I 10:52:39.230 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:79] [C1] L cam x -30.54 z 5.0: own board 8.700 -> "8.5", readout "8.5" visible true, 60.0 cm ahead, y 0.30, text height 6.07 cm (Lens frame 33)
+I 10:52:39.292 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L off right (x 54.7, z 300): readout visible false
+I 10:52:39.337 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L off left (x -54.7, z 300): readout visible false
+I 10:52:39.380 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:90] [C1] L past the foul line (x 0.0, z -20): readout visible false
+I 10:52:39.482 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:109] [C1] rack: 120.00 cm from the eye, 25.00 deg below eye level, -10.00 deg to the side, faces the eye (cos 1.0000); screen u 0.224 v 0.430 at pitch -28
+I 10:52:39.760 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:125] [C1] lazy follow: placements 26 -> 26 after a 5 cm step, -> 27 after 15 cm more, -> 28 after a 9 deg turn
+I 10:52:39.761 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:135] [C1] corner tag "Lens Studio preview · stand-in lane ·
+I 10:52:39.761 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:154] [C1] rack drawn extent (rack-local): x -10.44..10.44 cm, y -15.45..9.50 cm (layout box: y -15.6..9.5)
+I 10:52:39.761 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:157] [C1] audited 40 frames; allow-list failures 0
+I 10:52:39.762 [Preview 1] [Assets/Tests/Leaf/C1LeaveAndBoard.ts:159] [C1] checks failed: 0
+I 10:52:39.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  2.621s]PASSED: c1-leave-and-board
+I 10:52:39.762 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  2.621s][c1-leave-and-board] PASSED
+I 10:52:39.872 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c1-leave-and-board completed successfully.
+
+===== FINAL c2-dwell-lock (final code, 2 of 10) | 2026-11-25 10:53:13 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8798833
+I 10:52:43.098 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:52:43.107 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s0-smoke
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s1-board-placement
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s2-aim
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s3-dwell-timing
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s4-planned-walk
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s5-one-look
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s7-pins
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c1-leave-and-board
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c2-dwell-lock
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c3-release-and-roll
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c4-reveal
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s8-reveal-stills
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5-round-card
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5b-round-two
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s9-round-stills
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c6-setup
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: p1-case-set
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c7-off-view
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: v1-visual-audit
+I 10:52:43.586 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s10-d7-stills
+I 10:52:44.335 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:52:44.335 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c2-dwell-lock
+I 10:52:53.088 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c2-dwell-lock with args: []
+I 10:52:53.089 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:52:54.853 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:78] [C2] (a) locked true at 1.0199 s of Lens time (previous frame 0.9806 s, max frame dt 77.9 ms); start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000); tick plays 0 -> 1, flow ticks 0 -> 1, isPlaying after play false, tick at (-29.73, 0.00, 430.00) vs feet (-29.73, 0, 430.00); readout visible on the lock frame false, every frame before true
+I 10:52:55.530 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:95] [C2] (a) the tick's AudioComponent: isPlaying on 1 of the 30 frames after play(), on-finish callbacks 0 -> 1 (clip 0.080 s)
+I 10:52:55.530 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:100] [C2] (a) 30 frames later: phase LOCKED, tick plays 1, readout visible false
+I 10:52:56.887 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:114] [C2] (b) held 0.8017 s, stepped 5 cm (window restarts: stillFor 0.0000), 0.5 s more: phase CHOOSING, readout visible true "29"
+I 10:52:59.914 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (c) creep 2.5 cm/s for 3 s: locked false, longest still window 0.6032 s
+I 10:53:02.950 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:136] [C2] (d) turn 0.4 deg/s for 3 s: locked false, longest still window 0.6257 s
+I 10:53:04.489 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 140 cm from the foul line: held 1.518 s, locked false, state aim 20.00, own aim 20.00
+I 10:53:06.023 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (e) still 60 cm from the foul line: held 1.510 s, locked false, state aim 20.00, own aim 20.00
+I 10:53:07.549 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading away (yaw 120): held 1.501 s, locked false, state aim NaN, own aim NaN
+I 10:53:09.076 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) heading 40 deg right (crosses off the lane): held 1.506 s, locked false, state aim -244.43, own aim -244.43
+I 10:53:10.605 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:150] [C2] (f) looking straight down: held 1.506 s, locked false, state aim NaN, own aim NaN
+I 10:53:11.648 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:160] [C2] (g) left-hander 7 pin: locked true at 1.0199 s, start 31.0000 (own 31.0000), aim 20.0000 (own 20.0000), ticks 1 -> 2
+I 10:53:11.648 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:167] [C2] audited 772 frames; allow-list failures 0
+I 10:53:11.648 [Preview 1] [Assets/Tests/Leaf/C2DwellLock.ts:169] [C2] checks failed: 0
+I 10:53:11.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 18.562s]PASSED: c2-dwell-lock
+I 10:53:11.648 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 18.562s][c2-dwell-lock] PASSED
+I 10:53:11.681 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c2-dwell-lock completed successfully.
+
+===== FINAL c3-release-and-roll (final code, 3 of 10) | 2026-11-25 10:54:40 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8818524
+I 10:53:15.432 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:53:15.446 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s0-smoke
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s1-board-placement
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s2-aim
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s3-dwell-timing
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s4-planned-walk
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s5-one-look
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s7-pins
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c1-leave-and-board
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c2-dwell-lock
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c3-release-and-roll
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c4-reveal
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s8-reveal-stills
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c5-round-card
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c5b-round-two
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s9-round-stills
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c6-setup
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: p1-case-set
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: c7-off-view
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: v1-visual-audit
+I 10:53:15.888 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.166s]Register scenario: s10-d7-stills
+I 10:53:16.609 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:53:16.609 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c3-release-and-roll
+I 10:53:25.527 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c3-release-and-roll with args: []
+I 10:53:25.528 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:53:34.674 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C217 R leave 10: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 31.000 (case 31/20/31); release 0.501 s after the stop pose, 0.501 s after standing still (max dt 85.3 ms); ball at the line x -13.51 z 0.00 (own -13.51), at the arrows x 0.00 (own 0.00); 110 ball frames, last z -1903.1 at 2.484 s, gutter seen false (own false); reveal 3.005 s after the release; standing upright [] port [] own []
+I 10:53:43.056 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C219 R leave 10: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 28.000 (case 31/20/28); release 0.488 s after the stop pose, 0.510 s after standing still (max dt 82.7 ms); ball at the line x -5.41 z 0.00 (own -5.41), at the arrows x 0.00 (own 0.00); 112 ball frames, last z -1900.3 at 2.480 s, gutter seen false (own false); reveal 3.005 s after the release; standing upright [10] port [10] own [10]
+I 10:53:51.443 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C222 R leave 10: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 34.000 (case 31/20/34); release 0.493 s after the stop pose, 0.516 s after standing still (max dt 61.4 ms); ball at the line x -21.62 z 0.00 (own -21.62), at the arrows x 0.00 (own 0.00); 113 ball frames, last z -1901.5 at 2.482 s, gutter seen true (own true); reveal 3.029 s after the release; standing upright [10] port [10] own [10]
+I 10:53:59.848 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C340 R leave 6-10: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 30.500 aim 20.000 foul 28.500 (case 30.5/20/28.5); release 0.515 s after the stop pose, 0.515 s after standing still (max dt 78.5 ms); ball at the line x -6.76 z 0.00 (own -6.76), at the arrows x 0.00 (own 0.00); 113 ball frames, last z -1911.6 at 2.495 s, gutter seen false (own false); reveal 3.000 s after the release; standing upright [10] port [10] own [10]
+I 10:54:08.231 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C246 R leave 2-8: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 17.500 aim 15.000 foul 20.500 (case 17.5/15/20.5); release 0.503 s after the stop pose, 0.503 s after standing still (max dt 87.5 ms); ball at the line x 14.87 z 0.00 (own 14.87), at the arrows x 13.51 (own 13.51); 110 ball frames, last z -1904.3 at 2.485 s, gutter seen false (own false); reveal 3.012 s after the release; standing upright [2,8] port [2,8] own [2,8]
+I 10:54:16.608 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C601 L leave 7: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 31.000 (case 31/20/31); release 0.495 s after the stop pose, 0.518 s after standing still (max dt 89.3 ms); ball at the line x 13.51 z 0.00 (own 13.51), at the arrows x -0.00 (own -0.00); 110 ball frames, last z -1898.8 at 2.478 s, gutter seen false (own false); reveal 3.003 s after the release; standing upright [] port [] own []
+I 10:54:25.001 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C603 L leave 7: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 28.000 (case 31/20/28); release 0.510 s after the stop pose, 0.510 s after standing still (max dt 83.5 ms); ball at the line x 5.41 z 0.00 (own 5.41), at the arrows x -0.00 (own -0.00); 113 ball frames, last z -1905.8 at 2.487 s, gutter seen false (own false); reveal 3.020 s after the release; standing upright [7] port [7] own [7]
+I 10:54:33.369 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:81] [C3] C606 L leave 7: phases CHOOSING>LOCKED>ROLLING>REVEAL, releases 1, start 31.000 aim 20.000 foul 34.000 (case 31/20/34); release 0.484 s after the stop pose, 0.505 s after standing still (max dt 75.7 ms); ball at the line x 21.62 z 0.00 (own 21.62), at the arrows x 0.00 (own -0.00); 113 ball frames, last z -1904.8 at 2.486 s, gutter seen true (own true); reveal 3.001 s after the release; standing upright [7] port [7] own [7]
+I 10:54:38.635 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:102] [C3] walk-through C219: phases CHOOSING>LOCKED, releases 0, ball frames 0, final z -60.0
+I 10:54:38.636 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:104] [C3] audited 3211 frames (587 in REVEAL); allow-list failures 0
+I 10:54:38.636 [Preview 1] [Assets/Tests/Leaf/C3ReleaseAndRoll.ts:106] [C3] checks failed: 0
+I 10:54:38.637 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 73.112s]PASSED: c3-release-and-roll
+I 10:54:38.637 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 73.112s][c3-release-and-roll] PASSED
+I 10:54:38.670 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c3-release-and-roll completed successfully.
+
+===== FINAL c4-reveal (final code, 4 of 10) | 2026-11-25 10:56:35 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8847184
+I 10:54:41.725 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:54:41.744 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s0-smoke
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s1-board-placement
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s2-aim
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s3-dwell-timing
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s4-planned-walk
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s5-one-look
+I 10:54:42.327 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.204s]Register scenario: s7-pins
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c1-leave-and-board
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c2-dwell-lock
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c3-release-and-roll
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c4-reveal
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: s8-reveal-stills
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c5-round-card
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c5b-round-two
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: s9-round-stills
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c6-setup
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: p1-case-set
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: c7-off-view
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: v1-visual-audit
+I 10:54:42.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.205s]Register scenario: s10-d7-stills
+I 10:54:43.065 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:54:43.065 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c4-reveal
+I 10:54:58.078 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c4-reveal with args: []
+I 10:54:58.079 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:54:58.463 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:112] [C4] lane marks luminance before any reveal 0.856
+I 10:55:07.090 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C219 R 10: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards right." shown true cap 4.00 cm; marks 5; check false
+I 10:55:07.091 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C219 bloom: strip 0.030 tick 0.030 bracket 0.322 dot 0.604 ring 0.604 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 10:55:07.091 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C219 sentence block 32.3 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:07.091 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C219 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.295,0.718,0.411 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:07.093 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C219 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 9.65 cm vs text 9.65 cm; row u 0.061..0.941; label drawn false
+I 10:55:15.492 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C224 R 10: start 28.00 aim 20.00 foul 28.00; plan 31/20; label START (case START); sentence "You started 3 boards right of the mark." shown true cap 4.00 cm; marks 5; check false
+I 10:55:15.492 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C224 bloom: strip 0.025 tick 0.025 bracket 0.315 dot 0.617 ring 0.617 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 10:55:15.492 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C224 sentence block 31.9 x 13.6 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:15.492 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C224 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.295,0.712,0.457 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:15.492 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C224 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 13.62 cm vs text 13.62 cm; row u 0.061..0.941; label drawn false
+I 10:55:23.868 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C231 R 10: start 31.00 aim 22.00 foul 31.00; plan 31/20; label AIM (case AIM); sentence "You aimed 2 boards left of the target." shown true cap 4.00 cm; marks 5; check false
+I 10:55:23.868 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C231 bloom: strip 0.024 tick 0.024 bracket 0.312 dot 0.618 ring 0.618 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.180, Target Ring 1.180
+I 10:55:23.869 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C231 sentence block 34.2 x 9.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:23.869 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C231 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.295,0.743,0.411 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:23.869 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C231 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 9.65 cm vs text 9.65 cm; row u 0.061..0.941; label drawn false
+I 10:55:32.253 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C284 R 3-9: start 30.00 aim 20.00 foul 32.00; plan 28/20; label MIXED:drift+start (case MIXED:drift+start); sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." shown true cap 4.00 cm; marks 5; check false
+I 10:55:32.253 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C284 bloom: strip 0.024 tick 0.024 bracket 0.304 dot 0.616 ring 0.616 s; glow Start Strip 1.180, Plan Tick 1.180, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 10:55:32.254 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C284 sentence block 33.8 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:32.254 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C284 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.296,0.737,0.568 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:32.254 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C284 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 23.11 cm vs text 23.11 cm; row u 0.061..0.941; label drawn false
+I 10:55:40.623 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C287 R 3-9: start 28.00 aim 18.80 foul 30.00; plan 28/20; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board right of the target, and your walk drifted 2 boards left." shown true cap 4.00 cm; marks 5; check false
+I 10:55:40.623 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C287 bloom: strip 0.022 tick 0.022 bracket 0.311 dot 0.607 ring 0.607 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 10:55:40.624 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C287 sentence block 33.2 x 23.1 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:40.624 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C287 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.296,0.729,0.568 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:40.624 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C287 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 23.11 cm vs text 23.11 cm; row u 0.061..0.941; label drawn false
+I 10:55:49.010 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C234 R 10: start 31.50 aim 19.60 foul 31.90; plan 31/20; label UNSURE (case UNSURE); sentence "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." shown true cap 3.80 cm; marks 5; check false
+I 10:55:49.010 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C234 bloom: strip 0.035 tick 0.035 bracket 0.301 dot 0.622 ring 0.622 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.000, Aim Dot 1.000, Target Ring 1.000
+I 10:55:49.011 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C234 sentence block 33.6 x 22.7 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:49.011 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C234 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.296,0.735,0.563 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:49.011 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C234 s7: lane marks 0.428 (full 0.856), amber - lane n/a, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 22.66 cm vs text 22.66 cm; row u 0.061..0.941; label drawn false
+I 10:55:57.387 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C217 R 10: start 31.00 aim 20.00 foul 31.00; plan 31/20; label MADE (case MADE); sentence "Made." shown true cap 4.00 cm; marks 0; check true
+I 10:55:57.387 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C217 sentence block 11.5 x 4.0 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:55:57.388 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C217 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.296,0.433,0.344 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:55:57.388 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:243] [C4] C217 s7: lane marks 0.856 (full 0.856); stalk on false; row u 0.061..0.941; label drawn false
+I 10:56:05.760 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C603 L 7: start 31.00 aim 20.00 foul 28.00; plan 31/20; label DRIFT (case DRIFT); sentence "Your walk drifted 3 boards left." shown true cap 4.00 cm; marks 5; check false
+I 10:56:05.761 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C603 bloom: strip 0.022 tick 0.022 bracket 0.310 dot 0.600 ring 0.600 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.000, Target Ring 1.000
+I 10:56:05.761 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C603 sentence block 32.3 x 8.8 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:56:05.761 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C603 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.295,0.718,0.401 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:56:05.762 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C603 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 8.83 cm vs text 8.83 cm; row u 0.061..0.941; label drawn false
+I 10:56:14.156 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:132] [C4] C551 L 10: start 14.50 aim 13.80 foul 16.50; plan 14.5/15; label MIXED:aim+drift (case MIXED:aim+drift); sentence "Two things: you aimed 1 board left of the target, and your walk drifted 2 boards right." shown true cap 4.00 cm; marks 5; check false
+I 10:56:14.156 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:180] [C4] C551 bloom: strip 0.022 tick 0.022 bracket 0.307 dot 0.621 ring 0.621 s; glow Start Strip 1.000, Plan Tick 1.000, Walk Bracket 1.180, Aim Dot 1.180, Target Ring 1.180
+I 10:56:14.156 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:203] [C4] C551 sentence block 32.1 x 23.9 cm, corners in frame true; Again in frame true, Next leave in frame true
+I 10:56:14.156 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:221] [C4] C551 screen rects (u0,v0,u1,v1): rack 0.061,0.290,0.228,0.469 text 0.277,0.296,0.715,0.578 Again 0.787,0.291,0.941,0.411 Next 0.783,0.446,0.934,0.563
+I 10:56:14.156 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:271] [C4] C551 s7: lane marks 0.428 (full 0.856), amber - lane 0.386, green - lane 0.102; ring gap 0.70 / 1.82 boards, line 0.60, order ring 9 dot 8; stalk 23.93 cm vs text 23.93 cm; row u 0.061..0.941; label drawn false
+I 10:56:24.316 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:282] [C4] Again pinched: presses 0 -> 1, phase CHOOSING, leave 10 (was 10), marks 0, reveal up false, buttons false/false
+I 10:56:34.482 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:298] [C4] Next leave pinched after 6 (CHOOSING>LOCKED>ROLLING>REVEAL): presses 0 -> 1, phase CHOOSING, round 1 leave 4 rh 4 (want 4), marks 0, reveal up false
+I 10:56:34.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:302] [C4] audited 4103 frames (801 in REVEAL); allow-list failures before the reveal 0
+I 10:56:34.484 [Preview 1] [Assets/Tests/Leaf/C4Reveal.ts:304] [C4] checks failed: 0
+I 10:56:34.484 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 96.409s]PASSED: c4-reveal
+I 10:56:34.484 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 96.409s][c4-reveal] PASSED
+I 10:56:34.539 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
+
+===== FINAL c5-round-card (final code, 5 of 10) | 2026-11-25 10:58:10 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8892902
+I 10:56:37.838 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:56:37.850 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s0-smoke
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s1-board-placement
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s2-aim
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s3-dwell-timing
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s4-planned-walk
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s5-one-look
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s7-pins
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c1-leave-and-board
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c2-dwell-lock
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c3-release-and-roll
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c4-reveal
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s8-reveal-stills
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c5-round-card
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c5b-round-two
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: s9-round-stills
+I 10:56:38.548 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.282s]Register scenario: c6-setup
+I 10:56:38.549 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.283s]Register scenario: p1-case-set
+I 10:56:38.549 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.283s]Register scenario: c7-off-view
+I 10:56:38.549 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.283s]Register scenario: v1-visual-audit
+I 10:56:38.549 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.283s]Register scenario: s10-d7-stills
+I 10:56:39.347 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:56:39.347 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5-round-card
+I 10:56:58.609 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5-round-card with args: []
+I 10:56:58.610 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:57:07.470 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 10:57:17.198 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 10:57:26.929 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:129] [C5] r1 leave 2 AGAIN with C145: label MADE (case MADE), counted false
+I 10:57:36.648 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 10:57:46.422 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 10:57:56.164 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 10:58:05.898 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 10:58:05.899 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:45] [C5] planted labels DRIFT, DRIFT, START, MADE, START, DRIFT -> own counts made 1 start 2 aim 0 walk 3 mixed 0 unsure 0
+I 10:58:07.745 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5] card drawn: 14 cells + button, screen box u 0.162..0.834 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.682..0.834; other visuals 0
+I 10:58:07.746 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:53] [C5] card labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] round 1 column [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]); column 2 [ |  |  |  |  |  |  | ]
+I 10:58:09.573 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:66] [C5] after Round 2: phase CHOOSING, round 2 leave 1 rh 3, card up false, rack true, button "Next leave" shown false
+I 10:58:09.574 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:71] [C5] audited 2488 frames (384 in REVEAL, 4 on the card); allow-list failures 0
+I 10:58:09.574 [Preview 1] [Assets/Tests/Leaf/C5RoundCard.ts:73] [C5] checks failed: 0
+I 10:58:09.575 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 70.968s]PASSED: c5-round-card
+I 10:58:09.575 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 70.968s][c5-round-card] PASSED
+I 10:58:09.613 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5-round-card completed successfully.
+
+===== FINAL c5b-round-two (final code, 6 of 10) | 2026-11-25 11:00:12 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8918873
+I 10:58:12.938 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:58:12.946 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s0-smoke
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s1-board-placement
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s2-aim
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s3-dwell-timing
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s4-planned-walk
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s5-one-look
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s7-pins
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c1-leave-and-board
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c2-dwell-lock
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c3-release-and-roll
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c4-reveal
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s8-reveal-stills
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c5-round-card
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c5b-round-two
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s9-round-stills
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c6-setup
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: p1-case-set
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: c7-off-view
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: v1-visual-audit
+I 10:58:13.413 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s10-d7-stills
+I 10:58:14.147 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 10:58:14.148 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c5b-round-two
+I 10:58:22.877 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c5b-round-two with args: []
+I 10:58:22.877 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.002s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 10:58:34.871 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 10:58:42.929 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 2 (7) case C146: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 10:58:50.989 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 3 (6) case C128: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 10:58:59.067 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 4 (4) case C073: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 10:59:07.132 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 5 (3-9) case C272: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 10:59:15.227 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 10:59:17.066 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:44] [C5b] round 1 card: column 1 [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0], column 2 [ |  |  |  |  |  |  | ], button "Round 2"
+I 10:59:26.845 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 1 (3) case C060: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 10:59:34.905 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 2 (2) case C036: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 10:59:42.977 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 3 (9) case C204: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 10:59:51.031 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 4 (8) case C188: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "Next leave"
+I 10:59:59.110 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 5 (6-10) case C354: CHOOSING>LOCKED>ROLLING>REVEAL, label UNSURE (case UNSURE), counted true, button "Next leave"
+I 11:00:07.166 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [C5b] r2 leave 6 (4-7) case C380: CHOOSING>LOCKED>ROLLING>REVEAL, label MIXED:drift+start (case MIXED:drift+start), counted true, button "See round"
+I 11:00:07.166 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:52] [C5b] planted round 1 DRIFT, DRIFT, START, MADE, START, DRIFT; round 2 AIM, AIM, AIM, MIXED:drift+start, UNSURE, MIXED:drift+start
+I 11:00:09.003 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:214] [C5b] card drawn: 21 cells + button, screen box u 0.074..0.923 v 0.291..0.593, cap 2.38 cm, widest cell 0.235 of the frame, button u 0.770..0.923; other visuals 0
+I 11:00:09.003 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:59] [C5b] round 2 card: labels [ | Made | Misses by cause | Start | Aim | Walk | Two causes | No clear cause] column 1 [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0] (own [Round 1 | 1 of 6 |  | 2 | 0 | 3 | 0 | 0]) column 2 [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1] (own [Round 2 | 0 of 6 |  | 0 | 3 | 0 | 2 | 1]); button "Start over"
+I 11:00:10.841 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:81] [C5b] after Start over: phase CHOOSING, round 1 leave 1 rh 10, counts 0/0, card up false
+I 11:00:10.841 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:85] [C5b] audited 4287 frames (664 in REVEAL, 8 on the card); allow-list failures 0
+I 11:00:10.841 [Preview 1] [Assets/Tests/Leaf/C5bRoundTwo.ts:87] [C5b] checks failed: 0
+I 11:00:10.842 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [107.967s]PASSED: c5b-round-two
+I 11:00:10.842 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [107.967s][c5b-round-two] PASSED
+I 11:00:10.900 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5b-round-two completed successfully.
+
+===== FINAL c6-setup (final code, 7 of 10) | 2026-11-25 11:01:11 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8953482
+I 11:00:19.173 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:00:19.189 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s0-smoke
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s1-board-placement
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s2-aim
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s3-dwell-timing
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s4-planned-walk
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s5-one-look
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: s7-pins
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: c1-leave-and-board
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: c2-dwell-lock
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: c3-release-and-roll
+I 11:00:19.721 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.178s]Register scenario: c4-reveal
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s8-reveal-stills
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c5-round-card
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c5b-round-two
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s9-round-stills
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c6-setup
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: p1-case-set
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c7-off-view
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: v1-visual-audit
+I 11:00:19.722 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s10-d7-stills
+I 11:00:20.470 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:00:20.470 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c6-setup
+I 11:00:32.118 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c6-setup with args: []
+I 11:00:32.120 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:00:32.747 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:94] [C6] phase on the Lens's first update: SETUP
+I 11:00:33.258 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:116] [C6] labels [Hand | Ball offset | My walk] values [Right | 6 boards | straight] notes ["Hold the target, move your feet about 2 boards per pin." / "This Lens holds the target and moves your feet. If you move your target, it will call that aim."]
+I 11:00:33.260 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:136] [C6] panel: 120.00 cm ahead, top 2.00 deg above eye level, facing the eye 1.0000; screen box 0.072,0.447,0.917,0.895; "Hand" 2.18 cm tall, widths: labels 5.4/9.7/8.3 values 5.4/8.7/7.6 notes 46.3/40.3 cm; note heights 2.43 / 4.83 cm; drawn bottom -34.71 cm under the top
+I 11:00:34.667 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:155] [C6] 28 deg down: top -11.21 deg above eye level, screen box 0.076,0.044,0.916,0.487, placements 3
+I 11:00:50.204 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:187] [C6] after Switch: values [Left | 5 boards | 1 left], hand L, leave 7 (rh 10), deck , declared walk -1, phase SETUP
+I 11:00:50.400 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:202] [C6] limits: up 8 "8 boards" / 5 "5 right"; down 4 "4 boards" / -5 "5 left"
+I 11:00:52.741 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:213] [C6] after Start: phase CHOOSING, round 1 leave 1 (10 pin), panel false, rack true, readout "20"
+I 11:01:00.142 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:223] [C6] offset 7, walk 2 left, the declared walk 30 -> 32: CHOOSING>LOCKED>ROLLING>REVEAL, laydown 25.000 (foul 32.000 - 7), plan start 30, label MADE
+I 11:01:07.588 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:232] [C6] same start, walked straight (30 -> 30): label DRIFT "Your walk drifted 2 boards right." (own, offset 7 / walk 2: DRIFT; with the defaults it would be MADE)
+I 11:01:07.588 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:236] [C6] audited 705 frames (65 in SETUP, 54 in REVEAL); allow-list failures 0
+I 11:01:07.588 [Preview 1] [Assets/Tests/Leaf/C6Setup.ts:238] [C6] checks failed: 0
+I 11:01:07.588 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 35.471s]PASSED: c6-setup
+I 11:01:07.588 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 35.471s][c6-setup] PASSED
+I 11:01:07.622 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c6-setup completed successfully.
+
+===== FINAL c7-off-view (final code, 8 of 10) | 2026-11-25 11:01:56 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8973190
+I 11:01:12.638 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:01:12.657 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s0-smoke
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s1-board-placement
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s2-aim
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s3-dwell-timing
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s4-planned-walk
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s5-one-look
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s7-pins
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c1-leave-and-board
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c2-dwell-lock
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c3-release-and-roll
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c4-reveal
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s8-reveal-stills
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c5-round-card
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c5b-round-two
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s9-round-stills
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c6-setup
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: p1-case-set
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: c7-off-view
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: v1-visual-audit
+I 11:01:13.151 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.179s]Register scenario: s10-d7-stills
+I 11:01:13.905 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:01:13.905 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: c7-off-view
+I 11:01:26.126 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: c7-off-view with args: []
+I 11:01:26.128 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:01:35.251 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:90] [C7] C219 reveal (DRIFT): head yaw 1.92 pitch -28.0; target (dots row, x -25.7 cm) at screen 0.425, 0.689 inside true; arrow false; chimes 0
+I 11:01:35.370 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:98] [C7] 40 deg right: target at -0.708, 0.930 inside false; arrow true at 0.086, 0.647 pointing -157.9 deg (own -157.9), 4.50 cm long, 103.3 cm from the eye; chimes 1
+I 11:01:35.593 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:114] [C7] 40 deg left: arrow true at 0.914, 0.648 pointing -22.2 deg (own -22.2); chimes 1
+I 11:01:35.722 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:118] [C7] level look: target at v 1.565; arrow true at 0.464, 0.924 pointing -94.3 deg (own -94.3)
+I 11:01:35.813 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:122] [C7] facing away from the pins: arrow true at 0.914, 0.500 pointing 0.0 deg
+I 11:01:36.132 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:134] [C7] bottom edge at pitch -16.81: 4 deg outside true, 1 deg inside true, 3 deg inside false
+I 11:01:44.396 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:148] [C7] second reveal: chimes in total 2; the chime played from lane-local (-25.7, 0.0, -213.4) (own target x -25.7, dots row -213.4); on-finish callbacks 1
+I 11:01:52.618 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:159] [C7] audited 1098 frames (200 in REVEAL); allow-list failures before the reveal 0
+I 11:01:52.619 [Preview 1] [Assets/Tests/Leaf/C7OffView.ts:161] [C7] checks failed: 0
+I 11:01:52.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 26.495s]PASSED: c7-off-view
+I 11:01:52.619 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 26.495s][c7-off-view] PASSED
+I 11:01:52.660 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c7-off-view completed successfully.
+
+===== FINAL p1-case-set (final code, 9 of 10) | 2026-11-25 11:02:28 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 8993725
+I 11:01:59.886 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:01:59.894 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s0-smoke
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s1-board-placement
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s2-aim
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s3-dwell-timing
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s4-planned-walk
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s5-one-look
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s7-pins
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c1-leave-and-board
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c2-dwell-lock
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c3-release-and-roll
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c4-reveal
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s8-reveal-stills
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c5-round-card
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c5b-round-two
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s9-round-stills
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c6-setup
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: p1-case-set
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: c7-off-view
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: v1-visual-audit
+I 11:02:00.635 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.387s]Register scenario: s10-d7-stills
+I 11:02:01.385 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:02:01.385 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: p1-case-set
+I 11:02:20.857 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.001s]RUNS: p1-case-set with args: []
+I 11:02:20.858 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:02:21.082 [Preview 1] [Assets/Tests/Leaf/P1CaseSetInLens.ts:45] [P1] rule in the Lens on 776 cases: model 769/769, human 7/7, fails 0, model made-or-unsure cases given a cause 0
+I 11:02:21.082 [Preview 1] [Assets/Tests/Leaf/P1CaseSetInLens.ts:46] [P1] human cases where the rule differs from how the case was built (listed, not counted): C772 built UNSURE, rule says DRIFT (as the case set states: DRIFT)
+I 11:02:21.082 [Preview 1] [Assets/Tests/Leaf/P1CaseSetInLens.ts:47] [P1] labels AIM 114, DRIFT 212, MADE 238, MIXED 64, START 134, UNSURE 14; 0 ms
+I 11:02:21.085 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.231s]PASSED: p1-case-set
+I 11:02:21.085 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.231s][p1-case-set] PASSED
+I 11:02:21.585 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario p1-case-set completed successfully.
+
+===== FINAL v1-visual-audit (final code, 10 of 10) | 2026-11-25 11:03:59 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 9007673
+I 11:02:29.789 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:02:29.817 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:02:31.703 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.797s]Register scenario: s0-smoke
+I 11:02:31.704 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.798s]Register scenario: s1-board-placement
+I 11:02:31.704 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.798s]Register scenario: s2-aim
+I 11:02:31.704 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.798s]Register scenario: s3-dwell-timing
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.798s]Register scenario: s4-planned-walk
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: s5-one-look
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: s7-pins
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c1-leave-and-board
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c2-dwell-lock
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c3-release-and-roll
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c4-reveal
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: s8-reveal-stills
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c5-round-card
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c5b-round-two
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: s9-round-stills
+I 11:02:31.705 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: c6-setup
+I 11:02:31.706 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.799s]Register scenario: p1-case-set
+I 11:02:31.706 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.800s]Register scenario: c7-off-view
+I 11:02:31.706 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.800s]Register scenario: v1-visual-audit
+I 11:02:31.706 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.800s]Register scenario: s10-d7-stills
+I 11:02:34.792 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:02:34.793 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: v1-visual-audit
+I 11:03:45.501 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: v1-visual-audit with args: []
+I 11:03:45.503 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.005s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:03:49.622 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:117] [V1] setup: 91 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:17 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 11:03:49.624 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup label cap ("Hand"): 2.18 cm at 122 cm = 1.03 deg = 45 px (brief / design 2.2)
+I 11:03:49.624 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup note line height (with descenders): 2.43 cm at 119 cm = 1.17 deg = 51 px
+I 11:03:49.624 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup note 1 width: 46.32 cm at 119 cm = 21.97 deg = 955 px
+I 11:03:49.624 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup Start button width: 11.00 cm at 121 cm = 5.20 deg = 226 px (brief / design 11)
+I 11:03:49.625 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup Start button height: 10.00 cm at 121 cm = 4.73 deg = 205 px (brief / design 10)
+I 11:03:49.625 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Setup - / + button side: 7.00 cm at 119 cm = 3.36 deg = 146 px (brief / design 7)
+I 11:03:49.625 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Button label cap ("Start"): 1.82 cm at 121 cm = 0.86 deg = 37 px (brief / design 1.8)
+I 11:03:49.889 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:117] [V1] choosing: 91 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 10:10 11:1 20:1 21:10 22:3 23:33 24:17 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 11:03:49.890 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Leave rack width (dot edge to dot edge): 20.00 cm at 120 cm = 9.53 deg = 414 px (brief / design 20)
+I 11:03:49.891 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Rack dot diameter: 3.20 cm at 121 cm = 1.52 deg = 66 px (brief / design 3.2)
+I 11:03:49.891 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Leave name height ("10 pin", with the p's descender): 2.87 cm at 121 cm = 1.37 deg = 59 px
+I 11:03:49.891 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Stand-in label block height (3 lines): 2.21 cm at 121 cm = 1.05 deg = 46 px
+I 11:03:49.892 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Board readout digit height ("31"): 6.07 cm at 161 cm = 2.15 deg = 94 px (brief / design 6)
+I 11:03:49.892 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Corner tag block height (2 lines): 2.15 cm at 108 cm = 1.14 deg = 49 px
+I 11:03:49.892 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Corner tag width: 13.85 cm at 108 cm = 7.31 deg = 318 px
+I 11:03:49.894 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:204] [V1] LANE wood x -76.20..76.20 z -1915.6..502.2; pine x -52.71..52.71, from 487.68 (alternate boards 502.68) to 1782.84 cm past the foul line; board lines x -52.76..52.76
+I 11:03:49.894 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Pin height: 38.10 cm at 2344 cm = 0.93 deg = 40 px (brief / design 38.1)
+I 11:03:49.894 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Pin belly width: 12.11 cm at 2344 cm = 0.30 deg = 13 px (brief / design 12.1)
+I 11:03:49.894 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:212] [V1] SIZE one board at the dots row from the stand: 2.70 cm at 661 cm = 0.23 deg = 10 px; at the arrows: 2.70 cm at 900 cm = 0.17 deg = 7 px
+I 11:03:58.153 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:117] [V1] reveal: 96 visuals read; per order 0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:2 8:1 9:1 10:10 11:1 20:1 21:10 22:3 23:33 24:17 25:8 30:1 31:1; wrong 0, unlisted 0, overlays with depth 0
+I 11:03:58.153 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Start strip width: 2.70 cm at 248 cm = 0.63 deg = 27 px (brief / design 2.7028205128205127)
+I 11:03:58.153 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Start strip length: 18.00 cm at 248 cm = 4.16 deg = 181 px (brief / design 18)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Plan tick width: 4.59 cm at 248 cm = 1.06 deg = 46 px (brief / design 4.594794871794871)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Plan tick length: 24.00 cm at 248 cm = 5.55 deg = 241 px (brief / design 24)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Walk bracket width (start to foul board + its legs; drift 2.0 boards): 6.31 cm at 274 cm = 1.32 deg = 57 px (brief / design 6.305639648437494)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Aim dot width: 8.11 cm at 482 cm = 0.96 deg = 42 px (brief / design 8.108461538461539)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Aim dot length: 21.08 cm at 482 cm = 2.50 deg = 109 px (brief / design 21.082)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Target ring width: 15.14 cm at 482 cm = 1.80 deg = 78 px (brief / design 15.13579487179487)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Target ring length: 39.35 cm at 482 cm = 4.67 deg = 203 px (brief / design 39.35306666666666)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:239] [V1] reveal sentence "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark." cap 4.00 cm, block 33.8 x 23.1 cm, stalk 23.1 cm
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Sentence cap height (set): 4.00 cm at 128 cm = 1.79 deg = 78 px
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Sentence block width: 33.75 cm at 128 cm = 15.04 deg = 654 px
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Leave rack width during the reveal (0.6 scale): 12.00 cm at 131 cm = 5.25 deg = 228 px (brief / design 12)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Again / next button width: 11.00 cm at 131 cm = 4.83 deg = 210 px
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:132] [V1] SIZE Again / next button height: 10.00 cm at 132 cm = 4.35 deg = 189 px
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:251] [V1] SIZE Again -> next centre spacing 12.21 cm (10 cm button + 3 cm gap, in a plane tilted to the eye)
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:255] [V1] SIZE Off-view arrow: 4.50 x 4.50 cm at 100 cm = 2.58 deg = 112 px
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:258] [V1] audited 347 frames; allow-list failures before the reveal 0
+I 11:03:58.154 [Preview 1] [Assets/Tests/Leaf/V1VisualAudit.ts:260] [V1] checks failed: 0
+I 11:03:58.154 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 12.657s]PASSED: v1-visual-audit
+I 11:03:58.154 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 12.657s][v1-visual-audit] PASSED
+I 11:03:58.185 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario v1-visual-audit completed successfully.
+
+===== s10-d7-stills on the final code (the six stills in devpost/visual/d7) | 2026-11-25 11:10:07 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 9037254
+I 11:04:03.885 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:04:03.895 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s0-smoke
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s1-board-placement
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s2-aim
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s3-dwell-timing
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s4-planned-walk
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s5-one-look
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s7-pins
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c1-leave-and-board
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c2-dwell-lock
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c3-release-and-roll
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c4-reveal
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s8-reveal-stills
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5-round-card
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c5b-round-two
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s9-round-stills
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c6-setup
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: p1-case-set
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: c7-off-view
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: v1-visual-audit
+I 11:04:04.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.162s]Register scenario: s10-d7-stills
+I 11:04:05.087 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:04:05.087 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s10-d7-stills
+I 11:04:14.184 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s10-d7-stills with args: []
+I 11:04:14.185 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:04:15.068 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD setup start pose (board 20, 430 cm back), level look
+I 11:05:55.072 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END setup
+I 11:05:55.347 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing lane-dot 0.6243 0.0979
+I 11:05:55.348 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing arrow 0.6161 -0.0001
+I 11:05:55.348 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing maple 0.5523 0.0549
+I 11:05:55.348 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing pine 0.5379 -0.0440
+I 11:05:55.348 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX choosing board-line 0.5555 0.0549
+I 11:05:55.348 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:83] [S10] HOLD choosing board 31, 430 cm back, 28 deg down
+I 11:06:40.414 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:91] [S10] END choosing
+I 11:06:48.818 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift strip:green 0.3959 0.7480
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift tick:green 0.3828 0.7482
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift bracket:amber-glow 0.4256 0.6384
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift dot:green 0.5229 0.2368
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift ring:green 0.5475 0.2366
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift lane-dot 0.7040 0.6840
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift arrow 0.6249 0.2468
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift maple 0.5178 0.4609
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift pine 0.4805 0.1187
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX drift board-line 0.5248 0.4608
+I 11:06:48.819 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD drift C219 DRIFT from the foul line, 28 deg down
+I 11:07:33.829 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END drift
+I 11:07:33.965 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:105] [S10] PX offview arrow 0.0864 0.6472
+I 11:07:33.965 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD offview the same reveal, head turned 40 deg right
+I 11:08:18.970 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END offview
+I 11:08:27.382 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed strip:amber-glow 0.4958 0.7463
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed tick:amber-glow 0.5209 0.7459
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed bracket:amber-glow 0.4729 0.6377
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed dot:green 0.5673 0.2365
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed ring:green 0.5919 0.2363
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed lane-dot 0.7800 0.6832
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed arrow 0.6699 0.2466
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed maple 0.5781 0.4603
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed pine 0.5165 0.1185
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX mixed board-line 0.5850 0.4602
+I 11:08:27.383 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD mixed C284 MIXED:drift+start
+I 11:09:12.404 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END mixed
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made lane-dot 0.7577 0.6831
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made arrow 0.6548 0.2466
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made maple 0.5595 0.4604
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made pine 0.5036 0.1185
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:46] [S10] PX made board-line 0.5664 0.4603
+I 11:09:20.789 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:39] [S10] HOLD made C217 MADE
+I 11:10:05.797 [Preview 1] [Assets/Tests/Leaf/S10D7Stills.ts:42] [S10] END made
+I 11:10:05.798 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [351.616s]PASSED: s10-d7-stills
+I 11:10:05.798 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [351.616s][s10-d7-stills] PASSED
+I 11:10:05.833 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s10-d7-stills completed successfully.
+
+===== s9-round-stills on the final code (still 07: the card after two rounds) | 2026-11-25 11:14:09 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 9074935
+I 11:10:11.234 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:10:11.244 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s0-smoke
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s1-board-placement
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s2-aim
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s3-dwell-timing
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s4-planned-walk
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s5-one-look
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s7-pins
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c1-leave-and-board
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c2-dwell-lock
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c3-release-and-roll
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c4-reveal
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s8-reveal-stills
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c5-round-card
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c5b-round-two
+I 11:10:11.822 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: s9-round-stills
+I 11:10:11.823 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.251s]Register scenario: c6-setup
+I 11:10:11.823 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.252s]Register scenario: p1-case-set
+I 11:10:11.823 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.252s]Register scenario: c7-off-view
+I 11:10:11.823 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.252s]Register scenario: v1-visual-audit
+I 11:10:11.823 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.252s]Register scenario: s10-d7-stills
+I 11:10:12.564 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
+I 11:10:12.564 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Running scenario: s9-round-stills
+I 11:10:24.838 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.000s]RUNS: s9-round-stills with args: []
+I 11:10:24.840 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1"}
+I 11:10:33.434 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 1 (10) case C219: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "Next leave"
+I 11:10:41.516 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 2 (7) case C145: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:10:49.620 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 3 (6) case C121: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:10:57.695 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 4 (4) case C080: CHOOSING>LOCKED>ROLLING>REVEAL, label START (case START), counted true, button "Next leave"
+I 11:11:05.820 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 5 (3-9) case C265: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:11:13.878 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r1 leave 6 (2-8) case C242: CHOOSING>LOCKED>ROLLING>REVEAL, label DRIFT (case DRIFT), counted true, button "See round"
+I 11:11:13.878 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:31] [S9] HOLD sixth-reveal-see-round
+I 11:11:53.894 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:33] [S9] END sixth-reveal-see-round
+I 11:11:55.707 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:31] [S9] HOLD card-round-1
+I 11:12:35.715 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:33] [S9] END card-round-1
+I 11:12:45.565 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 1 (3) case C049: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:12:53.678 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 2 (2) case C025: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:13:01.712 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 3 (9) case C204: CHOOSING>LOCKED>ROLLING>REVEAL, label AIM (case AIM), counted true, button "Next leave"
+I 11:13:09.778 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 4 (8) case C169: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:13:17.840 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 5 (6-10) case C352: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "Next leave"
+I 11:13:25.924 [Preview 1] [Assets/Tests/Leaf/WimRound.ts:119] [S9] r2 leave 6 (4-7) case C361: CHOOSING>LOCKED>ROLLING>REVEAL, label MADE (case MADE), counted true, button "See round"
+I 11:13:27.745 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:31] [S9] HOLD card-round-1-and-2
+I 11:14:07.752 [Preview 1] [Assets/Tests/Leaf/S9RoundStills.ts:33] [S9] END card-round-1-and-2
+I 11:14:07.754 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [222.918s]PASSED: s9-round-stills
+I 11:14:07.754 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [222.918s][s9-round-stills] PASSED
+I 11:14:07.802 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s9-round-stills completed successfully.
+

@@ -28,6 +28,7 @@ import { BALL_DIAM_CM, GUTTER_W_CM, HALF_W_CM, boardToX } from "./Lane/LaneLayou
 import { Y_GUTTER } from "./Lane/LaneMeshes";
 import { LANE_MARK_DIM, laneMarkDim } from "./Reveal/RevealLayout";
 import { cardRounds, cardTable, placeCard } from "./Reveal/RoundCardLayout";
+import { arrowOn, arrowPlace, hasMarks, revealTarget } from "./Reveal/OffViewLayout";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -63,6 +64,10 @@ export class WhyItMissedMain extends BaseScriptComponent {
   pinsShown = "";
   /** the flow's phase on this component's first update ("" before it): the Lens opens on SETUP */
   firstPhase: Phase | "" = "";
+
+  /** the off-view arrow is up / this reveal's one chime has played (reset with each reveal and each leave) */
+  offArrowOn = false;
+  offChimed = false;
 
   private camT: Transform | null = null;
   private laneT: Transform | null = null;
@@ -161,12 +166,14 @@ export class WhyItMissedMain extends BaseScriptComponent {
     const f = this.flow.state;
     if (this.firstPhase === "") this.firstPhase = f.phase;
 
-    // the deck shows exactly the leave
+    // the deck shows exactly the leave; in Setup no leave is up yet, so the deck is empty
+    // (day-7 still 01: from the start pose the 10 pin sat behind the panel's "6 boards")
     const key = f.leave.join("-");
+    const deckKey = f.phase === "SETUP" ? "setup" : key;
     const lane = LaneBuilder.instance;
-    if (lane && lane.isBuilt() && this.pinsShown !== key) {
-      lane.showPins(f.leave);
-      this.pinsShown = key;
+    if (lane && lane.isBuilt() && this.pinsShown !== deckKey) {
+      lane.showPins(f.phase === "SETUP" ? [] : f.leave);
+      this.pinsShown = deckKey;
     }
     const ui = WimUI.instance;
     // a new leave or Again: pins upright, no ball, no reveal
@@ -205,6 +212,26 @@ export class WhyItMissedMain extends BaseScriptComponent {
         console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"`);
       }
       if (f.phase === "REVEAL" && ui.reveal) ui.reveal.update(this.flow.revealAge(this.state.time));
+      // off-view: while a miss's marks are up and the dots row is outside the view, a small arrow at the edge of
+      // the view points back to it; one chime, once per reveal, from the dots row. Never before the roll, never for a make.
+      if (step.leaveChanged || step.justRevealed) {
+        this.offArrowOn = false;
+        this.offChimed = false;
+      }
+      if (f.phase === "REVEAL" && roll && hasMarks(roll)) {
+        const tgt = revealTarget(roll);
+        const cam = this.camT.getInvertedWorldTransform().multiplyPoint(new vec3(o.x + tgt.x, o.y + tgt.y, o.z + tgt.z));
+        this.offArrowOn = arrowOn(this.offArrowOn, { x: cam.x, y: cam.y, z: cam.z });
+        ui.setOffArrow(this.offArrowOn, this.offArrowOn ? arrowPlace({ x: cam.x, y: cam.y, z: cam.z }) : null, this.camT);
+        if (this.offArrowOn && !this.offChimed) {
+          this.offChimed = true;
+          ui.playChime(tgt);
+          console.log(`[WhyItMissedMain] OFF-VIEW: the dots row is outside the view; arrow up, chime from (${tgt.x.toFixed(1)}, ${tgt.z.toFixed(1)})`);
+        }
+      } else {
+        this.offArrowOn = false;
+        ui.setOffArrow(false, null, this.camT);
+      }
       // the round card: the reveal clears, the table stands in the sentence's place, the one button beside it
       if (step.cardOpened && ui.reveal && ui.card) {
         ui.reveal.clear();

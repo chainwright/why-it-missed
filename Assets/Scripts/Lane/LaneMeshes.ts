@@ -6,7 +6,7 @@
 import {
   APPROACH_DOT_BOARDS, APPROACH_DOT_DIAM_CM, APPROACH_DOT_ROWS_CM, APPROACH_LEN_CM, ARROWS_DIST_CM,
   ARROW_BOARDS, ARROW_LEN_CM, ARROW_STAGGER_CM, ARROW_W_CM, BOARD_COUNT, BOARD_LINE_W_CM, FOUL_LINE_W_CM,
-  GUTTER_W_CM, HALF_W_CM, LANE_DOTS_DIST_CM, LANE_DOT_BOARDS, LANE_DOT_DIAM_CM, LANE_END_DIST_CM,
+  FT, GUTTER_W_CM, HALF_W_CM, HEAD_PIN_DIST_CM, LANE_DOTS_DIST_CM, LANE_DOT_BOARDS, LANE_DOT_DIAM_CM, LANE_END_DIST_CM,
   PIN_DIAM_CM, PIN_HEIGHT_CM, boardToX, zAtDistance,
 } from "./LaneLayout";
 
@@ -21,6 +21,7 @@ export interface MeshData {
 // also drawn without depth test in a fixed render order (LaneBuilder).
 export const Y_GUTTER = -0.6;
 export const Y_WOOD = 0;
+export const Y_PINE = 0.02;
 export const Y_BOARD_LINES = 0.05;
 export const Y_MARKS = 0.1;
 
@@ -88,6 +89,30 @@ export function woodMesh(): MeshData {
   addFloorQuad(m, -HALF_W_CM, HALF_W_CM, 0, zAtDistance(LANE_END_DIST_CM), Y_WOOD);
   const aw = HALF_W_CM + GUTTER_W_CM;
   addFloorQuad(m, -aw, aw, 0, APPROACH_LEN_CM + APPROACH_EXTRA_BACK_CM, Y_WOOD);
+  return m;
+}
+
+// Session 8 (visual pass): the two woods of a wood lane. The approach, the
+// first 16 ft (the "heads", where the ball lands) and the pin deck are maple;
+// the long middle is darker pine; where they meet, alternate boards end a
+// little further on (the splice). The base "Wood" mesh is the maple; this is
+// the pine laid over it, board by board. It is scenery: nothing in the model
+// reads it, and it sits past the arrows, so no mark is drawn on it.
+/** Where the pine starts: 16 ft past the foul line (the arrows are at 15 ft; the target ring ends at 477 cm). */
+export const SPLICE_NEAR_CM = 16 * FT; // 487.68
+/** Where the pin deck's maple starts: 2 ft before the head pin. */
+export const SPLICE_FAR_CM = HEAD_PIN_DIST_CM - 2 * FT; // 1767.84
+/** Alternate boards run this much further before changing wood. */
+export const SPLICE_FINGER_CM = 15;
+
+/** The pine: one strip per board from the near splice to the far one, even boards starting / ending SPLICE_FINGER_CM later. */
+export function pineMesh(): MeshData {
+  const m = empty();
+  for (let b = 1; b <= BOARD_COUNT; b++) {
+    const xa = boardToX(b - 0.5, "R"), xb = boardToX(b + 0.5, "R");
+    const late = b % 2 === 0 ? SPLICE_FINGER_CM : 0;
+    addFloorQuad(m, xa, xb, zAtDistance(SPLICE_NEAR_CM + late), zAtDistance(SPLICE_FAR_CM + late), Y_PINE);
+  }
   return m;
 }
 

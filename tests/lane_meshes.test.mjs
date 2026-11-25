@@ -24,7 +24,7 @@ function triNormalsY(m) {
   return ys;
 }
 
-const meshes = { wood: M.woodMesh(), gutter: M.gutterMesh(), boardLines: M.boardLineMesh(), foul: M.foulLineMesh(), marks: M.marksMesh(), pin: M.pinMesh() };
+const meshes = { wood: M.woodMesh(), gutter: M.gutterMesh(), boardLines: M.boardLineMesh(), foul: M.foulLineMesh(), marks: M.marksMesh(), pin: M.pinMesh(), pine: M.pineMesh() };
 for (const [name, m] of Object.entries(meshes)) {
   const s = M.meshStats(m);
   check(`${name} vertex data whole`, m.verts.length % F === 0);
@@ -64,5 +64,30 @@ check("marks vertex count", M.meshStats(meshes.marks).vertices === 24 * 13 + 7 *
   let maxR = 0; for (let i = 0; i < s.vertices; i++) { const p = v(meshes.pin, i); maxR = Math.max(maxR, Math.hypot(p.x, p.z)); }
   check("pin 4.766 in at the belly", near(2 * maxR, 4.766 * 2.54, 1e-6), 2 * maxR);
 }
+// ---- session 8: the pine (the lane's darker middle) and its splices
+{
+  const p = M.pineMesh();
+  const FT = 30.48, W = 41.5 * 2.54, BW = W / 39;
+  check("pine: one strip per board", p.verts.length / F === 39 * 4 && p.indices.length === 39 * 6);
+  check("pine: faces up", triNormalsY(p).every((y) => y > 0));
+  let minX = 1e9, maxX = -1e9, nearOdd = null, nearEven = null, farOdd = null, farEven = null;
+  for (let b = 1; b <= 39; b++) {
+    const q = [0, 1, 2, 3].map((k) => v(p, (b - 1) * 4 + k));
+    const xs = q.map((t) => t.x), zs = q.map((t) => t.z);
+    minX = Math.min(minX, ...xs); maxX = Math.max(maxX, ...xs);
+    // own: board b's edges for a right-hander
+    const x1 = W / 2 - (b - 1) * BW, x0 = W / 2 - b * BW;
+    check(`pine board ${b}: exactly the board's width`, near(Math.min(...xs), x0, 1e-6) && near(Math.max(...xs), x1, 1e-6));
+    const near_ = -Math.max(...zs), far_ = -Math.min(...zs);
+    if (b % 2) { nearOdd = near_; farOdd = far_; } else { nearEven = near_; farEven = far_; }
+    check(`pine board ${b}: lifted 0.02 cm, under the board lines`, q.every((t) => near(t.y, 0.02)) && 0.02 < M.Y_BOARD_LINES);
+  }
+  check("pine: the lane's full width, not the gutters", near(minX, -W / 2, 1e-6) && near(maxX, W / 2, 1e-6));
+  check("near splice at 16 ft, alternate boards 15 cm later", near(nearOdd, 16 * FT, 1e-6) && near(nearEven, 16 * FT + 15, 1e-6), `${nearOdd} ${nearEven}`);
+  check("far splice 2 ft before the head pin, alternate boards 15 cm later", near(farOdd, 60 * FT - 2 * FT, 1e-6) && near(farEven, 58 * FT + 15, 1e-6), `${farOdd} ${farEven}`);
+  check("the pine starts past the arrows and past the target ring's far edge (477 cm)", nearOdd > 15 * FT && nearOdd > 15 * FT + (5.6 * BW * 2.6) / 2);
+  check("the pin deck (head pin to the last row) is maple", farEven < 60 * FT - 30);
+}
+
 console.log(`lane_meshes: ${n} checks, ${bad} failed`);
 process.exitCode = bad === 0 ? 0 : 1;

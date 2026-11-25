@@ -48,7 +48,7 @@ export function ownAim(h: Head, hand: HandK): number {
   return ownBoard(p.x + t * f.x, hand);
 }
 
-export const LANE_PARTS = ["Gutters", "Wood", "BoardLines", "FoulLine", "Marks"];
+export const LANE_PARTS = ["Gutters", "Wood", "Pine", "BoardLines", "FoulLine", "Marks"];
 
 function pathOf(o: SceneObject, root: SceneObject): string {
   const names: string[] = [];

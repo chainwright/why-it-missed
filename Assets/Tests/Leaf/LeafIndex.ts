@@ -18,6 +18,9 @@ import { C5bRoundTwo } from "./C5bRoundTwo";
 import { S9RoundStills } from "./S9RoundStills";
 import { C6Setup } from "./C6Setup";
 import { P1CaseSetInLens } from "./P1CaseSetInLens";
+import { C7OffView } from "./C7OffView";
+import { V1VisualAudit } from "./V1VisualAudit";
+import { S10D7Stills } from "./S10D7Stills";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -40,5 +43,8 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "s9-round-stills", typename: S9RoundStills.getTypeName() },
     { id: "c6-setup", typename: C6Setup.getTypeName() },
     { id: "p1-case-set", typename: P1CaseSetInLens.getTypeName() },
+    { id: "c7-off-view", typename: C7OffView.getTypeName() },
+    { id: "v1-visual-audit", typename: V1VisualAudit.getTypeName() },
+    { id: "s10-d7-stills", typename: S10D7Stills.getTypeName() },
   ];
 }

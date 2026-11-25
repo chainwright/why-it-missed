@@ -22,6 +22,8 @@ import type { Hand, V3 } from "../Lane/LaneLayout";
 import { RevealView } from "../Reveal/RevealView";
 import { RoundCardView } from "../Reveal/RoundCardView";
 import { SetupView } from "../Setup/SetupView";
+import { arrowHeadMesh } from "../Reveal/OffViewLayout";
+import type { ArrowPlace } from "../Reveal/OffViewLayout";
 
 // Fixed copy, in code on purpose (not @input defaults).
 export const LABEL_TEXT = "Stand-in lane. On a real lane, two pinches anchor the real boards.";
@@ -42,6 +44,12 @@ const ORDER_READOUT = 20;
 const ORDER_RACK = 21;
 const ORDER_RACK_TEXT = 22;
 const ORDER_TAG = 30;
+const ORDER_OFF_ARROW = 31;
+export const OFF_ARROW_NAME = "Off-view Arrow";
+/** The reveal's chime loudness (0..1): one soft two-note sound, once per reveal. */
+const CHIME_VOLUME = 0.5;
+// The chime (tests/gen_chime.cjs). Referenced from code, so the scene needs no extra wiring.
+const CHIME_TRACK = requireAsset("../../GeneratedSFX/reveal_chime.wav") as AudioTrackAsset;
 
 /**
  * Text.size per cm of cap height, for Text in world space (no
@@ -94,6 +102,15 @@ export class WimUI extends BaseScriptComponent {
   card: RoundCardView | null = null;
   /** the Setup panel (session 8) */
   setup: SetupView | null = null;
+  /** the off-view arrow (session 8): head-locked at the frame's edge while the reveal's marks are out of view */
+  offArrow: SceneObject | null = null;
+  chimeAudio: AudioComponent | null = null;
+  /** play() calls on the chime (at most one per reveal) and its own on-finish callbacks */
+  chimePlays = 0;
+  chimeFinished = 0;
+  /** where the last chime played, lane-local cm (the dots row) */
+  chimeAt: V3 = { x: NaN, y: NaN, z: NaN };
+  private chimeObj: SceneObject | null = null;
 
   private built = false;
   private sizeLogged = false;
@@ -148,7 +165,7 @@ export class WimUI extends BaseScriptComponent {
     // the reveal (built once, disabled until a roll ends)
     this.reveal = new RevealView(this.sceneObject, rack, this.baseMaterial, TEXT_SIZE_PER_CAP_CM);
     this.card = new RoundCardView(this.sceneObject, TEXT_SIZE_PER_CAP_CM);
-    this.setup = new SetupView(this.sceneObject, TEXT_SIZE_PER_CAP_CM);
+    this.setup = new SetupView(this.sceneObject, this.baseMaterial, TEXT_SIZE_PER_CAP_CM);
 
     // readout: flat on the floor, its top toward the pins
     this.readout = this.makeText(this.sceneObject, "Board Readout", READOUT_CAP_CM, TEXT_RGBA, ORDER_READOUT, HorizontalAlignment.Center, VerticalAlignment.Center, 30);
@@ -170,6 +187,25 @@ export class WimUI extends BaseScriptComponent {
       this.tickFinished++;
     });
     this.tickAudio = a;
+
+    // off-view arrow: a small light chevron, placed and turned by code each frame it shows
+    this.offArrow = this.child(this.sceneObject, OFF_ARROW_NAME);
+    const armv = this.offArrow.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+    armv.mesh = this.makeMesh(arrowHeadMesh());
+    armv.mainMaterial = this.litMat;
+    armv.setRenderOrder(ORDER_OFF_ARROW);
+    this.offArrow.enabled = false;
+    // its chime: spatial, played from the dots row it points back to
+    this.chimeObj = this.child(this.sceneObject, "Reveal Chime");
+    const ca = this.chimeObj.createComponent("Component.AudioComponent") as AudioComponent;
+    ca.audioTrack = CHIME_TRACK;
+    ca.volume = CHIME_VOLUME;
+    ca.playbackMode = Audio.PlaybackMode.LowLatency;
+    ca.spatialAudio.enabled = true;
+    ca.setOnFinish(() => {
+      this.chimeFinished++;
+    });
+    this.chimeAudio = ca;
 
     this.built = true;
     console.log("[WimUI] built: leave rack (10 dots, name, label), board readout, corner tag, lock tick");
@@ -245,6 +281,29 @@ export class WimUI extends BaseScriptComponent {
     const tt = this.tag.getSceneObject().getTransform();
     tt.setWorldPosition(camT.getWorldPosition().add(q.multiplyVec3(new vec3(a.x, a.y, a.z))));
     tt.setWorldRotation(q);
+  }
+
+  /** Show the off-view arrow at camera-space `place` (head-locked), or hide it. */
+  setOffArrow(on: boolean, place: ArrowPlace | null, camT: Transform): void {
+    if (!this.offArrow) return;
+    if (on && place) {
+      const q = camT.getWorldRotation();
+      const t = this.offArrow.getTransform();
+      t.setWorldPosition(camT.getWorldPosition().add(q.multiplyVec3(new vec3(place.x, place.y, place.z))));
+      // the mesh points +x in its own plane; turn it about the view axis (the plane faces the eye)
+      t.setWorldRotation(q.multiply(quat.angleAxis((place.angleDeg * Math.PI) / 180, vec3.forward())));
+    }
+    const want = on && place !== null;
+    if (this.offArrow.enabled !== want) this.offArrow.enabled = want;
+  }
+
+  /** Play the reveal's chime once, from lane-local `at` (the dots row the arrow points back to). */
+  playChime(at: V3): void {
+    if (!this.chimeAudio || !this.chimeObj) return;
+    this.chimeObj.getTransform().setLocalPosition(new vec3(at.x, at.y, at.z));
+    this.chimeAt = { x: at.x, y: at.y, z: at.z };
+    this.chimeAudio.play(1);
+    this.chimePlays++;
   }
 
   /** Play the lock tick once, from the lane at the bowler's feet (lane-local). */

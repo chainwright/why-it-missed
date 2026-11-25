@@ -11,7 +11,7 @@ mutant 2 "no measurement band" | LEAF p1-case-set FAILED: p1-case-set - Assertio
 mutant 3 "always blame drift" | node tests/run_cases.mjs exit 1 | RESULT model 705/769 human 7/7 parity 712/776 controls-blamed 0 | CAUGHT | 10:03:49 CST
 mutant 3 "always blame drift" | LEAF p1-case-set FAILED: p1-case-set - AssertionError: Expected: "0" - Received: "64" | [P1] rule in the Lens on 776 cases: model 705/769, human 7/7, fails 64, model made-or-unsure cases given a cause 0 e.g. C022 START->MIXED:drift+start, C024 AIM->MIXED:aim+drift, C046 START->MIXED:drift+start, C048 AIM->MIXED:aim+drift, C070 START->MIXED:drift+start, C072 AIM->MIXED:aim+drift | CAUGHT | 10:05:50 CST
 mutant 4 "blame made shots" | node tests/run_cases.mjs exit 1 | RESULT model 532/769 human 6/7 parity 538/776 controls-blamed 30 | CAUGHT | 10:05:52 CST
-mutant 4 "blame made shots" | LEAF p1-case-set no verdict within 120 s |   | NOT CAUGHT (wait exit 3) | 10:08:58 CST
+mutant 4 "blame made shots" | LEAF p1-case-set no verdict within 120 s |   | NO VERDICT (this dispatch never ran; repeated below) | 10:08:58 CST
 mutant 5 "aim treated like feet (x3)" | node tests/run_cases.mjs exit 1 | RESULT model 737/769 human 7/7 parity 456/776 controls-blamed 0 | CAUGHT | 10:09:00 CST
 mutant 5 "aim treated like feet (x3)" | LEAF p1-case-set FAILED: p1-case-set - AssertionError: Expected: "0" - Received: "32" | [P1] rule in the Lens on 776 cases: model 737/769, human 7/7, fails 32, model made-or-unsure cases given a cause 0 e.g. C023 MIXED:aim+drift->DRIFT, C047 MIXED:aim+drift->DRIFT, C071 MIXED:aim+drift->DRIFT, C095 MIXED:aim+drift->DRIFT, C119 MIXED:aim+drift->DRIFT, C143 MIXED:aim+drift->DRIFT | CAUGHT | 10:11:01 CST
 mutant 6 "never mixed" | node tests/run_cases.mjs exit 1 | RESULT model 705/769 human 7/7 parity 712/776 controls-blamed 0 | CAUGHT | 10:11:06 CST
@@ -20,3 +20,6 @@ mutant 6 "never mixed" | LEAF p1-case-set FAILED: p1-case-set - AssertionError: 
 mutant 4 "blame made shots" | LEAF p1-case-set FAILED: p1-case-set - AssertionError: Expected: "0" - Received: "238" | [P1] rule in the Lens on 776 cases: model 532/769, human 6/7, fails 238, model made-or-unsure cases given a cause 148 e.g. C001 MADE->UNSURE, C004 MADE->DRIFT, C005 MADE->DRIFT, C009 MADE->START, C010 MADE->START, C013 MADE->AIM | CAUGHT | 10:14:59 CST
 restored (git checkout, identical to HEAD) | LEAF p1-case-set PASSED | [P1] rule in the Lens on 776 cases: model 769/769, human 7/7, fails 0, model made-or-unsure cases given a cause 0 | 10:17:28 CST
 restored | bash tests/all.sh exit 0 (incl. node tests/run_cases.mjs: run_cases exit 0 | RESULT model 769/769 human 7/7 parity 776/776 controls-blamed 0)
+
+Summary: 6 of 6 broken rules CAUGHT on both sides (node tests/run_cases.mjs exit 1 each; LEAF p1-case-set FAILED each,
+with the same fail counts as the node mutant runner: 32 / 10 / 64 / 238 / 32 / 64). Rule restored: node exit 0, LEAF PASSED.

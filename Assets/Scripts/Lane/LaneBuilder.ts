@@ -10,13 +10,15 @@
 // Before the roll NOTHING of the system is drawn here: no recommended board,
 // no target highlight, no line. This builds only the lane itself.
 
-import { FLOATS_PER_VERTEX, boardLineMesh, foulLineMesh, gutterMesh, marksMesh, pinMesh, woodMesh } from "./LaneMeshes";
+import { FLOATS_PER_VERTEX, boardLineMesh, foulLineMesh, gutterMesh, marksMesh, pinMesh, pineMesh, woodMesh } from "./LaneMeshes";
 import type { MeshData } from "./LaneMeshes";
 import { BALL_DIAM_CM, pinPos } from "./LaneLayout";
 import { sphereMesh } from "../Reveal/RevealMeshes";
 
 // colours (linear RGBA), fixed in code on purpose (not @input defaults)
 const WOOD_RGBA = [0.46, 0.33, 0.2, 1];
+// the pine of the lane's middle: the same hue, darker (the maple is the base wood). Scenery only.
+const PINE_RGBA = [0.385, 0.27, 0.16, 1];
 const GUTTER_RGBA = [0.2, 0.2, 0.22, 1];
 const BOARD_LINE_RGBA = [0.56, 0.42, 0.27, 1];
 const FOUL_RGBA = [0.85, 0.85, 0.82, 1];
@@ -26,13 +28,20 @@ const PIN_RGBA = [0.92, 0.92, 0.9, 1];
 const BALL_RGBA = [0.62, 0.78, 0.95, 1];
 
 // draw order, by hand
-const ORDER_GUTTER = 0;
-const ORDER_WOOD = 1;
-const ORDER_BOARD_LINES = 2;
-const ORDER_FOUL = 3;
-const ORDER_MARKS = 4;
-const ORDER_PINS = 10;
-const ORDER_BALL = 11;
+// The whole Lens, bottom to top (the one table; LEAF v1-visual-audit reads every drawn object against its own copy):
+//   0 gutters, 1 wood (maple), 2 pine, 3 board lines, 4 foul line, 5 the lane's dots and arrows
+//   6 plan tick, 7 start strip / walk bracket, 8 aim dot, 9 target ring   (the reveal's marks, Reveal/RevealView.ts)
+//   10 pins, 11 ball
+//   20 board readout, 21 rack dots, 22 rack name / label / sentence stalk, 23 sentence / round card / Setup text
+//   24 made check and the buttons' own visuals, 25 button labels, 30 corner tag, 31 off-view arrow
+export const ORDER_GUTTER = 0;
+export const ORDER_WOOD = 1;
+export const ORDER_PINE = 2;
+export const ORDER_BOARD_LINES = 3;
+export const ORDER_FOUL = 4;
+export const ORDER_MARKS = 5;
+export const ORDER_PINS = 10;
+export const ORDER_BALL = 11;
 
 @component
 export class LaneBuilder extends BaseScriptComponent {
@@ -117,6 +126,7 @@ export class LaneBuilder extends BaseScriptComponent {
     LaneBuilder.instance = this;
     this.addPart("Gutters", gutterMesh(), GUTTER_RGBA, ORDER_GUTTER, false);
     this.addPart("Wood", woodMesh(), WOOD_RGBA, ORDER_WOOD, false);
+    this.addPart("Pine", pineMesh(), PINE_RGBA, ORDER_PINE, true);
     this.addPart("BoardLines", boardLineMesh(), BOARD_LINE_RGBA, ORDER_BOARD_LINES, true);
     this.addPart("FoulLine", foulLineMesh(), FOUL_RGBA, ORDER_FOUL, true);
     this.marksMat = this.addPart("Marks", marksMesh(), MARK_RGBA, ORDER_MARKS, true);
@@ -147,7 +157,7 @@ export class LaneBuilder extends BaseScriptComponent {
     this.ball = ball;
 
     this.built = true;
-    console.log("[LaneBuilder] lane built: wood, gutters, board lines, foul line, dots, arrows, 10 pins");
+    console.log("[LaneBuilder] lane built: wood (maple and pine), gutters, board lines, foul line, dots, arrows, 10 pins");
   }
 
   /**

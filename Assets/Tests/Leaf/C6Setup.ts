@@ -1,8 +1,8 @@
 // c6 (session 8, plan must-item 8): the Setup panel. Preview only.
 // Checked, from the drawn objects and the flow:
 // - the Lens opens on SETUP (the phase on the main component's first update);
-// - in SETUP only the lane, the leave's pins, the panel and the corner tag are
-//   drawn: no rack, no readout, no reveal, no card, and no lock happens while
+// - in SETUP only the lane (no pins: no leave is up yet), the panel and the
+//   corner tag are drawn: no rack, no readout, no reveal, no card, and no lock happens while
 //   standing still for 1.3 s on a lockable spot;
 // - the panel's words equal the test's own copy (labels, values, the brief's
 //   two lines); defaults Right / 6 boards / straight;
@@ -12,7 +12,7 @@
 // - real SIK pinches (LeafHandInteractor) on "+", "-", "<", ">", "Switch":
 //   one press each, the value text and the flow's number change by one step;
 //   limits clamp (4..8 boards, 5 boards either way);
-// - "Switch" mirrors the leave (10 pin -> a left-hander's 7 pin on the deck),
+// - "Switch" mirrors the leave (10 pin -> a left-hander's 7 pin; the deck stays empty until Start),
 //   keeps the declared walk on its physical side and stays in SETUP;
 // - lazy follow: 10 cm of step keeps the panel, 40 cm or a 25 deg turn
 //   re-places it; a look 28 deg down re-places it wholly inside the frame;
@@ -109,7 +109,7 @@ export class C6Setup extends Scenario {
       const allowed = ["Lane/", "UI/Setup Panel/", "UI/Corner Tag"];
       const extra = enabledVisuals(a.laneRoot).concat(enabledVisuals(a.uiRoot)).filter((p) => !allowed.some((q) => p.indexOf(q) === 0));
       check("nothing else is drawn", extra.length === 0, extra.join(","));
-      check("the deck shows round 1's first leave (10 pin)", deckPins().join("-") === "10" && flow.state.round === 1 && flow.state.leaveIndex === 0, deckPins().join("-"));
+      check("round 1's first leave is dealt (10 pin) but the deck is empty until Start", deckPins().length === 0 && flow.state.leave.join("-") === "10" && flow.state.round === 1 && flow.state.leaveIndex === 0, deckPins().join("-"));
       // ---- words
       const labels = s.labels.map((t) => t.text).join(" | ");
       const notes = s.notes.map((t) => t.text.replace(/\n/g, " "));
@@ -185,7 +185,7 @@ export class C6Setup extends Scenario {
       await press(B_HAND);
       await a.frames(2);
       print(`[C6] after Switch: values [${values()}], hand ${flow.state.hand}, leave ${flow.state.leave.join("-")} (rh ${flow.state.rhLeave.join("-")}), deck ${deckPins().join("-")}, declared walk ${flow.declaredWalk}, phase ${flow.state.phase}`);
-      check("Switch: Left, the leave mirrored on the deck (7 pin), still SETUP", flow.state.hand === "L" && s.values[0].text === "Left" && deckPins().join("-") === "7" && flow.state.rhLeave.join("-") === "10" && flow.state.phase === "SETUP");
+      check("Switch: Left, the leave mirrored (a left-hander's 7 pin), the deck still empty, still SETUP", flow.state.hand === "L" && s.values[0].text === "Left" && flow.state.leave.join("-") === "7" && deckPins().length === 0 && flow.state.rhLeave.join("-") === "10" && flow.state.phase === "SETUP");
       check("Switch: the walk stays 1 left (declared -1 in a left-hander's boards)", flow.declaredWalk === -1 && s.values[2].text === "1 left", `${flow.declaredWalk} "${s.values[2].text}"`);
       check("still nothing but the panel", !(ui.rack as SceneObject).isEnabledInHierarchy && s.root.isEnabledInHierarchy);
       // limits, through the Lens's own handlers (no need for 20 pinches)
@@ -211,7 +211,7 @@ export class C6Setup extends Scenario {
       await press(B_START);
       await a.frames(3);
       print(`[C6] after Start: phase ${flow.state.phase}, round ${flow.state.round} leave ${flow.state.leaveIndex + 1} (${flow.state.leaveName}), panel ${s.root.isEnabledInHierarchy}, rack ${(ui.rack as SceneObject).isEnabledInHierarchy}, readout "${flow.state.readout}"`);
-      check("Start: CHOOSING, round 1 leave 1 (10 pin)", flow.state.phase === "CHOOSING" && flow.state.round === 1 && flow.state.leaveIndex === 0 && flow.state.leave.join("-") === "10");
+      check("Start: CHOOSING, round 1 leave 1 (10 pin), now on the deck", flow.state.phase === "CHOOSING" && flow.state.round === 1 && flow.state.leaveIndex === 0 && flow.state.leave.join("-") === "10" && deckPins().join("-") === "10", deckPins().join("-"));
       check("Start: the panel is gone, the rack and the readout are back", !s.root.isEnabledInHierarchy && (ui.rack as SceneObject).isEnabledInHierarchy && (ui.readout as Text).getSceneObject().isEnabledInHierarchy);
       check("Start: the settings are kept", flow.offset === 7 && flow.declaredWalk === 2);
 

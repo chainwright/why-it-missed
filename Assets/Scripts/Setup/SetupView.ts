@@ -44,9 +44,11 @@ export class SetupView {
   private wanted = true;
   private ready = 0;
   private textSizePerCm: number;
+  private base: Material;
 
-  constructor(uiRoot: SceneObject, textSizePerCm: number) {
+  constructor(uiRoot: SceneObject, base: Material, textSizePerCm: number) {
     this.textSizePerCm = textSizePerCm;
+    this.base = base;
     this.root = global.scene.createSceneObject(SETUP_ROOT_NAME);
     this.root.setParent(uiRoot);
     const labelTexts = [SETUP_HAND_LABEL, SETUP_OFFSET_LABEL, SETUP_WALK_LABEL];
@@ -97,7 +99,7 @@ export class SetupView {
 
   private addButton(name: string, label: string, box: Box, act: () => void): void {
     this.presses[name] = 0;
-    const b = makeWimButton(this.root, name, label, box.w, box.h, this.textSizePerCm, ORDER_SETUP_BUTTON_TEXT, () => {
+    const b = makeWimButton(this.root, name, label, box.w, box.h, this.textSizePerCm, ORDER_SETUP_BUTTON_TEXT, this.base, () => {
       this.presses[name]++;
       act();
     }, () => {
