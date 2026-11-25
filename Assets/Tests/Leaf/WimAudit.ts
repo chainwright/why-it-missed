@@ -140,6 +140,8 @@ export class FrameAudit {
   revealFrames = 0;
   /** session 7: frames seen on the round card (not allow-listed here: c5 checks what is drawn itself) */
   cardFrames = 0;
+  /** session 8: frames seen in SETUP (not allow-listed here: c6 checks what is drawn itself) */
+  setupFrames = 0;
   each: (() => void) | null = null;
 
   constructor(h: Head) {
@@ -170,6 +172,12 @@ export class FrameAudit {
     }
     if (f.phase === "ROUND_CARD") {
       this.cardFrames++;
+      if (this.each) this.each();
+      return;
+    }
+    if (f.phase === "SETUP") {
+      // session 8: Setup is checked by c6 itself (what is drawn, where)
+      this.setupFrames++;
       if (this.each) this.each();
       return;
     }

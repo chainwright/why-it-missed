@@ -16,6 +16,8 @@ import { S8RevealStills } from "./S8RevealStills";
 import { C5RoundCard } from "./C5RoundCard";
 import { C5bRoundTwo } from "./C5bRoundTwo";
 import { S9RoundStills } from "./S9RoundStills";
+import { C6Setup } from "./C6Setup";
+import { P1CaseSetInLens } from "./P1CaseSetInLens";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -36,5 +38,7 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "c5-round-card", typename: C5RoundCard.getTypeName() },
     { id: "c5b-round-two", typename: C5bRoundTwo.getTypeName() },
     { id: "s9-round-stills", typename: S9RoundStills.getTypeName() },
+    { id: "c6-setup", typename: C6Setup.getTypeName() },
+    { id: "p1-case-set", typename: P1CaseSetInLens.getTypeName() },
   ];
 }

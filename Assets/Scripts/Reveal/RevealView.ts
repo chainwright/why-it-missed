@@ -17,7 +17,7 @@ import type { MeshData } from "../Lane/LaneMeshes";
 import type { RollResult } from "../Spare/SpareRoll";
 import type { V3 } from "../Lane/LaneLayout";
 import { NEXT_LEAVE_LABEL } from "../Flow/WimFlow";
-import { Button } from "SpectaclesUIKit.lspkg/Scripts/Components/Button/Button";
+import { makeWimButton } from "../UI/WimButton";
 
 // Fixed copy, in code on purpose.
 export const AGAIN_LABEL = "Again";
@@ -282,28 +282,12 @@ export class RevealView {
   }
 
   private makeButton(parent: SceneObject, name: string, label: string, onPress: () => void): { obj: SceneObject; label: Text } {
-    const o = this.child(parent, name);
-    const b = o.createComponent(Button.getTypeName()) as Button;
-    b.setVariant({ theme: "SnapOS3", shape: "Rectangle", style: "Prism" });
-    b.size = new vec3(BUTTON_W_CM, BUTTON_H_CM, 1);
-    b.setIsToggleable(false);
-    b.onTriggerUp.add(onPress);
-    const to = this.child(o, name + " Label");
-    to.getTransform().setLocalPosition(new vec3(0, 0, 1.6));
-    const t = to.createComponent("Component.Text") as Text;
-    t.size = 1.8 * this.textSizePerCm;
-    t.text = label;
-    t.textFill.color = new vec4(TEXT_RGBA[0], TEXT_RGBA[1], TEXT_RGBA[2], 1);
-    t.horizontalAlignment = HorizontalAlignment.Center;
-    t.verticalAlignment = VerticalAlignment.Center;
-    t.horizontalOverflow = HorizontalOverflow.Overflow;
-    t.layoutRect = Rect.create(-BUTTON_W_CM / 2, BUTTON_W_CM / 2, -BUTTON_H_CM / 2, BUTTON_H_CM / 2);
-    t.setRenderOrder(ORDER_SENTENCE + 2);
-    b.onInitialized.add(() => {
+    // one look for every button of the Lens (UI/WimButton.ts)
+    const b = makeWimButton(parent, name, label, BUTTON_W_CM, BUTTON_H_CM, this.textSizePerCm, ORDER_SENTENCE + 2, onPress, () => {
       this.buttonsReady++;
-      o.enabled = this.buttonsWanted && !(this.cardMode && name === AGAIN_BUTTON_NAME);
+      b.obj.enabled = this.buttonsWanted && !(this.cardMode && name === AGAIN_BUTTON_NAME);
     });
-    return { obj: o, label: t };
+    return { obj: b.obj, label: b.label };
   }
 
   private placeInBlock(o: SceneObject, x: number, y: number): void {

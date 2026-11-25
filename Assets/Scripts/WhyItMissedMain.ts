@@ -17,7 +17,9 @@
 import { emptyState, updateState } from "./Lane/LaneState";
 import type { WimState } from "./Lane/LaneState";
 import type { Hand } from "./Lane/LaneLayout";
-import { WimFlow } from "./Flow/WimFlow";
+import { OFFSET_STEP, WALK_STEP, WimFlow, offsetText, walkText } from "./Flow/WimFlow";
+import type { Phase } from "./Flow/WimFlow";
+import { placeSetup, setupNeedsReplace } from "./Setup/SetupLayout";
 import { LaneBuilder } from "./Lane/LaneBuilder";
 import { WimUI } from "./UI/WimUI";
 import { PIN_FALL_S, ROLL_S, ballBoardAt, ballDistanceAt } from "./Spare/SpareRoll";
@@ -59,6 +61,8 @@ export class WhyItMissedMain extends BaseScriptComponent {
   showStandInLabel = true;
   /** pins currently shown on the deck, sorted key ("6-10"); "" before the first frame */
   pinsShown = "";
+  /** the flow's phase on this component's first update ("" before it): the Lens opens on SETUP */
+  firstPhase: Phase | "" = "";
 
   private camT: Transform | null = null;
   private laneT: Transform | null = null;
@@ -75,6 +79,8 @@ export class WhyItMissedMain extends BaseScriptComponent {
     WhyItMissedMain.instance = this;
     this.camT = this.cameraObject.getTransform();
     this.laneT = this.laneRoot.getTransform();
+    // the Lens opens on Setup (hand, ball offset, declared walk), then round 1
+    this.flow.openSetup();
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
   }
 
@@ -82,6 +88,26 @@ export class WhyItMissedMain extends BaseScriptComponent {
   setHand(hand: Hand): void {
     this.flow.setHand(hand);
     this.state.hand = hand;
+  }
+
+  /** Setup: the hand toggle (the leave mirrors; the declared walk keeps its physical side). */
+  setupToggleHand(): void {
+    this.setHand(this.flow.state.hand === "R" ? "L" : "R");
+  }
+
+  /** Setup: ball offset one step down (-1) or up (+1). */
+  setupOffset(dir: number): void {
+    this.flow.setOffset(this.flow.offset + dir * OFFSET_STEP);
+  }
+
+  /** Setup: the declared walk one board further to the bowler's left (+1) or right (-1). */
+  setupWalk(dirLeft: number): void {
+    this.flow.setWalkLeft(this.flow.walkLeft() + dirLeft * WALK_STEP);
+  }
+
+  /** Setup's "Start": round 1, first leave. */
+  startRound(): void {
+    this.flow.start();
   }
 
   /** The "Again" button: the same leave, back to CHOOSING; the reveal clears. */
@@ -133,6 +159,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
     updateState(this.state, { x: c.x - o.x, y: c.y - o.y, z: c.z - o.z }, { x: view.x, y: view.y, z: view.z }, getTime());
     const step = this.flow.update(this.state);
     const f = this.flow.state;
+    if (this.firstPhase === "") this.firstPhase = f.phase;
 
     // the deck shows exactly the leave
     const key = f.leave.join("-");
@@ -195,7 +222,25 @@ export class WhyItMissedMain extends BaseScriptComponent {
         // log only (nothing is drawn at the lock)
         console.log(`[WhyItMissedMain] LOCKED t ${f.lockTime.toFixed(3)} start ${f.start.toFixed(3)} aim ${f.aim.toFixed(3)} (${f.hand}, ${f.leaveName})`);
       }
-      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD");
+      // Setup: the panel alone (no rack, no readout); it follows lazily and shows the flow's own values
+      if (ui.setup) {
+        const s = ui.setup;
+        if (!s.actions) {
+          s.actions = {
+            onHand: () => this.setupToggleHand(), onOffset: (d: number) => this.setupOffset(d),
+            onWalk: (d: number) => this.setupWalk(d), onStart: () => this.startRound(),
+          };
+        }
+        const on = f.phase === "SETUP";
+        if (on) {
+          if (isFinite(this.state.camLocal.x) && (!s.isUp() || setupNeedsReplace(s.pose, this.state.camLocal, this.state.yawDeg, this.state.pitchDeg))) {
+            s.place(placeSetup(this.state.camLocal, isFinite(this.state.yawDeg) ? this.state.yawDeg : 0, this.state.pitchDeg));
+          }
+          s.setValues(f.hand === "R", offsetText(this.flow.offset), walkText(this.flow.declaredWalk, f.hand));
+        }
+        s.setShown(on);
+      }
+      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD" && f.phase !== "SETUP");
     }
   }
 }

@@ -16,6 +16,11 @@
 // round card (ROUND_CARD); from the card it reads "Round 2" after round 1 and
 // "Start over" after round 2 (which clears the counts).
 //
+// Setup (session 8): the Lens opens on SETUP (WhyItMissedMain calls openSetup()
+// at start): hand, ball offset and declared walk are set there, nothing locks,
+// no readout shows; start() goes to CHOOSING on round 1's first leave. Any
+// deal / plant also leaves SETUP (tests and the autopilot).
+//
 // Nothing here knows the system's boards: the plan (stand / target) is never
 // put in the state, so nothing downstream can draw it before the roll.
 
@@ -31,7 +36,35 @@ import { HALF_W_CM } from "../Lane/LaneLayout";
 import type { Hand } from "../Lane/LaneLayout";
 import type { WimState } from "../Lane/LaneState";
 
-export type Phase = "CHOOSING" | "LOCKED" | "ROLLING" | "REVEAL" | "ROUND_CARD";
+export type Phase = "SETUP" | "CHOOSING" | "LOCKED" | "ROLLING" | "REVEAL" | "ROUND_CARD";
+
+// Setup (session 8): what the bowler sets before round 1. Fixed in code on purpose.
+/**
+ * Ball offset: boards between the slide foot and the ball (the reference's default 6; published 5 to 7).
+ * WHOLE boards on purpose: the system quotes stands in half boards (stand = round to 0.5 of best laydown +
+ * offset), so a half-board offset moves the planned line by half a board on the leaves whose best laydown is
+ * on a quarter board (3-6, 2-4, ...: tests/setup_layout.test.mjs saw 14 such cases with a 0.5 step). With whole
+ * boards every offered leave keeps exactly the line the case set checked; only the stand board moves.
+ */
+export const OFFSET_MIN = 4;
+export const OFFSET_MAX = 8;
+export const OFFSET_STEP = 1;
+/** Declared walk: whole boards the bowler knows they end left or right of their start. */
+export const WALK_MAX = 5;
+export const WALK_STEP = 1;
+
+/** The Setup value for the walk: "straight", "1 left", "2 right" (boards; the sentence's own side rule). */
+export function walkText(declaredWalk: number, hand: Hand): string {
+  if (declaredWalk === 0) return "straight";
+  let left = declaredWalk > 0;
+  if (hand === "L") left = !left;
+  return Math.abs(declaredWalk) + (left ? " left" : " right");
+}
+
+/** The Setup value for the offset: "6 boards". */
+export function offsetText(offset: number): string {
+  return (offset % 1 === 0 ? String(offset) : offset.toFixed(1)) + " boards";
+}
 
 // The one "next" button's words, fixed in code on purpose.
 export const NEXT_LEAVE_LABEL = "Next leave";
@@ -132,8 +165,9 @@ export class WimFlow {
   readonly tally: RoundTally = new RoundTally(ROUNDS.length, ROUNDS[0].length);
   /** the roll's result, set at the release (null before). It holds the plan (for the reveal only). */
   roll: RollResult | null = null;
-  /** ball offset (boards right of the slide foot) and the declared walk; Setup is a later session */
+  /** ball offset (boards from the slide foot to the ball, on the ball side); set in Setup */
   offset = 6;
+  /** the declared walk, in the bowler's own board numbering (foul - start the bowler expects); set in Setup */
   declaredWalk = 0;
   /** the plant the later autopilot / reveal reads (the plan for a dealt leave, the case for a planted case) */
   planted: Plant;
@@ -146,7 +180,7 @@ export class WimFlow {
       plantedCase: null, start: NaN, aim: NaN, lockTime: NaN, stillFor: 0, tickCount: 0, readout: "", leavesDealt: 0,
       foul: NaN, releaseTime: NaN, revealTime: NaN, rollCount: 0, rollCounted: false,
     };
-    this.planted = roundPlantLeave([10], hand);
+    this.planted = roundPlantLeave([10], hand, this.offset, this.declaredWalk);
     this.deal(1, 0);
   }
 
@@ -154,6 +188,51 @@ export class WimFlow {
   deal(round: number, index: number): void {
     const rh = ROUNDS[round - 1][index];
     this.setLeave(bowlerLeave(rh, this.state.hand), this.state.hand, round, index, null);
+  }
+
+  /** Open Setup: counts cleared, round 1's first leave dealt, nothing locks until start(). Settings are kept. */
+  openSetup(): void {
+    this.tally.reset();
+    this.deal(1, 0);
+    this.state.phase = "SETUP";
+  }
+
+  /** Setup's "Start": on to CHOOSING on the leave already dealt. No-op outside SETUP. */
+  start(): void {
+    if (this.state.phase !== "SETUP") return;
+    this.unlock();
+    this.leaveDirty = true;
+  }
+
+  /** Setup: the ball offset, clamped to OFFSET_MIN..OFFSET_MAX on OFFSET_STEP. Returns the value set. */
+  setOffset(v: number): number {
+    const r = Math.round(v / OFFSET_STEP) * OFFSET_STEP;
+    this.offset = Math.min(Math.max(r, OFFSET_MIN), OFFSET_MAX);
+    this.replant();
+    return this.offset;
+  }
+
+  /**
+   * Setup: the declared walk as the bowler says it: `boardsLeft` whole boards
+   * to their LEFT (negative = right), clamped to +-WALK_MAX. Stored in the
+   * bowler's own numbering (R: boards grow to the left; L: to the right).
+   */
+  setWalkLeft(boardsLeft: number): number {
+    const r = Math.min(Math.max(Math.round(boardsLeft / WALK_STEP) * WALK_STEP, -WALK_MAX), WALK_MAX);
+    this.declaredWalk = this.state.hand === "R" ? r : -r;
+    if (this.declaredWalk === 0) this.declaredWalk = 0; // no -0
+    this.replant();
+    return r;
+  }
+
+  /** The declared walk as boards to the bowler's left (negative = right). */
+  walkLeft(): number {
+    const v = this.state.hand === "R" ? this.declaredWalk : -this.declaredWalk;
+    return v === 0 ? 0 : v;
+  }
+
+  private replant(): void {
+    if (this.state.plantedCase === null) this.planted = roundPlantLeave(this.state.leave, this.state.hand, this.offset, this.declaredWalk);
   }
 
   /** Is the leave on show the last of its round? */
@@ -212,12 +291,19 @@ export class WimFlow {
     this.leaveDirty = true;
   }
 
-  /** Switch hands: same round position, the mirrored leave, unlocked. */
+  /**
+   * Switch hands: same round position, the mirrored leave, unlocked. The
+   * declared walk keeps its PHYSICAL side (2 boards left stays 2 boards left),
+   * so its sign in the bowler's numbering flips. In SETUP it stays in SETUP.
+   */
   setHand(hand: Hand): void {
     const rh = this.state.rhLeave.slice();
+    const setup = this.state.phase === "SETUP";
+    if (hand !== this.state.hand && this.declaredWalk !== 0) this.declaredWalk = -this.declaredWalk;
     this.state.hand = hand;
     this.newHand(hand);
     this.setLeave(bowlerLeave(rh, hand), hand, this.state.round, this.state.leaveIndex, null);
+    if (setup) this.state.phase = "SETUP";
   }
 
   /** Plant a leave (pins as the bowler sees them) for a hand: tests and the later autopilot. */
@@ -269,8 +355,8 @@ export class WimFlow {
     let justLocked = false;
     let justReleased = false;
     let justRevealed = false;
-    if (this.state.phase === "REVEAL" || this.state.phase === "ROUND_CARD") {
-      // stays until Again / the next button
+    if (this.state.phase === "SETUP" || this.state.phase === "REVEAL" || this.state.phase === "ROUND_CARD") {
+      // stays until Start / Again / the next button
     } else if (this.state.phase === "ROLLING") {
       if (s.time - this.state.releaseTime >= ROLL_S + REVEAL_DELAY_S - 1e-6) {
         this.state.phase = "REVEAL";
@@ -345,7 +431,7 @@ export class WimFlow {
     this.state.leaveIndex = index;
     this.state.plantedCase = caseId;
     this.state.leavesDealt += 1;
-    if (caseId === null) this.planted = roundPlantLeave(this.state.leave, hand);
+    if (caseId === null) this.planted = roundPlantLeave(this.state.leave, hand, this.offset, this.declaredWalk);
     this.leaveDirty = true;
     this.unlock();
   }

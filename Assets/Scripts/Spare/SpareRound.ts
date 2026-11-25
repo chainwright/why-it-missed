@@ -12,7 +12,7 @@
 
 import { mirror_leave, PIN_LAT, PIN_ROW } from "./SpareGeometry";
 import type { Leave } from "./SpareGeometry";
-import { recommend } from "./SpareSystem";
+import { DEFAULT_OFFSET, recommend } from "./SpareSystem";
 import { CASES } from "./SpareCasesData";
 import type { CaseRow } from "./SpareCasesData";
 
@@ -99,14 +99,19 @@ export interface Plant {
   reportedMade: boolean | null;
 }
 
-/** The textbook shot for a leave: start on the stand board, aim at the target, walk straight. */
-export function plantLeave(leave: Leave, hand: Hand): Plant {
+/**
+ * The textbook shot for a leave: aim at the target and reach the foul line on
+ * the stand board for this ball offset. With a declared walk (boards, the
+ * bowler's numbering) the start is the stand minus the walk, so the declared
+ * walk ends on the stand board. Defaults: offset 6, walk 0 (start = stand).
+ */
+export function plantLeave(leave: Leave, hand: Hand, offset: number = DEFAULT_OFFSET, declaredWalk: number = 0): Plant {
   const rh = rhEquivalent(leave, hand);
-  const rec = recommend(rh);
+  const rec = recommend(rh, offset);
   return {
     hand: hand, leave: leave.slice(), rhLeave: rh,
-    start: rec.stand, aim: rec.target, foul: rec.stand,
-    expected: "MADE", expectedDrift: 0, reportedMade: null,
+    start: rec.stand - declaredWalk, aim: rec.target, foul: rec.stand,
+    expected: "MADE", expectedDrift: declaredWalk, reportedMade: null,
   };
 }
 

@@ -1,0 +1,249 @@
+// c6 (session 8, plan must-item 8): the Setup panel. Preview only.
+// Checked, from the drawn objects and the flow:
+// - the Lens opens on SETUP (the phase on the main component's first update);
+// - in SETUP only the lane, the leave's pins, the panel and the corner tag are
+//   drawn: no rack, no readout, no reveal, no card, and no lock happens while
+//   standing still for 1.3 s on a lockable spot;
+// - the panel's words equal the test's own copy (labels, values, the brief's
+//   two lines); defaults Right / 6 boards / straight;
+// - from the start pose at a level look every text and all six buttons are
+//   inside the frame (margin 0.04) and none overlaps another; the panel is
+//   120 cm ahead, its top 2 deg above eye level, facing the eye; cap heights;
+// - real SIK pinches (LeafHandInteractor) on "+", "-", "<", ">", "Switch":
+//   one press each, the value text and the flow's number change by one step;
+//   limits clamp (4..8 boards, 5 boards either way);
+// - "Switch" mirrors the leave (10 pin -> a left-hander's 7 pin on the deck),
+//   keeps the declared walk on its physical side and stays in SETUP;
+// - lazy follow: 10 cm of step keeps the panel, 40 cm or a 25 deg turn
+//   re-places it; a look 28 deg down re-places it wholly inside the frame;
+// - "Start" (a real pinch): CHOOSING on round 1's first leave, the panel gone,
+//   the rack and the readout back;
+// - the settings reach the roll: with offset 7 and a declared walk of 2 boards
+//   left, the declared walk onto the stand board is MADE with laydown = foul - 7
+//   and the plan start = stand - 2; walking straight instead is named by the
+//   test's own diagnose(offset 7, expected drift 2), and the default settings
+//   would have said something else.
+import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
+import { expect } from "Leaf.lspkg/Utils/common/Expect";
+import { LeafHandInteractor } from "Leaf.lspkg/Interactors/interactor/LeafTwoHandInteractor";
+import { findInteractableByName } from "Leaf.lspkg/Interactors/InteractableUtils";
+import { nextFrame } from "Leaf.lspkg/Utils/common/Utils";
+import { EYE_CM, Head, fmt } from "./WimProbe";
+import { FrameAudit, camLocal, deckPins, enabledVisuals, ownX } from "./WimAudit";
+import { driveCase } from "./WimDrive";
+import { apart, inside, localRect, rs, textHeightCm, textRect, textWidthCm, union } from "./WimRects";
+import type { Rect4 } from "./WimRects";
+import { SetupView } from "../../Scripts/Setup/SetupView";
+import { recommend } from "../../Scripts/Spare/SpareSystem";
+import { diagnose, sentence, spoken } from "../../Scripts/Spare/SpareCauses";
+
+// own copy of the panel's words and button names
+const OWN_LABELS = ["Hand", "Ball offset", "My walk"];
+const OWN_NOTE_1 = "Hold the target, move your feet about 2 boards per pin.";
+const OWN_NOTE_2 = "This Lens holds the target and moves your feet. If you move your target, it will call that aim.";
+const B_START = "Setup Start Button", B_HAND = "Setup Hand Button", B_MINUS = "Setup Offset Minus Button", B_PLUS = "Setup Offset Plus Button";
+const B_LEFT = "Setup Walk Left Button", B_RIGHT = "Setup Walk Right Button";
+const SMALL = [B_HAND, B_MINUS, B_PLUS, B_LEFT, B_RIGHT];
+const R2D = 180 / Math.PI;
+
+@component
+export class C6Setup extends Scenario {
+  async run(): Promise<void> {
+    const h = await Head.take();
+    const a = new FrameAudit(h);
+    const ui = a.ui;
+    const main = h.main;
+    const flow = main.flow;
+    const s = ui.setup as SetupView;
+    let bad = 0;
+    const check = (name: string, ok: boolean, d: string = ""): void => {
+      if (!ok) {
+        bad++;
+        print(`[C6] FAIL ${name} ${d}`);
+      }
+    };
+    const values = (): string => s.values.map((t) => t.text).join(" | ");
+    const press = async (name: string): Promise<void> => {
+      const n0 = s.presses[name];
+      await LeafHandInteractor.get("right").trigger(findInteractableByName(name, undefined, true) as any);
+      for (let i = 0; i < 3; i++) await nextFrame();
+      await a.frame();
+      check(`${name}: one press per pinch`, s.presses[name] === n0 + 1, `${n0} -> ${s.presses[name]}`);
+    };
+    const rects = (): { n: string; r: Rect4 }[] => {
+      const out: { n: string; r: Rect4 }[] = [];
+      for (const t of s.labels.concat(s.values, s.notes)) out.push({ n: t.getSceneObject().name, r: textRect(h, t) });
+      for (const n of Object.keys(s.buttons)) {
+        const b = s.buttons[n];
+        const w = n === B_START ? 11 : 7, hh = n === B_START ? 10 : 7;
+        out.push({ n: n, r: localRect(h, b.obj, -w / 2, -hh / 2, w / 2, hh / 2) });
+      }
+      return out;
+    };
+    const drawnCheck = (tag: string): Rect4 => {
+      const all = rects();
+      const box = union(all.map((q) => q.r));
+      const clash: string[] = [];
+      for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (!apart(all[i].r, all[j].r)) clash.push(all[i].n + " x " + all[j].n);
+      check(`${tag}: 8 texts and 6 buttons`, all.length === 14, String(all.length));
+      check(`${tag}: everything inside the frame, margin 0.04`, inside(box, 0.04), rs(box));
+      check(`${tag}: nothing overlaps`, clash.length === 0, clash.slice(0, 4).join("; "));
+      return box;
+    };
+    try {
+      print(`[C6] phase on the Lens's first update: ${main.firstPhase}`);
+      check("the Lens opens on SETUP", main.firstPhase === "SETUP", main.firstPhase);
+      // a known state: right-handed, defaults, Setup open, the start pose at a level look
+      main.setHand("R");
+      flow.setOffset(6);
+      flow.setWalkLeft(0);
+      flow.openSetup();
+      await h.go(ownX(20, "R"), EYE_CM, 430, 0, 0, 2);
+      await a.frames(4);
+
+      // ---- what is drawn
+      check("phase SETUP", flow.state.phase === "SETUP", flow.state.phase);
+      check("panel drawn", s.root.isEnabledInHierarchy && s.isUp());
+      check("no rack, no readout, no reveal, no card", !(ui.rack as SceneObject).isEnabledInHierarchy && !(ui.readout as Text).getSceneObject().isEnabledInHierarchy
+        && !!ui.reveal && !ui.reveal.root.enabled && !ui.reveal.againObj.isEnabledInHierarchy && !ui.reveal.nextObj.isEnabledInHierarchy && !!ui.card && !ui.card.isUp());
+      const allowed = ["Lane/", "UI/Setup Panel/", "UI/Corner Tag"];
+      const extra = enabledVisuals(a.laneRoot).concat(enabledVisuals(a.uiRoot)).filter((p) => !allowed.some((q) => p.indexOf(q) === 0));
+      check("nothing else is drawn", extra.length === 0, extra.join(","));
+      check("the deck shows round 1's first leave (10 pin)", deckPins().join("-") === "10" && flow.state.round === 1 && flow.state.leaveIndex === 0, deckPins().join("-"));
+      // ---- words
+      const labels = s.labels.map((t) => t.text).join(" | ");
+      const notes = s.notes.map((t) => t.text.replace(/\n/g, " "));
+      print(`[C6] labels [${labels}] values [${values()}] notes ["${notes[0]}" / "${notes[1]}"]`);
+      check("labels word for word", labels === OWN_LABELS.join(" | "), labels);
+      check("defaults: Right / 6 boards / straight", values() === "Right | 6 boards | straight" && flow.offset === 6 && flow.declaredWalk === 0 && flow.state.hand === "R", values());
+      check("the two lines are the brief's words", notes[0] === OWN_NOTE_1 && notes[1] === OWN_NOTE_2, notes.join(" / "));
+      const btnLabels = [B_HAND, B_MINUS, B_PLUS, B_LEFT, B_RIGHT, B_START].map((n) => s.buttons[n].label.text).join(" ");
+      check("button labels", btnLabels === "Switch - + < > Start", btnLabels);
+      // ---- place and size
+      const box = drawnCheck("level look");
+      const pose = s.pose;
+      const eye = camLocal(h);
+      const tp = s.root.getTransform().getLocalPosition();
+      const floorD = Math.hypot(tp.x - eye.x, tp.z - eye.z);
+      const topUp = Math.atan2(tp.y - eye.y, floorD) * R2D;
+      const nrm = s.root.getTransform().getWorldRotation().multiplyVec3(new vec3(0, 0, 1));
+      const centre = pose ? new vec3(pose.centre.x, pose.centre.y, pose.centre.z) : new vec3(0, 0, 0);
+      const toEye = new vec3(eye.x - centre.x, eye.y - centre.y, eye.z - centre.z).normalize();
+      const capLabel = textHeightCm(s.labels[0]); // "Hand": no descender
+      const capNote = textHeightCm(s.notes[0]);
+      const note2H = textHeightCm(s.notes[1]);
+      const bottom = Math.min(...s.notes.map((t) => t.getSceneObject().getTransform().getLocalPosition().y + t.localAabbMin().y));
+      print(`[C6] panel: ${fmt(floorD, 2)} cm ahead, top ${fmt(topUp, 2)} deg above eye level, facing the eye ${fmt(nrm.dot(toEye), 4)}; screen box ${rs(box)}; ` +
+        `"Hand" ${fmt(capLabel, 2)} cm tall, widths: labels ${s.labels.map((t) => fmt(textWidthCm(t), 1)).join("/")} values ${s.values.map((t) => fmt(textWidthCm(t), 1)).join("/")} ` +
+        `notes ${s.notes.map((t) => fmt(textWidthCm(t), 1)).join("/")} cm; note heights ${fmt(capNote, 2)} / ${fmt(note2H, 2)} cm; drawn bottom ${fmt(bottom, 2)} cm under the top`);
+      check("120 cm ahead on the heading", Math.abs(floorD - 120) < 0.5 && Math.abs(tp.x - eye.x) < 0.5, fmt(floorD, 2));
+      check("top 2 deg above eye level", Math.abs(topUp - 2) < 0.2, fmt(topUp, 2));
+      check("faces the eye", nrm.dot(toEye) > 0.999, fmt(nrm.dot(toEye), 4));
+      check("label cap about 2.2 cm", Math.abs(capLabel - 2.2) <= 0.35, fmt(capLabel, 2));
+      check("labels fit their 12 cm column, values their 12 cm", s.labels.every((t) => textWidthCm(t) <= 12) && s.values.every((t) => textWidthCm(t) <= 12));
+      check("notes fit the panel's 57 cm and the height kept for them", s.notes.every((t) => textWidthCm(t) <= 57) && -bottom <= 34.7 + 0.3, fmt(-bottom, 2));
+      check("note cap about 2 cm (a line with descenders: 2.0 to 2.8 cm tall)", capNote >= 2.0 && capNote <= 2.8, fmt(capNote, 2));
+
+      // ---- no lock in SETUP: stand still 1.3 s on a lockable spot, looking down the lane
+      const ticks0 = flow.state.tickCount;
+      await h.go(ownX(31, "R"), EYE_CM, 430, 0, -28, 2);
+      await a.hold(1.3);
+      check("standing still in SETUP locks nothing", flow.state.phase === "SETUP" && flow.state.tickCount === ticks0 && isNaN(flow.state.start), flow.state.phase);
+      check("no readout in SETUP", !(ui.readout as Text).getSceneObject().isEnabledInHierarchy && flow.state.readout === "");
+      // ...and at that look (28 deg down) the panel was re-placed wholly inside the frame
+      const boxDown = drawnCheck("28 deg down");
+      print(`[C6] 28 deg down: top ${fmt(s.pose ? s.pose.topUpDeg : NaN, 2)} deg above eye level, screen box ${rs(boxDown)}, placements ${s.placements}`);
+      await h.go(ownX(20, "R"), EYE_CM, 430, 0, 0, 2);
+      await a.frames(3);
+      check("back at a level look: top 2 deg up again", !!s.pose && Math.abs(s.pose.topUpDeg - 2) < 1e-6, s.pose ? fmt(s.pose.topUpDeg, 2) : "");
+
+      // ---- lazy follow
+      const p0 = s.placements;
+      await h.go(ownX(20, "R") + 10, EYE_CM, 430, 0, 0, 2);
+      await a.frames(2);
+      check("10 cm of step: the panel stays", s.placements === p0, `${p0} -> ${s.placements}`);
+      await h.go(ownX(20, "R") + 40, EYE_CM, 430, 0, 0, 2);
+      await a.frames(2);
+      check("40 cm of step: re-placed", s.placements === p0 + 1, `${p0} -> ${s.placements}`);
+      await h.go(ownX(20, "R") + 40, EYE_CM, 430, 25, 0, 2);
+      await a.frames(2);
+      check("25 deg of turn: re-placed, still in frame", s.placements === p0 + 2 && inside(union(rects().map((q) => q.r)), 0.04), `${p0} -> ${s.placements}`);
+      await h.go(ownX(20, "R"), EYE_CM, 430, 0, 0, 2);
+      await a.frames(3);
+
+      // ---- real pinches
+      await press(B_PLUS);
+      check("+ : 7 boards", flow.offset === 7 && s.values[1].text === "7 boards", `${flow.offset} "${s.values[1].text}"`);
+      await press(B_MINUS);
+      await press(B_MINUS);
+      check("- - : 5 boards", flow.offset === 5 && s.values[1].text === "5 boards", `${flow.offset} "${s.values[1].text}"`);
+      await press(B_LEFT);
+      await press(B_LEFT);
+      check("< < : 2 left, declared walk +2 (right-hander: boards grow to the left)", flow.declaredWalk === 2 && s.values[2].text === "2 left", `${flow.declaredWalk} "${s.values[2].text}"`);
+      await press(B_RIGHT);
+      check("> : 1 left", flow.declaredWalk === 1 && s.values[2].text === "1 left", `${flow.declaredWalk} "${s.values[2].text}"`);
+      await press(B_HAND);
+      await a.frames(2);
+      print(`[C6] after Switch: values [${values()}], hand ${flow.state.hand}, leave ${flow.state.leave.join("-")} (rh ${flow.state.rhLeave.join("-")}), deck ${deckPins().join("-")}, declared walk ${flow.declaredWalk}, phase ${flow.state.phase}`);
+      check("Switch: Left, the leave mirrored on the deck (7 pin), still SETUP", flow.state.hand === "L" && s.values[0].text === "Left" && deckPins().join("-") === "7" && flow.state.rhLeave.join("-") === "10" && flow.state.phase === "SETUP");
+      check("Switch: the walk stays 1 left (declared -1 in a left-hander's boards)", flow.declaredWalk === -1 && s.values[2].text === "1 left", `${flow.declaredWalk} "${s.values[2].text}"`);
+      check("still nothing but the panel", !(ui.rack as SceneObject).isEnabledInHierarchy && s.root.isEnabledInHierarchy);
+      // limits, through the Lens's own handlers (no need for 20 pinches)
+      for (let i = 0; i < 12; i++) main.setupOffset(1);
+      for (let i = 0; i < 12; i++) main.setupWalk(-1);
+      await a.frames(2);
+      const hi = `${flow.offset} "${s.values[1].text}" / ${flow.declaredWalk} "${s.values[2].text}"`;
+      check("limits up: 8 boards, 5 right", flow.offset === 8 && s.values[1].text === "8 boards" && flow.declaredWalk === 5 && s.values[2].text === "5 right", hi);
+      for (let i = 0; i < 12; i++) main.setupOffset(-1);
+      for (let i = 0; i < 12; i++) main.setupWalk(1);
+      await a.frames(2);
+      const lo = `${flow.offset} "${s.values[1].text}" / ${flow.declaredWalk} "${s.values[2].text}"`;
+      check("limits down: 4 boards, 5 left", flow.offset === 4 && s.values[1].text === "4 boards" && flow.declaredWalk === -5 && s.values[2].text === "5 left", lo);
+      print(`[C6] limits: up ${hi}; down ${lo}`);
+      drawnCheck("widest values");
+
+      // ---- settings for the roll: right-handed, offset 7, walk 2 left; then Start (a real pinch)
+      main.setupToggleHand();
+      flow.setOffset(7);
+      flow.setWalkLeft(2);
+      await a.frames(2);
+      check("set for the roll: Right / 7 boards / 2 left", values() === "Right | 7 boards | 2 left" && flow.declaredWalk === 2, values());
+      await press(B_START);
+      await a.frames(3);
+      print(`[C6] after Start: phase ${flow.state.phase}, round ${flow.state.round} leave ${flow.state.leaveIndex + 1} (${flow.state.leaveName}), panel ${s.root.isEnabledInHierarchy}, rack ${(ui.rack as SceneObject).isEnabledInHierarchy}, readout "${flow.state.readout}"`);
+      check("Start: CHOOSING, round 1 leave 1 (10 pin)", flow.state.phase === "CHOOSING" && flow.state.round === 1 && flow.state.leaveIndex === 0 && flow.state.leave.join("-") === "10");
+      check("Start: the panel is gone, the rack and the readout are back", !s.root.isEnabledInHierarchy && (ui.rack as SceneObject).isEnabledInHierarchy && (ui.readout as Text).getSceneObject().isEnabledInHierarchy);
+      check("Start: the settings are kept", flow.offset === 7 && flow.declaredWalk === 2);
+
+      // ---- the settings reach the roll
+      const rec = recommend([10], 7);
+      const start = rec.stand - 2;
+      const r1 = await driveCase(a, `deal:${start}:${rec.target}:${rec.stand}`, false, 9, 0.6);
+      const roll1 = flow.roll;
+      print(`[C6] offset 7, walk 2 left, the declared walk ${start} -> ${rec.stand}: ${r1.phases.join(">")}, laydown ${roll1 ? fmt(roll1.laydown, 3) : "?"} (foul ${fmt(r1.ownFoul, 3)} - 7), plan start ${roll1 ? roll1.planStart : "?"}, label ${roll1 ? roll1.label : "?"}`);
+      check("roll: laydown = foul - 7", !!roll1 && Math.abs(roll1.laydown - (r1.ownFoul - 7)) < 1e-3 && roll1.offset === 7);
+      check("roll: plan start = stand(offset 7) - 2, MADE", !!roll1 && roll1.planStart === rec.stand - 2 && roll1.label === "MADE", roll1 ? `${roll1.planStart} ${roll1.label}` : "");
+      flow.again();
+      await a.frames(2);
+      const r2 = await driveCase(a, `deal:${start}:${rec.target}:${start}`, false, 9, 0.6);
+      const roll2 = flow.roll;
+      const own = diagnose([10], r2.ownStart, r2.ownAim, r2.ownFoul, { offset: 7, expected_drift: 2 });
+      const dflt = diagnose([10], r2.ownStart, r2.ownAim, r2.ownFoul, {});
+      print(`[C6] same start, walked straight (${start} -> ${start}): label ${roll2 ? roll2.label : "?"} "${roll2 ? roll2.sentence : ""}" (own, offset 7 / walk 2: ${own.label}; with the defaults it would be ${dflt.label})`);
+      check("roll 2: label and words = own diagnose with the Setup values", !!roll2 && roll2.label === own.label && roll2.sentence === spoken(sentence(own, "R")), roll2 ? roll2.label : "");
+      check("roll 2: a miss the defaults would have read differently", own.label !== "MADE" && own.label !== dflt.label, `${own.label} vs ${dflt.label}`);
+
+      print(`[C6] audited ${a.stats.frames} frames (${a.setupFrames} in SETUP, ${a.revealFrames} in REVEAL); allow-list failures ${a.stats.failures.length}`);
+      for (const f of a.stats.failures.slice(0, 5)) print(`[C6] FAIL ${f}`);
+      print(`[C6] checks failed: ${bad}`);
+      expect(a.stats.failures.length).toBe(0);
+      expect(bad).toBe(0);
+    } finally {
+      main.setHand("R");
+      flow.setOffset(6);
+      flow.setWalkLeft(0);
+      flow.plantLeave([10], "R");
+      h.release();
+    }
+  }
+}

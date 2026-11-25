@@ -21,6 +21,7 @@ import { rackDots } from "../Spare/SpareRound";
 import type { Hand, V3 } from "../Lane/LaneLayout";
 import { RevealView } from "../Reveal/RevealView";
 import { RoundCardView } from "../Reveal/RoundCardView";
+import { SetupView } from "../Setup/SetupView";
 
 // Fixed copy, in code on purpose (not @input defaults).
 export const LABEL_TEXT = "Stand-in lane. On a real lane, two pinches anchor the real boards.";
@@ -91,6 +92,8 @@ export class WimUI extends BaseScriptComponent {
   reveal: RevealView | null = null;
   /** the round card (session 7) */
   card: RoundCardView | null = null;
+  /** the Setup panel (session 8) */
+  setup: SetupView | null = null;
 
   private built = false;
   private sizeLogged = false;
@@ -145,6 +148,7 @@ export class WimUI extends BaseScriptComponent {
     // the reveal (built once, disabled until a roll ends)
     this.reveal = new RevealView(this.sceneObject, rack, this.baseMaterial, TEXT_SIZE_PER_CAP_CM);
     this.card = new RoundCardView(this.sceneObject, TEXT_SIZE_PER_CAP_CM);
+    this.setup = new SetupView(this.sceneObject, TEXT_SIZE_PER_CAP_CM);
 
     // readout: flat on the floor, its top toward the pins
     this.readout = this.makeText(this.sceneObject, "Board Readout", READOUT_CAP_CM, TEXT_RGBA, ORDER_READOUT, HorizontalAlignment.Center, VerticalAlignment.Center, 30);

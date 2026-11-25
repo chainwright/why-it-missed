@@ -11,23 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SPARE_DIR, loadCases, mismatches, runAll } from "./case_runner.mjs";
 
-// [name, exact text in SpareCauses.ts, replacement]; python's originals in comments
-const MUTANTS = [
-  // "and eff[p] * total > 0" -> ""
-  ["ignore direction", " && partOf(eff, p) * total > 0", ""],
-  // "abs(errs[p]) >= band and" -> ""
-  ["no measurement band", "Math.abs(partOf(errs, p)) >= band && ", ""],
-  // cands.sort(key=lambda p: -abs(eff[p])) -> cands.sort(key=lambda p: p != 'drift')
-  ["always blame drift",
-    "cands.sort((a, b) => -Math.abs(partOf(eff, a)) - -Math.abs(partOf(eff, b)));",
-    "cands.sort((a, b) => (a !== \"drift\" ? 1 : 0) - (b !== \"drift\" ? 1 : 0));"],
-  // "if made:" -> "if False:"
-  ["blame made shots", "if (made) {", "if (false) {"],
-  // 'kT * errs["aim"]' -> '(kT - 1) * errs["aim"]'
-  ["aim treated like feet (x3)", "kT * errs.aim", "(kT - 1) * errs.aim"],
-  // "MIXED_RATIO = 0.75" -> "MIXED_RATIO = 9.0"
-  ["never mixed", "MIXED_RATIO = 0.75", "MIXED_RATIO = 9.0"],
-];
+import { MUTANTS } from "./mutants_list.mjs";
 
 const cases = loadCases();
 const src = readFileSync(join(SPARE_DIR, "SpareCauses.ts"), "utf8");
