@@ -1,34 +1,51 @@
 # For the judges: Why It Missed in 5 minutes
 
-Skeleton. Times and links are filled from the final video and the frozen build (`TBD`).
+State on 26 Nov 2026 (Lens code as of commit `b8a245d`). There is no video and no Devpost page yet; both need a person and are listed at the end. Everything else here points at files in this repo.
 
-**What it is:** a SPECS Lens for bowlers who keep leaving spares. Nothing is drawn while you choose your board and arrow. You lock them by standing still (your hands are on the ball), walk your approach, and if the spare stays up the lane tells you which part was off: where you started, where you aimed, or how your walk drifted, drawn on the boards themselves.
+**What it is.** A SPECS Lens for bowlers who keep leaving spares. Nothing is drawn while you choose your board and your arrow. You lock them by standing still (your hands are on the ball), walk your approach, and if the spare stays up the lane tells you which part was off, on the boards themselves: where you started, where you aimed, or how your walk drifted. Then it tells you the next move: "Your walk drifted 3 boards right. Next ball: start on 31 and walk straight."
 
-**In the preview the walk is a stand-in.** The Lens reads the same position it would read on SPECS. So far every walk in the stills and the logs is a head pose set by a test script, and the Lens says so on screen ("scripted walk (test)"); no person has walked a shot with the keyboard yet. What the preview proves is the checker and the reveal.
+**What you are looking at.** Lens Studio's preview, not glasses. The lane, the roll and the pin fall are a stand-in worked out by geometry. So far every walk in the stills and the logs was set by a test script, and the Lens says so on screen ("scripted walk (test)"). No person has walked a shot with the keyboard yet, and no coach has checked the stand boards. `CLAIMS.md` has the full list.
 
-## 1. Watch (3 min): `TBD (YouTube link)`
-| Time | What to look for |
-|---|---|
-| 0:00–0:20 | A spare, a board, an arrow, taught on the lane in 20 seconds |
-| `TBD` | Choosing blind: only the leave and the board under you |
-| `TBD` | The tick: aim locked by standing still, no pinch |
-| `TBD`–`TBD` | Uncut: approach, roll, the 10 stays up, the amber bracket of your walk, the sentence |
-| `TBD` | Round 2 and the card: cause counts round 1 → round 2 |
-| `TBD` | Under the hood: 769 labelled cases, LEAF |
-| `TBD` | How it was built: the plan-lens brief, a real CLAD/MCP session |
+## For judges: each criterion, and where to look
 
-## 2. Look (1 min): stills in `devpost/visual/`
+| Criterion | What to look at | Where |
+|---|---|---|
+| **Design** (a complete, coherent product) | The whole loop in eight stills: Setup → choosing blind → the reveal with its next move → off-view arrow → two causes → a make → the round card → both rounds | `visual/d9/` and its README; `EVIDENCE.md` § Design |
+| **Technical** (how well it is built; CLAD, Lens Studio, the MCP) | 21 node suites and 17 LEAF scenarios, each new check seen failing first; the rule on 776 cases, in node and inside the Lens; six broken rules each caught | `EVIDENCE.md` § Technical; `CASES_RUN.txt`; `LEAF_RUN_2026-11-26.txt` (search "FINAL REGRESSION"); `MUTATION_RUN_2026-11-25.txt`; `BUILD_LOG.md` |
+| **Innovation** (does it differ from what exists) | The answer comes after you commit, not before, and it names which of three things failed. What we found that is close | `EVIDENCE.md` § Innovation; `CLAIMS.md`, last "Not claimed" line |
+| **Presentation** (problem, who, why, end to end) | Not there yet: no video, no page, no named bowler | "Needs a person", below; `EVIDENCE.md` § Presentation |
+| Rules (new work, planned first, disclosures) | Brief committed first, then the reference, then Lens code; what predates the brief; packages and sounds | `EVIDENCE.md` § Stage one and § Disclosures; `BUILD_LOG.md` rows 0 and 1 |
+
+## 1. Look (2 min): the stills in `visual/d9/`
+
 | Still | Shows |
 |---|---|
-| `TBD` | Choosing: lane clean, rack "10 pin", board under you |
-| `TBD` | The reveal: start and aim green, the drift bracket amber, one sentence |
-| `TBD` | The round card, round 1 → round 2 |
+| `01_setup_start_pose_level.jpg` | Setup in a bowler's words: "Ball lands 6 boards right of my slide foot", "I usually walk straight"; the board numbers marked as not coach-checked |
+| `02_choosing_board31_pitch-28.jpg` | Choosing blind: the lane, the rack "10 pin", "Pick your board and arrow. Hold still to lock." Nothing of the plan |
+| `03_drift_C219_foul_line_pitch-28.jpg` | The reveal: the amber bracket of the walk, the green start and aim, each mark named, the sentence and "Next ball: start on 31 and walk straight." |
+| `05_mixed_drift+start_C284_foul_line_pitch-28.jpg` | Two causes at once |
+| `06_made_C217_foul_line_pitch-28.jpg` | A make: "Made." and a check, nothing picked apart |
+| `08_round_card_round_1_and_2.jpg` | The round card, the same six leaves twice, captioned "Demo round: shots planted by script" |
 
-## 3. Check (1 min)
-- The plan came first: `devpost/design-brief.md`, committed in `TBD` before any Lens code. The Python reference it ports (`devpost/spare-reference/`, written 11 Nov during the period) is committed right after it; BUILD_LOG row 0 explains.
-- The rule on 769 labelled cases, run on the Lens's own TypeScript: `devpost/CASES_RUN.txt` (`TBD`/769; negative controls blamed: `TBD`).
-- Every done criterion has a LEAF test: `devpost/LEAF_RUN_TBD.txt` (`TBD of TBD`).
-- What's proven and what isn't: `devpost/CLAIMS.md`.
+## 2. Check (2 min)
 
-## To run it (optional)
-Open `WhyItMissed.esproj` in Lens Studio `TBD` (signed in), press Preview. WASD to walk the approach, right-drag to look, hold still 1 s to lock, click to pinch. `TBD` (how to start the demo autopilot).
+- **The plan came first.** `design-brief.md` is in the first commit (`995cd9d`, 17 Nov 2026) with the SPECS template; the Python model it ports is in the second (`e480c3b`); Lens code starts in the third (`6d6c779`). What changed after approval is listed at the end of the brief.
+- **The rule.** `CASES_RUN.txt`: 769 of 769 model cases, 0 of 129 controls blamed, port equal to the reference on 776 of 776. It is a consistency check of the rule inside its own model; the file says so.
+- **Every done criterion has a LEAF test**, and the final run of all of them on this commit is in `LEAF_RUN_2026-11-26.txt` under "FINAL REGRESSION": 17 of 17 PASSED on 26 Nov 2026, 01:21 to 01:52 CST, one scenario at a time (one dispatch of `c1` was cut by a Lens reset and sent again; both blocks are in the file).
+- **What is proven and what is not:** `CLAIMS.md`.
+
+## 3. Run it (optional)
+
+`bash tests/all.sh` runs the node suites (Node 22.15 or newer, Python 3). On a fresh clone one suite is skipped with a message, because it needs a folder Lens Studio generates.
+
+To see the Lens, open `WhyItMissed.esproj` in Lens Studio 5.23.2 and start the preview (SPECS, Interactive). It opens on Setup. The LEAF panel lists the scenarios; `s10-d7-stills` and `s9-round-stills` hold each view of the stills for about 45 seconds. Driving it by hand with the preview's keyboard and mouse is the intended way to try it, and it is untested: nobody has done it yet.
+
+## Needs a person
+
+These are not in the repo and the build cannot produce them:
+
+1. **The video** (under 3 minutes, public on YouTube) and **the Devpost page**. Needs a person.
+2. **One person-driven take** with the keyboard and mouse, with its log, before any clip is shown. Needs a person.
+3. **A coach's check** of the stand boards, the 2-board step, the 6-board offset and the walk-straight rule. Until then they are marked "our geometry, not yet coach-checked". Needs a person.
+4. **A named bowler with something at stake**, real and consenting. The brief's "I bowl in a league" has no name behind it in this repo. Needs a person.
+5. **Listening to the two sounds**; first-time testers; the Discord post; whether the repo goes public. Needs a person.

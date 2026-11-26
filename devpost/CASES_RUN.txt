@@ -66,4 +66,4 @@ RESULT model 769/769 needs-a-bowler 7 (rule = its recorded label 7/7; none check
   never mixed                      fails  64/776  CAUGHT  e.g. C020 MIXED:drift+start->START, C023 MIXED:aim+drift->DRIFT, C044 MIXED:drift+start->START
 MUTANTS caught 6/6
 
-Run 26 Nov 2026 00:53 CST ; run_cases exit 0 ; run_mutants exit 0 ; commit base d786106 + the session-9 working tree
+Run 26 Nov 2026 01:53 CST ; run_cases exit 0 ; run_mutants exit 0 ; on commit b8a245d (Lens code and tests as committed)
