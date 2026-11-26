@@ -14,7 +14,7 @@ Frozen build: `TBD (commit)` · LEAF run: `TBD` · case run: `TBD` · video: `TB
 | Runs in the Lens Studio preview | LEAF `TBD of TBD` in preview (`devpost/LEAF_RUN_TBD.txt`); video `TBD`–`TBD` |
 | Video < 3 min, public, includes a preview screen recording | `TBD` (length), preview footage at `TBD`–`TBD` |
 | Repo has the Lens Studio project and `devpost/` at the root | `WhyItMissed.esproj`, `Assets/`, `devpost/` |
-| No third-party trademarks or unlicensed music | No brand names or logos on screen; stand-in lane; music `TBD (source and licence)` |
+| No third-party trademarks or unlicensed music | The only product name on screen is "Lens Studio" (the hackathon's own tool), in the corner tag. No logos. Stand-in lane. The Lens has no music, only two short generated sounds (see Disclosures). Video music: needs a person |
 
 ## Design: a complete, coherent product, not a proof of concept
 | What a judge should see | Proof |
@@ -38,7 +38,7 @@ Frozen build: `TBD (commit)` · LEAF run: `TBD` · case run: `TBD` · video: `TB
 ## Innovation: does it differ from existing concepts?
 | What | Proof |
 |---|---|
-| No glasses or headset bowling coach found; neighbours named by kind | hound summary in `devpost/DEVPOST.md` (searches and dates `TBD`) |
+| We found no glasses that tell a bowler why a spare missed | Our own review on 26 Nov 2026 (an AI review panel, six web searches). It did find neighbours: Google Glass used for bowling coaching (ITRC, about 2014), spare practice in VR (ForeVR Bowl), phone apps that coach spares (Bowling Coach: Shot Tracker; LuckyStrike's AI Spare Coach) and lane-tracking systems (Specto). Both Devpost galleries returned 403 to the search, so other entries were not checked: "not found" is not "none" |
 | The difference in one sentence | "Why It Missed never draws the line before you roll. You choose your board and arrow blind, and only afterwards does it show which part was off, start, aim or walk, on the boards you stood on." |
 
 ## Presentation: problem, who, why, end to end
@@ -46,5 +46,5 @@ Frozen build: `TBD (commit)` · LEAF run: `TBD` · case run: `TBD` · video: `TB
 |---|---|
 | Spare, board and arrow taught in 20 s, the Lens on screen by 0:02 | video 0:00–0:20 |
 | Who it's for, with the audience number and source | video `TBD`; page line 1 |
-| Why now (stable sport, no consumer coach on the lane) | page `TBD`; video `TBD` |
+| Why now | Not written yet. The first draft said "no consumer coach on the lane"; that is false (see the Innovation row: phone spare coaches and lane tracking exist), so it was cut |
 | Round 1 → round 2 on the card, labelled as the keyboard walk | video `TBD`; card still `TBD` |

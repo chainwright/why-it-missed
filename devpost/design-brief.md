@@ -19,9 +19,9 @@ The answer is hidden on purpose. I commit first, and the Lens tells me which of 
 - Type: overlay. It responds to a real lane and my real body on it.
 - What the real version would sense: my position and head direction (world tracking), and the lane itself, anchored by two pinches (the foul-line dots and the head pin). After the roll, one pinch on Made / Missed, because without a camera the glasses can't see pins. No ball tracking, no camera on the pins, no recognition of people. This real-lane version is described, not built.
 - Stand-ins for the preview:
-  1. **The lane:** a real-size virtual lane. 41.5 in (105.4 cm) wide, 39 boards, a 15 ft approach with its dots, the foul line, the lane dots, seven arrows at 15 ft past the foul line, the head pin 60 ft from the foul line, ten pins on the deck. Mid-tone wood with faint board lines. Labelled once: "Stand-in lane. On a real lane, two pinches anchor the real boards."
+  1. **The lane:** a real-size virtual lane. 41.5 in (105.4 cm) wide, 39 boards, a 15 ft approach with its dots, the foul line, the lane dots, seven arrows at 15 ft past the foul line, the head pin 60 ft from the foul line, ten pins on the deck. Mid-tone wood with faint board lines. Labelled once: "Stand-in lane. On a real lane, two pinches anchor the real boards." *[Changed after approval: change 5 below.]*
   2. **The roll and the result:** the Lens works it out. The ball rolls straight from the board I reach at the foul line (minus my ball offset) through the arrow I locked. Pins fall or stay by straight-line geometry, direct contact only, using the same geometry as the learner's Python reference model (`devpost/spare-reference/`). No throw gesture is claimed.
-  3. **My walk:** WASD to walk and the mouse to look. This is the same position the glasses would measure, but in the preview the drift is whatever the person at the keyboard pressed. A corner tag says so: "Lens Studio preview · stand-in lane · your walk is the keyboard".
+  3. **My walk:** WASD to walk and the mouse to look. This is the same position the glasses would measure, but in the preview the drift is whatever the person at the keyboard pressed. A corner tag says so: "Lens Studio preview · stand-in lane · your walk is the keyboard". *[Not yet done by a person: as of 26 Nov 2026 every run on record is scripted. The tag now has two wordings: change 1 below.]*
   4. **Head-to-foot offset:** in the preview the camera stands over the slide foot (offset 0). On a device, Setup would measure it once.
 - Scale: the lane stays at real size (about 23 m). The approach I walk is 4.6 m, and everything I read is within 4.6 m of me. Past the arrows the lane is scenery and can be hidden or faded visually if the simulated room clips it. Nothing in the model gets shortened.
 
@@ -41,11 +41,11 @@ The answer is hidden on purpose. I commit first, and the Lens tells me which of 
 - Check done in the interview: with eyes about 1.6 m up and looking 28° down, a 37° × 32° view covers the lane surface from about 1.5 m to well past 9 m ahead, and about 1.2 m across at the dots row. The dots-row marks, the arrow dot and the sentence all fall in one look.
 
 ## Hands and input
-- **Choose a leave:** pinch "Next leave". The Lens deals the next one from a fixed round of six (a different six in round 2), only leaves the reference model covers.
+- **Choose a leave:** pinch "Next leave". The Lens deals the next one from a fixed round of six (a different six in round 2), only leaves the reference model covers. *[Changed after approval: round 2 deals the same six, change 2 below.]*
 - **Commit start and aim:** walk to the board I choose, face the arrow I choose, and stand still for one second. A tick says it's locked. No pinch, because my hands are on the ball. It's head position and heading held still, which the keyboard and mouse can do in the preview.
 - **Release:** stopping within 40 cm of the foul line for half a second counts as the release, and the ball rolls.
 - **After the answer:** "Again" re-throws the same leave and "Next leave" moves on. Two buttons at most. Between shots my hands are free (the ball is on the return).
-- **Setup, before round 1:** pinch − / + for ball offset (boards right of my slide foot, default 6) and for my walk (N boards left or right of my start, default 0), a hand R / L toggle, and "measure my walk (3 shots)", which measures my habit so drift becomes the change from it. Setup shows the one-line system: "Hold the target, move your feet about 2 boards per pin." Plus: "This Lens holds the target and moves your feet. If you move your target, it will call that aim."
+- **Setup, before round 1:** pinch − / + for ball offset (boards right of my slide foot, default 6) and for my walk (N boards left or right of my start, default 0), a hand R / L toggle, and "measure my walk (3 shots)", which measures my habit so drift becomes the change from it. *[Not built: "measure my walk (3 shots)" was cut on 25 Nov 2026; the walk is declared by hand. Change 3 below.]* Setup shows the one-line system: "Hold the target, move your feet about 2 boards per pin." Plus: "This Lens holds the target and moves your feet. If you move your target, it will call that aim."
 - **Real lane only (described, not built):** one pinch Made / Missed after the roll.
 - Targets are big and highlight when aimed at.
 - Voice is a stretch, not a done criterion: "ten pin", "next", "again" would press the same buttons. The pinch always works.
@@ -57,13 +57,13 @@ The answer is hidden on purpose. I commit first, and the Lens tells me which of 
 - **The roll:** the ball rolls about 2.5 s and pins fall or stay.
 - **The reveal (miss):** half a second after the ball reaches the pins, the three marks bloom 0.3 s each (start, then walk, then aim). Then the named one glows and the sentence appears. Marks stay until I pinch Next leave or Again, and they clear with that pinch.
 - **Made:** only "Made." and a small green check on the rack. No marks. A made spare is never picked apart.
-- **Round card:** after leave 6, in the sentence's place: "Spares 3 of 6 · Drift: 2 of your 3 misses". After round 2: "Spares 3 -> 5 · drift misses 2 -> 0" (whatever was measured).
+- **Round card:** after leave 6, in the sentence's place: "Spares 3 of 6 · Drift: 2 of your 3 misses". After round 2: "Spares 3 -> 5 · drift misses 2 -> 0" (whatever was measured). *[These numbers are an example of the card's form, not a result. No person has played two rounds. A scripted round says so on its card: change 2 below.]*
 - **Sentences** (exactly one shows):
   - "Your walk drifted 3 boards right."
   - "You aimed 2 boards left of the target."
   - "You started 2 boards left of the mark."
   - "Two things: your walk drifted 2 boards left, and you started 2 boards left of the mark."
-  - "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes."
+  - "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." *[Reworded in the Lens, and a "Next ball" line added under every miss sentence: change 4 below.]*
   - "Made."
   (Numbers and directions come from the measurement.)
 - If something needs attention out of view: if I'm looking away from the lane at the reveal, a small arrow at the edge of the view and one soft chime point back to the dots row, then quiet.
@@ -95,11 +95,11 @@ Each one can be checked in Lens Studio's preview.
 
 ## Risks and open questions
 - **The walk is the keyboard in the preview.** The preview proves the checker and the reveal, not a learner's walk. The video says so.
-- **Precision (feel unproven):** on the 10-pin the ball must go down within −1.6 / +1.1 boards of the plan, and the aim within about ±1 board at the arrows. One board at 15 ft is about 0.34° of head turn. Whether SPECS head direction is that steady is unknown; the aim may need a coarser band on a device.
+- **Precision (feel unproven):** on the 10-pin the ball must go down within −1.6 / +1.1 boards of the plan, and the aim within about ±1 board at the arrows. One board at 15 ft is about 0.34° of head turn. *[That is from the foul line. From the stand, where the aim actually locks, one board is about 0.17° (measured 17 Nov 2026, BUILD_LOG "Day-1 unknowns" row 2): twice as fine.]* Whether SPECS head direction is that steady is unknown; the aim may need a coarser band on a device.
 - **Head-to-foot estimate:** if it's off by 1 board or more, the Lens can blame drift wrongly (a known blind spot in the case set). Device accuracy must be measured before any real-lane claim.
 - **Stand boards and default offset 6** are the learner's geometry, not a coach's. One certified coach should check them before the video.
 - **Arrow distance varies** (sources say 12 to 16 ft; this uses 15). On a real lane, Setup would anchor the real arrows.
-- **Coaches differ on the walk** (straight on same-side spares, slightly toward the target on opposite-side spares, or a fixed drift away). Setup lets me declare my walk or measure it in 3 shots; drift is measured against that.
+- **Coaches differ on the walk** (straight on same-side spares, slightly toward the target on opposite-side spares, or a fixed drift away). Setup lets me declare my walk or measure it in 3 shots; drift is measured against that. *[Only the declared walk is built: change 3 below.]*
 - **Dwell lock:** if standing still for 1 s can't be driven reliably in the preview or by LEAF, the preview-only fallback is "still for 1 s or pinch Lock", labelled as a stand-in. Dwell stays the device design.
 - **The 23 m lane** in the simulated room may clip; the far lane is scenery and can fade.
 - **Marks at 2.1 m and 4.57 m** are beyond the usual 0.6 to 1.6 m comfort band; the learner keeps them on the boards on purpose. Day 1 checks whether one look holds them; fallback: draw them nearer, at about 3 m, never on the toes.
@@ -134,3 +134,14 @@ This part is for you, after CLAD finishes.
 5. **Label what you know.** Write "logic proven" next to anything the tests and preview show working, and "feel unproven" next to anything only real glasses could tell you (comfort over time, real hand tracking, real recognition).
 6. **Fix with design notes, not code.** Tell your agent what to change in design terms, for example: "Move the step card 15 cm lower and next to the pan. Make the Next button twice as big. Re-run the tests." If a fix takes under a minute, like nudging a panel, do it yourself in the scene.
 7. **Submit.** Record a video under 3 minutes of your Lens in the preview, public on YouTube. Make your repo public with your Lens Studio project and this `devpost/` folder. Details are on the hackathon site: https://learn-specs.devpost.com/resources
+
+## Changes since approval (26 Nov 2026)
+The brief above is the text approved on 17 Nov 2026. These things changed in the build afterwards; each place above carries a bracketed pointer. Reasons and tests are in `devpost/BUILD_LOG.md`, rows 8 and 9.
+
+1. **The corner tag has two wordings.** "… · scripted walk (test)" while a script sets the head pose (every LEAF run, the demo autopilot); "… · your walk is the keyboard" only while a person moves the head with the preview's keyboard and mouse. The first build showed the keyboard line on frames a test script had driven.
+2. **Round 2 deals the same six leaves as round 1** (10, 7, 6, 4, 3-9, 2-8), so the card compares a leave with itself. When any shot on the card was planted or walked by a script, the card says "Demo round: shots planted by script".
+3. **"Measure my walk (3 shots)" was cut.** Setup has three sentences: "Right-handed", "Ball lands 6 boards right of my slide foot", "I usually walk straight" (or "I usually drift 2 boards left"). The words "Ball offset" and "My walk" are gone from the panel.
+4. **Every miss sentence is followed by the next move**, for example "Next ball: start on 31 and walk straight." The plan's marks carry their board ("plan 31", "plan 20") and every mark is named ("you", "plan", "walk"). The no-clear-cause sentence now reads "No clear cause in your start, aim or walk. This Lens does not measure the release." (the first wording claimed the release and the eyes, which the Lens does not measure).
+5. **The stand-in line moved from under the leave rack to the Setup panel** (still shown once, before round 1), worded "Stand-in lane. On a real lane, two pinches would pin it to the real boards." Under the rack, while choosing, the Lens now says "Pick your board and arrow. Hold still to lock."
+6. **The stand boards, the 2-boards-per-pin step and the default of 6 boards are this project's straight-ball geometry. No certified coach has checked them yet.** Setup says so ("Board numbers are our geometry, not yet coach-checked."). One published USBC source (Mullen, bowl.com, 2019) gives a different 10-pin stance; see `spare-reference/RESEARCH.md`.
+

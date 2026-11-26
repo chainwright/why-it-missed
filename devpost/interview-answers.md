@@ -1,5 +1,7 @@
 # plan-lens interview: the answers we went in with, and gave
 
+> **Status note, 26 Nov 2026.** These are the answers as they were given to `plan-lens` on 17 Nov 2026, kept as given. Four things in them are not true of the built Lens: (1) "measure my walk (3 shots)" was cut (the walk is declared by hand); (2) no person has walked a shot with the keyboard yet, every run on record is scripted, and the corner tag now says "scripted walk (test)" on such frames; (3) "one board at 15 ft is about 0.34°" is from the foul line: from the stand, where the aim locks, it is about 0.17°; (4) round 2 deals the same six leaves as round 1. The current state is in `design-brief.md` ("Changes since approval") and `CLAIMS.md`.
+
 Prepared on 11 Nov 2026 from a pre-interview draft of the brief, so the approved brief can be compared with what we came with. Given one per turn in the `plan-lens` interview on 17 Nov 2026 (session 1 in `BUILD_LOG.md`). The headings are the skill's questions; the text under each is what was answered, word for word. The brief the skill wrote from them is `design-brief.md`.
 
 What the skill added or decided itself (all marked `(default)` or listed by it): board-number text ~6 cm, leave rack ~20 cm wide, sentence text ~4 cm cap height, Setup panel ~1.2 m ahead; its own one-look check (eyes 1.6 m up, 28° down, 37° × 32° view: the lane surface from ~1.5 m to past 9 m, ~1.2 m across at the dots row); and one new risk: the reference has to be in the repo before the build.

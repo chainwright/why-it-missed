@@ -138,7 +138,21 @@ const modelOk = model.filter((r) => r.result.label === r.c.lens_says).length;
 const humanOk = human.filter((r) => r.result.label === r.c.lens_says).length;
 const allMatch = bad.length === 0 && runs.length === 776;
 const parityComplete = caseParityOk === cases.length && leavesComplete && parityProblems.length === 0;
-out(`RESULT model ${modelOk}/${model.length} human ${humanOk}/${human.length} parity ${caseParityOk}/${cases.length} controls-blamed ${blamed.length}`);
+// The 7 cases that need a bowler are NOT a score (session 9; a review read "human 7/7" as seven confirmed
+// cases). The case set recorded what the rule WILL say on each (lens_says); this run only checks that the port
+// says the same. Whether that answer is right can only be told on a real lane.
+out("## Cases that need a bowler (verify = HUMAN): not a score");
+out(`  ${human.length} cases; the port gives the label the case set recorded for the rule on ${humanOk}/${human.length}. No person has checked any of them.`);
+for (const r of human.filter((q) => q.c.expected !== q.c.lens_says)) {
+  out(`  ${r.c.id}: built as ${r.c.expected}, the rule says ${r.c.lens_says}: the case set itself records that the rule is wrong here (${r.c.group})`);
+}
+out("");
+out("## What the numbers mean");
+out("  model N/N: the rule recovers every cause planted in its own model world (the same plan, lever arithmetic,");
+out("  1-board band, 75 % threshold and geometry build the cases and drive the rule). A consistency check.");
+out("  It says nothing about a real bowler on a real lane.");
+out("");
+out(`RESULT model ${modelOk}/${model.length} needs-a-bowler ${human.length} (rule = its recorded label ${humanOk}/${human.length}; none checked by a person) parity ${caseParityOk}/${cases.length} controls-blamed ${blamed.length}`);
 
 process.stdout.write(lines.join("\n") + "\n");
 process.exitCode = allMatch && parityComplete && blamed.length === 0 ? 0 : 1;

@@ -42,7 +42,7 @@ export class P1CaseSetInLens extends Scenario {
       }
     }
     const fails = model - modelOk + (human - humanOk);
-    print(`[P1] rule in the Lens on ${CASES.length} cases: model ${modelOk}/${model}, human ${humanOk}/${human}, fails ${fails}, model made-or-unsure cases given a cause ${blamed}`);
+    print(`[P1] rule in the Lens on ${CASES.length} cases: model ${modelOk}/${model}, needs-a-bowler ${human} (the rule gives the label the case set recorded for it on ${humanOk}/${human}; no person has checked them), fails ${fails}, model made-or-unsure cases given a cause ${blamed}`);
     print(`[P1] human cases where the rule differs from how the case was built (listed, not counted): ${humanDiffers.length ? humanDiffers.join("; ") : "none"}`);
     print(`[P1] labels ${Object.keys(labels).sort().map((k) => k + " " + labels[k]).join(", ")}; ${((getTime() - t0) * 1000).toFixed(0)} ms${bad.length ? "; e.g. " + bad.join(", ") : ""}`);
     expect(CASES.length).toBe(776);

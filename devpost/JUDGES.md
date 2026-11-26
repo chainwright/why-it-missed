@@ -4,7 +4,7 @@ Skeleton. Times and links are filled from the final video and the frozen build (
 
 **What it is:** a SPECS Lens for bowlers who keep leaving spares. Nothing is drawn while you choose your board and arrow. You lock them by standing still (your hands are on the ball), walk your approach, and if the spare stays up the lane tells you which part was off: where you started, where you aimed, or how your walk drifted, drawn on the boards themselves.
 
-**In the preview the walk is the keyboard.** The Lens reads the same position it would read on SPECS, but the drift in the video is what the keyboard (or the demo autopilot) did. What the preview proves is the checker and the reveal; the case set below is the main evidence.
+**In the preview the walk is a stand-in.** The Lens reads the same position it would read on SPECS. So far every walk in the stills and the logs is a head pose set by a test script, and the Lens says so on screen ("scripted walk (test)"); no person has walked a shot with the keyboard yet. What the preview proves is the checker and the reveal.
 
 ## 1. Watch (3 min): `TBD (YouTube link)`
 | Time | What to look for |

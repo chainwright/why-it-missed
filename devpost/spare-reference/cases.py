@@ -1,9 +1,18 @@
-"""Labelled case set for the Lens's main claim: "names the right cause every time".
+"""Labelled case set for the Lens's rule: a consistency check of the rule against the model it is built on.
 
-Every case says how it was built (planted errors) and what the right label is.
-The expected labels come from HOW THE CASE WAS BUILT (which error we planted,
-which one we made dominant), not from causes.py. The only shared piece is
-the geometry deciding made/missed for a planted error.
+Every case says how it was built (planted errors) and which label it should get.
+The expected label is written down from HOW THE CASE WAS BUILT (which error we
+planted, which one we made dominant); no case calls causes.py to get its label.
+The cases and the rule do share one model, though, and not only the geometry:
+the same plan (system.recommend: stand board and target), the same lever
+arithmetic for how far an error moves the ball at the key pin, the same 1-board
+band and the same 75 % threshold for a second cause, and the same geometry for
+made / missed. So "769 of 769" means: the rule recovers every cause that was
+planted in its own model world, and names nothing in the controls. It does not
+mean the rule is right about a real bowler on a real lane; nothing here tests
+that. (Header rewritten 26 Nov 2026 after a review found the first wording,
+"names the right cause every time" and "the only shared piece is the geometry",
+overstated. No code below this docstring was changed.)
 
 verify = MODEL  -> the geometry model fully decides made/missed and the label;
                    tests check the Lens rule returns the expected label.

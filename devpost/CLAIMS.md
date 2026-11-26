@@ -18,7 +18,7 @@ Skeleton. Every sentence on the page, in the README and in the video goes into o
 
 ## Seen working, not measured (logic proven in the preview; feel unproven)
 - The walk: in the preview it's the keyboard. Whether real head-tracked drift is accurate to well under 1 board on SPECS is unmeasured (corner pins allow only about ±1–1.5 boards; case C772).
-- Aim from head direction: one board at the arrows is about 0.34° of head turn; real head steadiness on SPECS is unknown.
+- Aim from head direction: from the stand, where the aim locks, one board at the arrows is about 0.17° of head turn (0.34° from the foul line); real head steadiness on SPECS is unknown.
 - Head-to-foot offset calibration: designed, `TBD` (built / described only).
 - Reading the reveal while standing at the foul line through SPECS' narrow view.
 - Anchoring a real lane with two pinches: described, not built.
@@ -30,4 +30,4 @@ Skeleton. Every sentence on the page, in the README and in the video goes into o
 - That our stand boards are a coaching standard: they come from straight-ball geometry; coach check `TBD` (name and certification, with permission).
 - Splits and thin multi-pin leaves (not offered).
 - Any AI inside the Lens.
-- Being the first ever: we say "we found no glasses or headset bowling coach", with the search date.
+- Being the first ever. We say only: "we found no glasses that tell a bowler why a spare missed" (our own review, 26 Nov 2026, six web searches; it did find Google Glass bowling coaching from about 2014, VR spare practice, phone spare coaches and lane tracking; the Devpost galleries could not be read).
