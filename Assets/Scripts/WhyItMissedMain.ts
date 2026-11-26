@@ -69,8 +69,16 @@ export class WhyItMissedMain extends BaseScriptComponent {
   offArrowOn = false;
   offChimed = false;
 
+  /**
+   * Who moves the head this frame (session 9). False only while the camera's DeviceTracking component is on:
+   * then the preview's keyboard and mouse (or a device) move it. True when it is off or missing: a script is
+   * setting the pose (LEAF, the demo autopilot). The corner tag and the round card's caption are worded by it.
+   */
+  scripted = true;
+
   private camT: Transform | null = null;
   private laneT: Transform | null = null;
+  private tracking: DeviceTracking | null = null;
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.onStart());
@@ -84,6 +92,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
     WhyItMissedMain.instance = this;
     this.camT = this.cameraObject.getTransform();
     this.laneT = this.laneRoot.getTransform();
+    this.tracking = this.cameraObject.getComponent("Component.DeviceTracking") as DeviceTracking;
     // the Lens opens on Setup (hand, ball offset, declared walk), then round 1
     this.flow.openSetup();
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
@@ -160,6 +169,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
     const c = this.camT.getWorldPosition();
     const o = this.laneT.getWorldPosition(); // lane root: translation only
     const view = this.camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1));
+    this.scripted = !(this.tracking && this.tracking.enabled);
     this.state.hand = this.flow.state.hand; // a plant may have switched hands
     updateState(this.state, { x: c.x - o.x, y: c.y - o.y, z: c.z - o.z }, { x: view.x, y: view.y, z: view.z }, getTime());
     const step = this.flow.update(this.state);
@@ -267,7 +277,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
         }
         s.setShown(on);
       }
-      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD" && f.phase !== "SETUP");
+      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD" && f.phase !== "SETUP", this.scripted);
     }
   }
 }

@@ -56,6 +56,19 @@ export const TAG_CAP_CM = 0.9;
 /** Inset from the frame's bottom-left corner, cm at TAG_DIST_CM. */
 export const TAG_INSET_CM = 1.5;
 
+// Fixed copy, in code on purpose. The tag's last words say who moves the head (session 9; judge round 2
+// found "your walk is the keyboard" on stills where a test script had set every pose):
+//   a person at the keyboard and mouse (the camera's DeviceTracking is on)  -> TAG_PERSON
+//   a script sets the head pose (DeviceTracking off: LEAF, the demo autopilot) -> TAG_SCRIPTED
+export const TAG_LEAD = "Lens Studio preview · stand-in lane ·";
+export const TAG_PERSON = "your walk is the keyboard";
+export const TAG_SCRIPTED = "scripted walk (test)";
+
+/** The corner tag as drawn: two lines, so it stays in the frame's left half. */
+export function tagText(scripted: boolean): string {
+  return TAG_LEAD + "\n" + (scripted ? TAG_SCRIPTED : TAG_PERSON);
+}
+
 const D2R = Math.PI / 180;
 const R2D = 180 / Math.PI;
 

@@ -56,6 +56,10 @@ check("readout 60 cm ahead on the floor, under the foot's x", rp.x === eye.x && 
 // corner tag inside the frame
 const a = U.tagAnchor();
 check("tag anchor bottom-left, inside", a.x < 0 && a.y < 0 && Math.atan2(-a.x, 100) * R2D < 32.28 / 2 && Math.atan2(-a.y, 100) * R2D < 36.59 / 2);
+// the tag's words by who moves the head (session 9): the keyboard line only for a person
+check("tag for a person: your walk is the keyboard", U.tagText(false) === "Lens Studio preview · stand-in lane ·\nyour walk is the keyboard");
+check("tag for a script: scripted walk (test), no keyboard", U.tagText(true) === "Lens Studio preview · stand-in lane ·\nscripted walk (test)" && U.tagText(true).indexOf("keyboard") < 0);
+check("the two tags differ only in the last line", U.tagText(true).split("\n")[0] === U.tagText(false).split("\n")[0]);
 // rack dots: back row on top, 7 left, 10 right
 const top = U.rackDotLocal(3, -1.5), head = U.rackDotLocal(0, 0), ten = U.rackDotLocal(3, 1.5);
 check("back row above the head pin", top.y > head.y && ten.y === top.y && ten.x > 0 && top.x < 0);

@@ -14,7 +14,7 @@
 
 import {
   LABEL_CAP_CM, LABEL_Y_CM, RACK_DOT_CM, RACK_NAME_CAP_CM, RACK_NAME_Y_CM, READOUT_CAP_CM, TAG_CAP_CM,
-  discMesh, placeRack, rackDotLocal, rackNeedsReplace, readoutPos, ringMesh, tagAnchor,
+  discMesh, placeRack, rackDotLocal, rackNeedsReplace, readoutPos, ringMesh, tagAnchor, tagText,
 } from "./UiLayout";
 import type { RackPose, UiMesh } from "./UiLayout";
 import { rackDots } from "../Spare/SpareRound";
@@ -27,9 +27,6 @@ import type { ArrowPlace } from "../Reveal/OffViewLayout";
 
 // Fixed copy, in code on purpose (not @input defaults).
 export const LABEL_TEXT = "Stand-in lane. On a real lane, two pinches anchor the real boards.";
-export const TAG_TEXT = "Lens Studio preview · stand-in lane · your walk is the keyboard";
-/** The tag as drawn: two lines, so it stays in the frame's left half. */
-export const TAG_TEXT_DRAWN = "Lens Studio preview · stand-in lane ·\nyour walk is the keyboard";
 /** The label wraps inside the rack's width (cm, half). */
 const LABEL_HALF_W_CM = 11;
 
@@ -174,7 +171,8 @@ export class WimUI extends BaseScriptComponent {
 
     // corner tag: head-locked by code each frame
     this.tag = this.makeText(this.sceneObject, "Corner Tag", TAG_CAP_CM, TEXT_DIM_RGBA, ORDER_TAG, HorizontalAlignment.Left, VerticalAlignment.Bottom, 0);
-    this.tag.text = TAG_TEXT_DRAWN;
+    // until the first frame says otherwise, the tag claims nothing about a person: scripted
+    this.tag.text = tagText(true);
 
     // tick: spatial audio, moved to the bowler's feet when it plays
     this.tickObj = this.child(this.sceneObject, "Lock Tick");
@@ -232,9 +230,10 @@ export class WimUI extends BaseScriptComponent {
   /**
    * One frame. `eye` and `yawDeg` lane-local; `laneOrigin` the Lane root's
    * world position (the root is never rotated); `readoutText` "" = hidden;
-   * `rackOn` false hides the leave rack (the round card: no leave is up).
+   * `rackOn` false hides the leave rack (the round card: no leave is up);
+   * `scripted` true when a script, not a person, moves the head (the tag says so).
    */
-  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, showLabel: boolean, laneOrigin: vec3, camT: Transform, rackOn: boolean = true): void {
+  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, showLabel: boolean, laneOrigin: vec3, camT: Transform, rackOn: boolean = true, scripted: boolean = true): void {
     if (!this.built || !this.rack || !this.readout || !this.label || !this.tag) return;
     const root = this.sceneObject.getTransform();
     root.setWorldRotation(quat.quatIdentity());
@@ -275,7 +274,9 @@ export class WimUI extends BaseScriptComponent {
 
     if (this.tickAudio && this.tickAudio.isPlaying()) this.tickPlayingFrames++;
 
-    // corner tag, head-locked
+    // corner tag, head-locked; its last words say who moves the head
+    const tagWant = tagText(scripted);
+    if (this.tag.text !== tagWant) this.tag.text = tagWant;
     const a = tagAnchor();
     const q = camT.getWorldRotation();
     const tt = this.tag.getSceneObject().getTransform();

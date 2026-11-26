@@ -9,7 +9,7 @@
 // grey levels in devpost/visual/d4/README.md are measured at known spots.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
-import { Head } from "./WimProbe";
+import { Head, leafBanner } from "./WimProbe";
 import { FrameAudit } from "./WimAudit";
 import { driveCase } from "./WimDrive";
 import { WimUI } from "../../Scripts/UI/WimUI";
@@ -29,6 +29,8 @@ export class S8RevealStills extends Scenario {
     const h = await Head.take();
     const a = new FrameAudit(h);
     let reached = 0;
+    // session 9: captures show the Lens only (LEAF's own "RUNS: ..." overlay is off while views are held)
+    print(`[S8] LEAF overlay off for the captures: ${leafBanner(false)} object(s)`);
     try {
       for (const id of STILLS) {
         await driveCase(a, id);
@@ -59,6 +61,7 @@ export class S8RevealStills extends Scenario {
     } finally {
       h.main.flow.plantLeave([10], "R");
       h.release();
+      leafBanner(true);
     }
   }
 }

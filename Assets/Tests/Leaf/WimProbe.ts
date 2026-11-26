@@ -40,6 +40,24 @@ export function fmt(n: number, d: number = 4): string {
   return isFinite(n) ? n.toFixed(d) : String(n);
 }
 
+/**
+ * Session 9: LEAF's own overlay (the green "[0.000s]RUNS: ..." line and the dark strip behind it, drawn by a
+ * camera object "LeafDebugUICamera" that Leaf.lspkg/Utils/common/Logger.ts creates at the scene's root). It is
+ * the test runner's, not the Lens's. The stills scenarios switch it off while they hold a view for a capture
+ * and back on when they end. Returns how many overlay objects were switched.
+ */
+export function leafBanner(on: boolean): number {
+  let n = 0;
+  for (let i = 0; i < global.scene.getRootObjectsCount(); i++) {
+    const o = global.scene.getRootObject(i);
+    if (o.name === "LeafDebugUICamera") {
+      o.enabled = on;
+      n++;
+    }
+  }
+  return n;
+}
+
 export class Head {
   readonly main: WhyItMissedMain;
   readonly camObj: SceneObject;
@@ -78,6 +96,19 @@ export class Head {
 
   release(): void {
     if (this.tracking) this.tracking.enabled = this.wasEnabled;
+  }
+
+  /** Does the camera have a DeviceTracking component at all? */
+  hasTracking(): boolean {
+    return this.tracking !== null;
+  }
+
+  /**
+   * Session 9: hand the head back to the preview's own tracking (true: a person's keyboard and mouse
+   * move it) or take it again (false: the scenario sets the pose). The Lens words its corner tag by this.
+   */
+  tracked(on: boolean): void {
+    if (this.tracking) this.tracking.enabled = on;
   }
 
   get state(): WimState {

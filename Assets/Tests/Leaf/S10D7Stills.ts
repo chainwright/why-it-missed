@@ -13,7 +13,7 @@
 // (The round card's stills are s9-round-stills.)
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
-import { EYE_CM, Head } from "./WimProbe";
+import { EYE_CM, Head, leafBanner } from "./WimProbe";
 import { FrameAudit, camLocal, ownX } from "./WimAudit";
 import { driveCase } from "./WimDrive";
 import { WimUI } from "../../Scripts/UI/WimUI";
@@ -63,6 +63,8 @@ export class S10D7Stills extends Scenario {
         else px(name, `${m.kind}:${tint}`, m.x, m.z);
       }
     };
+    // session 9: captures show the Lens only (LEAF's own "RUNS: ..." overlay is off while views are held)
+    print(`[S10] LEAF overlay off for the captures: ${leafBanner(false)} object(s)`);
     try {
       // 1 setup
       main.setHand("R");
@@ -120,6 +122,7 @@ export class S10D7Stills extends Scenario {
     } finally {
       flow.plantLeave([10], "R");
       h.release();
+      leafBanner(true);
     }
   }
 }

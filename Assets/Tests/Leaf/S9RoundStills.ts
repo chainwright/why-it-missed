@@ -10,7 +10,7 @@
 // 6-10 C352 MADE, 4-7 C361 MADE -> Made 5 of 6, Aim 1.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
-import { Head } from "./WimProbe";
+import { Head, leafBanner } from "./WimProbe";
 import { FrameAudit } from "./WimAudit";
 import { RoundPlayer } from "./WimRound";
 
@@ -32,6 +32,8 @@ export class S9RoundStills extends Scenario {
       await a.hold(HOLD_S);
       print(`[S9] END ${what}`);
     };
+    // session 9: captures show the Lens only (LEAF's own "RUNS: ..." overlay is off while views are held)
+    print(`[S9] LEAF overlay off for the captures: ${leafBanner(false)} object(s)`);
     try {
       flow.startOver();
       await a.frame();
@@ -53,6 +55,7 @@ export class S9RoundStills extends Scenario {
       flow.startOver();
       flow.plantLeave([10], "R");
       h.release();
+      leafBanner(true);
     }
   }
 }

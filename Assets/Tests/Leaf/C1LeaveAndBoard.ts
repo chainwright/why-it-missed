@@ -10,7 +10,10 @@
 //   both sides and past the foul line.
 // - Rack: 120 cm from the eye, 25 deg below eye level at the stand, to the
 //   side, faces the eye, lazy follow (5 cm: stays; 15 cm: re-placed).
-// - Corner tag in the frame's bottom-left, left of the centre.
+// - Corner tag in the frame's bottom-left, left of the centre. Its last words
+//   say who moves the head: "scripted walk (test)" while this scenario sets the
+//   pose (DeviceTracking off), "your walk is the keyboard" only with the
+//   preview's own tracking on (session 9).
 // - EVERY frame of the scenario: the enabled visuals under Lane and UI are
 //   exactly the allow-list (lane geometry, the leave's pins, rack, readout
 //   when it should show, the two labels). No stand-board mark, no arrow
@@ -135,7 +138,23 @@ export class C1LeaveAndBoard extends Scenario {
       print(`[C1] corner tag "${tag.text}": screen u ${fmt(uMin, 3)}..${fmt(uMax, 3)} v ${fmt(vMin, 3)}..${fmt(vMax, 3)}`);
       check("tag inside, bottom-left, left of centre", uMin >= 0 && uMax < 0.5 && vMax <= 1 && vMin > 0.85);
       check("label text", (ui.label as Text).text === "Stand-in lane. On a real lane, two pinches anchor the real boards.");
-      check("tag text", tag.text.replace("\n", " ") === "Lens Studio preview · stand-in lane · your walk is the keyboard");
+      // session 9: the tag says who moves the head. This scenario sets the pose itself (DeviceTracking off), so
+      // the tag must NOT say "your walk is the keyboard"; with tracking handed back to the preview it must.
+      check("the camera has a DeviceTracking component", h.hasTracking());
+      const tagScripted = tag.text.replace("\n", " ");
+      check("tag text while the scenario drives the head: scripted walk (test)", tagScripted === "Lens Studio preview · stand-in lane · scripted walk (test)", tagScripted);
+      const flagScripted = main.scripted;
+      h.tracked(true);
+      await a.frames(3);
+      check("the Lens's own flag follows the tracking component", flagScripted === true && main.scripted === false, `${flagScripted} -> ${main.scripted}`);
+      const tagPerson = tag.text.replace("\n", " ");
+      check("tag text with the preview's tracking on: your walk is the keyboard", tagPerson === "Lens Studio preview · stand-in lane · your walk is the keyboard", tagPerson);
+      h.tracked(false);
+      await h.go(ownX(31, "R") + 5, EYE_CM, 415, 9, -28, 0);
+      await a.frames(3);
+      const tagBack = tag.text.replace("\n", " ");
+      check("tag text after the scenario takes the head again: scripted walk (test)", tagBack === tagScripted && tagBack.indexOf("keyboard") < 0, tagBack);
+      print(`[C1] corner tag by driver: scenario "${tagScripted}" | preview tracking "${tagPerson}" | scenario again "${tagBack}"`);
       // the rack's drawn extent (dots, name, label) in rack-local cm: inside the layout's clearance box
       const rt = (ui.rack as SceneObject).getTransform();
       const inv = rt.getInvertedWorldTransform();
