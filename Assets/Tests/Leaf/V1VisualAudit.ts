@@ -42,7 +42,7 @@ const ORDER_RULES: { re: RegExp; order: number; overlay: boolean }[] = [
   { re: /^UI\/Reveal\/[A-Za-z ]+ Label$/, order: 12, overlay: true }, // session 9: the words on the marks
   { re: /^UI\/Board Readout$/, order: 20, overlay: true },
   { re: /^UI\/Leave Rack\/Rack Dot \d+$/, order: 21, overlay: true },
-  { re: /^UI\/Leave Rack\/(Leave Name|Stand-in Label)$/, order: 22, overlay: true },
+  { re: /^UI\/Leave Rack\/(Leave Name|Choose Hint)$/, order: 22, overlay: true },
   { re: /^UI\/Reveal\/Sentence Block\/Sentence Stalk$/, order: 22, overlay: true },
   { re: /^UI\/Reveal\/Sentence Block\/Sentence$/, order: 23, overlay: true },
   { re: /^UI\/Round Card\/Card /, order: 23, overlay: true },
@@ -152,7 +152,8 @@ export class V1VisualAudit extends Scenario {
       await a.frames(4);
       orderAudit("setup");
       const s = ui.setup as SetupView;
-      size("Setup label cap (\"Hand\")", textHeightCm(s.labels[0]), s.labels[0].getSceneObject(), 2.2, 0.35);
+      size("Setup sentence block (\"Ball lands 6 boards / right of my slide foot\", two lines)", textHeightCm(s.values[1]), s.values[1].getSceneObject());
+      size("Setup sentence width (widest line)", textWidthCm(s.values[1]), s.values[1].getSceneObject());
       size("Setup note line height (with descenders)", textHeightCm(s.notes[0]), s.notes[0].getSceneObject());
       size("Setup note 1 width", textWidthCm(s.notes[0]), s.notes[0].getSceneObject());
       const sb = s.buttons["Setup Start Button"], mb = s.buttons["Setup Offset Minus Button"];
@@ -180,8 +181,9 @@ export class V1VisualAudit extends Scenario {
       size("Rack dot diameter", meshSize(dot10).w, dot10, 3.2, 0.05);
       const nameT = ui.rackName as Text;
       size("Leave name height (\"10 pin\", with the p's descender)", textHeightCm(nameT), nameT.getSceneObject());
-      const lab = ui.label as Text;
-      size("Stand-in label block height (3 lines)", textHeightCm(lab), lab.getSceneObject());
+      const lab = ui.hint as Text;
+      size("Hint block height (2 lines)", textHeightCm(lab), lab.getSceneObject());
+      size("Hint block width", textWidthCm(lab), lab.getSceneObject());
       const ro = ui.readout as Text;
       size("Board readout digit height (\"31\")", textHeightCm(ro), ro.getSceneObject(), 6, 0.4);
       const tag = ui.tag as Text;

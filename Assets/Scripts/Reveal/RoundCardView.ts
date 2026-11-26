@@ -13,7 +13,8 @@ import type { CardPose, CardTable } from "./RoundCardLayout";
 import type { V3 } from "../Lane/LaneLayout";
 
 const TEXT_RGBA = [0.95, 0.95, 0.9, 1];
-const DIM_RGBA = [0.62, 0.62, 0.6, 1];
+// 0.8 (was 0.62): the quieter cells ("Round 1", "Misses by cause") read weakly over the wood (day-7 still 07, judge round 2)
+export const DIM_RGBA = [0.8, 0.8, 0.77, 1];
 const ORDER_CARD = 23;
 /** the most round columns the card can show */
 export const CARD_MAX_COLS = 2;

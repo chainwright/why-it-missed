@@ -29,13 +29,23 @@ export const RACK_WIDTH_CM = 3 * RACK_PITCH_CM + RACK_DOT_CM; // 20.0
 /** Leave name under the dots: cap height (cm) and its centre below the rack centre. */
 export const RACK_NAME_CAP_CM = 2.4;
 export const RACK_NAME_Y_CM = -11.0;
-/** The one-time stand-in label under the name. */
-export const LABEL_CAP_CM = 1.0;
-/** Top of the label's wrapped block (it wraps to the rack's width, three lines). */
-export const LABEL_Y_CM = -13.0;
-/** The rack's extent above / below its centre (cm): dots top +9.5; label bottom -15.45 MEASURED in the preview (c1, session 5). Used for clearance. */
+/**
+ * The hint under the name while the bowler is choosing (session 9; judge round 2: nothing said "pick a board,
+ * stand still"). Two lines; it goes at the lock. Fixed copy, in code on purpose.
+ */
+export const HINT_TEXT = "Pick your board and arrow.\nHold still to lock.";
+export const HINT_CAP_CM = 1.4;
+/** Top of the hint's block, below the rack's centre (the old one-time label's slot). */
+export const HINT_Y_CM = -12.9;
+/** The hint wraps nowhere: its two lines are set; this is the half width kept for it (cm). */
+export const HINT_HALF_W_CM = 14;
+// The one-time stand-in label that stood here until session 9 ("Stand-in lane. On a real lane, two pinches
+// anchor the real boards.") is now the last line of the Setup panel, which is also shown once: with the hint
+// AND the label the rack was 20.8 cm deep below its centre, and from 8 spots on the approach no placement kept
+// it clear of both the dots row and the arrows (tests/ui_layout.test.mjs; 16.5 cm is the most that does).
+/** The rack's extent above / below its centre (cm): dots top +9.5; the hint's bottom is MEASURED in the preview by c1. Used for clearance. */
 export const RACK_TOP_CM = 9.5;
-export const RACK_BOTTOM_CM = 15.6;
+export const RACK_BOTTOM_CM = 16.5;
 /** Lazy follow: re-place after this much step (floor plane) or turn. */
 export const FOLLOW_STEP_CM = 10;
 export const FOLLOW_TURN_DEG = 8;

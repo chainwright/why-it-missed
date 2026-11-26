@@ -60,6 +60,10 @@ check("tag anchor bottom-left, inside", a.x < 0 && a.y < 0 && Math.atan2(-a.x, 1
 check("tag for a person: your walk is the keyboard", U.tagText(false) === "Lens Studio preview · stand-in lane ·\nyour walk is the keyboard");
 check("tag for a script: scripted walk (test), no keyboard", U.tagText(true) === "Lens Studio preview · stand-in lane ·\nscripted walk (test)" && U.tagText(true).indexOf("keyboard") < 0);
 check("the two tags differ only in the last line", U.tagText(true).split("\n")[0] === U.tagText(false).split("\n")[0]);
+// the hint under the rack (session 9): two set lines, inside the rack's clearance box
+check("hint copy", U.HINT_TEXT === "Pick your board and arrow.\nHold still to lock.");
+check("hint block (two lines of 1.4 cm letters, about 3.5 cm) ends inside RACK_BOTTOM_CM", -U.HINT_Y_CM + U.HINT_CAP_CM * 2.5 <= U.RACK_BOTTOM_CM + 1e-9, String(-U.HINT_Y_CM + U.HINT_CAP_CM * 2.5));
+check("hint line (26 letters at about 0.6 cm each) inside its half width", 26 * 0.6 / 2 <= U.HINT_HALF_W_CM);
 // rack dots: back row on top, 7 left, 10 right
 const top = U.rackDotLocal(3, -1.5), head = U.rackDotLocal(0, 0), ten = U.rackDotLocal(3, 1.5);
 check("back row above the head pin", top.y > head.y && ten.y === top.y && ten.x > 0 && top.x < 0);

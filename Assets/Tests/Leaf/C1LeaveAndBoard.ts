@@ -16,7 +16,10 @@
 //   preview's own tracking on (session 9).
 // - EVERY frame of the scenario: the enabled visuals under Lane and UI are
 //   exactly the allow-list (lane geometry, the leave's pins, rack, readout
-//   when it should show, the two labels). No stand-board mark, no arrow
+//   when it should show, the hint under the rack while choosing, the tag).
+// - Session 9: the hint under the rack reads "Pick your board and arrow. /
+//   Hold still to lock.", in two lines, and the rack's drawn extent with it
+//   stays inside the layout's clearance box. No stand-board mark, no arrow
 //   highlight, no line.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
@@ -137,7 +140,14 @@ export class C1LeaveAndBoard extends Scenario {
       const uMax = Math.max(s0.x, s1.x), uMin = Math.min(s0.x, s1.x), vMax = Math.max(s0.y, s1.y), vMin = Math.min(s0.y, s1.y);
       print(`[C1] corner tag "${tag.text}": screen u ${fmt(uMin, 3)}..${fmt(uMax, 3)} v ${fmt(vMin, 3)}..${fmt(vMax, 3)}`);
       check("tag inside, bottom-left, left of centre", uMin >= 0 && uMax < 0.5 && vMax <= 1 && vMin > 0.85);
-      check("label text", (ui.label as Text).text === "Stand-in lane. On a real lane, two pinches anchor the real boards.");
+      // session 9: under the name, while choosing, the hint (the allow-list above requires it on every CHOOSING frame)
+      const hint = ui.hint as Text;
+      const hintH = hint.localAabbMax().y - hint.localAabbMin().y, hintW = hint.localAabbMax().x - hint.localAabbMin().x;
+      const hintDeg = (Math.atan2(hintH / 2, 120) * 180) / Math.PI; // two lines: one line's letters are about half the block
+      print(`[C1] hint "${hint.text.replace("\n", " / ")}": drawn ${hint.getSceneObject().isEnabledInHierarchy}, block ${fmt(hintW, 2)} x ${fmt(hintH, 2)} cm (two lines), phase ${main.flow.state.phase}`);
+      check("hint text, word for word", hint.text === "Pick your board and arrow.\nHold still to lock.", hint.text);
+      check("hint drawn while choosing", main.flow.state.phase === "CHOOSING" && hint.getSceneObject().isEnabledInHierarchy);
+      check("hint: two lines, no wider than the rack's 20 cm + 4, each line >= 0.5 deg tall", hintW <= 24 && hintH >= 2.8 && hintH <= 4.2 && hintDeg >= 0.5, `${fmt(hintW, 2)} x ${fmt(hintH, 2)} cm`);
       // session 9: the tag says who moves the head. This scenario sets the pose itself (DeviceTracking off), so
       // the tag must NOT say "your walk is the keyboard"; with tracking handed back to the preview it must.
       check("the camera has a DeviceTracking component", h.hasTracking());

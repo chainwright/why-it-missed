@@ -55,17 +55,26 @@ export const OFFSET_STEP = 1;
 export const WALK_MAX = 5;
 export const WALK_STEP = 1;
 
-/** The Setup value for the walk: "straight", "1 left", "2 right" (boards; the sentence's own side rule). */
-export function walkText(declaredWalk: number, hand: Hand): string {
-  if (declaredWalk === 0) return "straight";
-  let left = declaredWalk > 0;
-  if (hand === "L") left = !left;
-  return Math.abs(declaredWalk) + (left ? " left" : " right");
+// Setup's three sentences, in a bowler's own words (session 9; judge round 2: "Ball offset" and "My walk"
+// meant nothing to the league bowler and the coach who read the panel cold). Each is at most two lines.
+/** "Right-handed" / "Left-handed". */
+export function handText(hand: Hand): string {
+  return hand === "R" ? "Right-handed" : "Left-handed";
 }
 
-/** The Setup value for the offset: "6 boards". */
-export function offsetText(offset: number): string {
-  return (offset % 1 === 0 ? String(offset) : offset.toFixed(1)) + " boards";
+/** The declared walk: "I usually walk straight", "I usually drift / 2 boards left" (the sentence's own side rule). */
+export function walkText(declaredWalk: number, hand: Hand): string {
+  if (declaredWalk === 0) return "I usually walk straight";
+  let left = declaredWalk > 0;
+  if (hand === "L") left = !left;
+  const n = Math.abs(declaredWalk);
+  return "I usually drift\n" + n + (n === 1 ? " board" : " boards") + (left ? " left" : " right");
+}
+
+/** The ball offset: "Ball lands 6 boards / right of my slide foot" (a left-hander's ball lands to the left). */
+export function offsetText(offset: number, hand: Hand = "R"): string {
+  const n = offset % 1 === 0 ? String(offset) : offset.toFixed(1);
+  return "Ball lands " + n + " boards\n" + (hand === "R" ? "right" : "left") + " of my slide foot";
 }
 
 // The one "next" button's words, fixed in code on purpose.

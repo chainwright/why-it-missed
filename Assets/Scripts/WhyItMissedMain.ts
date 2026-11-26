@@ -17,7 +17,7 @@
 import { emptyState, updateState } from "./Lane/LaneState";
 import type { WimState } from "./Lane/LaneState";
 import type { Hand } from "./Lane/LaneLayout";
-import { OFFSET_STEP, WALK_STEP, WimFlow, offsetText, walkText } from "./Flow/WimFlow";
+import { OFFSET_STEP, WALK_STEP, WimFlow, handText, offsetText, walkText } from "./Flow/WimFlow";
 import type { Phase } from "./Flow/WimFlow";
 import { placeSetup, setupNeedsReplace } from "./Setup/SetupLayout";
 import { LaneBuilder } from "./Lane/LaneBuilder";
@@ -58,8 +58,6 @@ export class WhyItMissedMain extends BaseScriptComponent {
   readonly state: WimState = emptyState(DEFAULT_HAND);
   /** The flow (phase, leave, round, measured start/aim). Read flow.state; do not replace it. */
   readonly flow: WimFlow = new WimFlow(DEFAULT_HAND);
-  /** The one-time stand-in label shows until the first leave is moved on from (nextLeave). */
-  showStandInLabel = true;
   /** pins currently shown on the deck, sorted key ("6-10"); "" before the first frame */
   pinsShown = "";
   /** the flow's phase on this component's first update ("" before it): the Lens opens on SETUP */
@@ -148,7 +146,6 @@ export class WhyItMissedMain extends BaseScriptComponent {
    * starts over (the flow decides: Flow/WimFlow.ts nextLeave).
    */
   nextLeave(): void {
-    this.showStandInLabel = false;
     this.flow.nextLeave();
   }
 
@@ -274,11 +271,11 @@ export class WhyItMissedMain extends BaseScriptComponent {
           if (isFinite(this.state.camLocal.x) && (!s.isUp() || setupNeedsReplace(s.pose, this.state.camLocal, this.state.yawDeg, this.state.pitchDeg))) {
             s.place(placeSetup(this.state.camLocal, isFinite(this.state.yawDeg) ? this.state.yawDeg : 0, this.state.pitchDeg));
           }
-          s.setValues(f.hand === "R", offsetText(this.flow.offset), walkText(this.flow.declaredWalk, f.hand));
+          s.setValues(handText(f.hand), offsetText(this.flow.offset, f.hand), walkText(this.flow.declaredWalk, f.hand));
         }
         s.setShown(on);
       }
-      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, this.showStandInLabel, o, this.camT, f.phase !== "ROUND_CARD" && f.phase !== "SETUP", this.scripted);
+      ui.render(this.state.camLocal, this.state.yawDeg, f.hand, f.readout, o, this.camT, f.phase !== "ROUND_CARD" && f.phase !== "SETUP", this.scripted, f.phase === "CHOOSING");
     }
   }
 }

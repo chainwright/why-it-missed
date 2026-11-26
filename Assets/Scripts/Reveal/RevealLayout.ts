@@ -175,16 +175,26 @@ export function glowPulse(t: number): number {
 
 // ---- words on the marks (session 9; judge round 2: "the reveal marks have no labels", "the plan tick carries no number")
 // Small upright labels that face the eye, standing on the lane beside their mark:
+//   "you"      under the start strip (the board the bowler started on), one row nearer the marks than "plan"
 //   "plan 31"  under the plan tick (the board the system starts this leave on; the next-ball line names the same board)
+//   "walk"     beside the walk bracket's foul-line end, on the side the walk went (the other side at the lane's edge)
 //   "plan 20"  past the target ring (the system's board at the arrows)
-// They stand OUTSIDE the sentence's band (below the dots-row marks, past the arrows), so they cover neither a
+//   "you"      past the aim dot, one row past "plan 20"
+// "you" and "plan" stand in two rows, so they never collide when the bowler stood on the plan's board. All
+// stand OUTSIDE the sentence's band (below the dots-row marks, past the arrows), so they cover neither a
 // mark nor the sentence, and they bloom with their mark. A make has none.
 /** Cap height of a label at the dots row / at the arrows (cm): about 0.8 deg and 0.7 deg from the foul line. */
 export const LABEL_NEAR_CAP_CM = 3.2;
 export const LABEL_FAR_CAP_CM = 6;
 /** Where the labels stand, cm past the foul line (the start row's marks begin at 185; the ring ends at 477). */
 export const LABEL_PLAN_DIST_CM = 163;
+export const LABEL_YOU_DIST_CM = 174;
 export const LABEL_RING_DIST_CM = 484;
+export const LABEL_DOT_DIST_CM = 524;
+/** "walk": level with the bracket's legs, this far clear of the bracket's end (cm), and its half width as placed. */
+export const LABEL_WALK_DIST_CM = 224;
+export const LABEL_WALK_GAP_CM = 1.5;
+export const LABEL_WALK_HALF_W_CM = 4.2;
 /** A label's centre is this many cap heights above the lane (its letters, descenders included, clear the floor). */
 export const LABEL_CENTRE_UP = 0.8;
 
@@ -214,8 +224,20 @@ export function markLabels(r: RollResult): MarkLabel[] {
   const lab = (name: string, mark: string, part: Part, text: string, x: number, dist: number, cap: number): MarkLabel => ({
     name: name, mark: mark, part: part, text: text, x: x, y: cap * LABEL_CENTRE_UP, z: -dist, capCm: cap,
   });
+  // "walk": outside the bracket's foul-line end, on the side the walk went; if that would leave the lane, outside its start end
+  const xa = boardToX(r.start, hand), xb = boardToX(r.foul, hand);
+  const minimal = Math.abs(r.foul - r.start) < MIN_BRACKET_DRIFT;
+  const lo = minimal ? xb - BOARD_W_CM / 2 : Math.min(xa, xb), hi = minimal ? xb + BOARD_W_CM / 2 : Math.max(xa, xb);
+  const out = BRACKET_LEG_W_CM / 2 + LABEL_WALK_GAP_CM + LABEL_WALK_HALF_W_CM;
+  let side = minimal ? (xb > 0 ? -1 : 1) : (xb >= xa ? 1 : -1);
+  const edge = (BOARD_W_CM * 39) / 2;
+  if (Math.abs((side > 0 ? hi : lo) + side * (out + LABEL_WALK_HALF_W_CM)) > edge) side = -side;
+  const walkX = (side > 0 ? hi : lo) + side * out;
   return [
+    lab("Start Strip Label", "Start Strip", "start", "you", boardToX(r.start, hand), LABEL_YOU_DIST_CM, LABEL_NEAR_CAP_CM),
     lab("Plan Tick Label", "Plan Tick", "start", "plan " + labelBoard(r.planStart), boardToX(r.planStart, hand), LABEL_PLAN_DIST_CM, LABEL_NEAR_CAP_CM),
+    lab("Walk Bracket Label", "Walk Bracket", "walk", "walk", walkX, LABEL_WALK_DIST_CM, LABEL_NEAR_CAP_CM),
+    lab("Aim Dot Label", "Aim Dot", "aim", "you", boardToX(r.aim, hand), LABEL_DOT_DIST_CM, LABEL_FAR_CAP_CM),
     lab("Target Ring Label", "Target Ring", "aim", "plan " + labelBoard(r.planTarget), boardToX(r.planTarget, hand), LABEL_RING_DIST_CM, LABEL_FAR_CAP_CM),
   ];
 }

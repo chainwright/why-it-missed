@@ -1,20 +1,27 @@
 // The Setup panel (before round 1): what it says and where its parts go.
 // Plain module, no Lens API; node tests it (tests/setup_layout.test.mjs).
 //
-// Three rows and one button, then the system in two lines:
-//   Hand          Right          [Switch]
-//   Ball offset   [-]  6 boards  [+]            [ Start ]
-//   My walk       [<]  straight  [>]
+// Three sentences in the bowler's own words, each with its buttons, and one
+// Start button; then the system in two notes (session 9: the first build's
+// row labels "Ball offset" and "My walk" and the line "it will call that aim"
+// meant nothing to the bowlers who read the panel cold):
+//        Right-handed                           [Switch]
+//   [-]  Ball lands 6 boards                    [+]          [ Start ]
+//        right of my slide foot
+//   [<]  I usually walk straight                [>]
 //   Hold the target, move your feet about 2 boards per pin.
-//   This Lens holds the target and moves your feet. If you move your target,
-//   it will call that aim.
-// Nothing here is a stand board or a target for a leave: the two lines are the
-// brief's general system, shown before any leave is chosen.
+//   Board numbers are our geometry, not yet coach-checked.
+//   Move your target instead and it will read as an aim miss.
+//   Stand-in lane. On a real lane, two pinches would pin it to the real boards.
+// Nothing here is a stand board or a target for a leave: the notes are the
+// brief's general system, shown before any leave is chosen. The second note
+// says what the numbers are: this reference's straight-ball geometry, which
+// no certified coach has checked yet.
 //
 // PANEL-LOCAL cm: origin = the panel's top-centre, +x right, +y up (so
 // everything is at y <= 0), in a plane that faces the eye. The panel stands
 // SETUP_AHEAD_CM ahead of the eye on the heading; its top is SETUP_TOP_UP_DEG
-// above eye level, so its centre is "a little below eye level" (about 6 deg)
+// above eye level, so its centre is "a little below eye level" (about 7 deg)
 // and the whole panel is inside the frame at a level look (the frame is
 // 36.59 deg high: +-18.3 deg). If the bowler is looking down the lane when
 // Setup opens (the first preview run had the camera 28 deg down and showed
@@ -35,36 +42,39 @@ export const SETUP_FOLLOW_TURN_DEG = 20;
 
 export const SETUP_ROW_H_CM = 7;
 export const SETUP_ROW_GAP_CM = 1.5;
-// 12 cm (was 17): c6 measured the labels at 5.4 / 9.7 / 8.3 cm, and the 62 cm panel reached u 0.036 .. 0.953 (limit 0.04)
-export const SETUP_LABEL_W_CM = 12;
-export const SETUP_LABEL_GAP_CM = 2;
 export const SETUP_SMALL_W_CM = 7; // the - / + / < / > / Switch buttons (7 x 7 cm)
-export const SETUP_VALUE_W_CM = 12;
+// 26 cm (session 9): the row's sentence stands between its two buttons; there is no label column any more.
+// The panel stays 57 cm wide (a 62 cm panel reached u 0.036 .. 0.953 in c6, limit 0.04).
+export const SETUP_VALUE_W_CM = 26;
 export const SETUP_CTRL_GAP_CM = 1;
 export const SETUP_START_GAP_CM = 4;
-export const SETUP_CAP_CM = 2.2; // labels and values
+// 2.0 cm (was 2.2): a sentence is two lines inside its 7 cm row
+export const SETUP_CAP_CM = 2.0; // the three sentences
 // 2.0 cm (was 1.6): the lines measured 37.1 / 32.2 cm wide at 1.6, so they have room to be larger
 export const SETUP_NOTE_CAP_CM = 2.0;
 export const SETUP_NOTE_GAP_CM = 2; // rows -> first note line
 export const SETUP_NOTE_LINE_CM = 3.7; // first note's top -> second note's top
 /** Height kept for the two-line second note (cm): measured as drawn by LEAF c6. */
 export const SETUP_NOTE2_H_CM = 5.0;
+/** The third note (the stand-in line, smaller): gap above it, its cap height and the height kept for it. */
+export const SETUP_NOTE3_GAP_CM = 0.8;
+export const SETUP_NOTE3_CAP_CM = 1.6;
+export const SETUP_NOTE3_H_CM = 2.4;
 
-// Fixed copy, in code on purpose. The two notes are the brief's words.
-export const SETUP_HAND_LABEL = "Hand";
-export const SETUP_OFFSET_LABEL = "Ball offset";
-export const SETUP_WALK_LABEL = "My walk";
+// Fixed copy, in code on purpose. Note 1 is the brief's line. The three sentences are worded in
+// Flow/WimFlow.ts (handText, offsetText, walkText).
 export const SETUP_NOTE_1 = "Hold the target, move your feet about 2 boards per pin.";
-// one fixed line break: on one line the sentence was as wide as the whole panel, so it is set in two
-export const SETUP_NOTE_2 = "This Lens holds the target and moves your feet.\nIf you move your target, it will call that aim.";
+// two lines: what the board numbers are (not a coach's), and what happens if the bowler moves the target instead
+export const SETUP_NOTE_2 = "Board numbers are our geometry, not yet coach-checked.\nMove your target instead and it will read as an aim miss.";
+// the stand-in disclosure, once, before round 1 (until session 9 a one-time label under the leave rack; the
+// brief's line said "two pinches anchor the real boards", which no cold reader understood)
+export const SETUP_NOTE_3 = "Stand-in lane. On a real lane, two pinches would pin it to the real boards.";
 export const SETUP_START_LABEL = "Start";
 export const SETUP_SWITCH_LABEL = "Switch";
 export const SETUP_MINUS_LABEL = "-";
 export const SETUP_PLUS_LABEL = "+";
 export const SETUP_WALK_LEFT_LABEL = "<";
 export const SETUP_WALK_RIGHT_LABEL = ">";
-export const HAND_RIGHT_TEXT = "Right";
-export const HAND_LEFT_TEXT = "Left";
 
 export const SETUP_ROOT_NAME = "Setup Panel";
 export const SETUP_START_NAME = "Setup Start Button";
@@ -77,10 +87,10 @@ export const SETUP_WALK_RIGHT_NAME = "Setup Walk Right Button";
 export const SETUP_ROWS = 3;
 
 /** Width of the controls block (button, value, button) and of the whole panel, cm. */
-export const SETUP_CTRL_W_CM = SETUP_SMALL_W_CM * 2 + SETUP_VALUE_W_CM + SETUP_CTRL_GAP_CM * 2; // 28
-export const SETUP_W_CM = SETUP_LABEL_W_CM + SETUP_LABEL_GAP_CM + SETUP_CTRL_W_CM + SETUP_START_GAP_CM + BUTTON_W_CM; // 57
+export const SETUP_CTRL_W_CM = SETUP_SMALL_W_CM * 2 + SETUP_VALUE_W_CM + SETUP_CTRL_GAP_CM * 2; // 42
+export const SETUP_W_CM = SETUP_CTRL_W_CM + SETUP_START_GAP_CM + BUTTON_W_CM; // 42 + 4 + 11 = 57
 export const SETUP_ROWS_H_CM = SETUP_ROWS * SETUP_ROW_H_CM + (SETUP_ROWS - 1) * SETUP_ROW_GAP_CM; // 24
-export const SETUP_H_CM = SETUP_ROWS_H_CM + SETUP_NOTE_GAP_CM + SETUP_NOTE_LINE_CM + SETUP_NOTE2_H_CM; // 34.7
+export const SETUP_H_CM = SETUP_ROWS_H_CM + SETUP_NOTE_GAP_CM + SETUP_NOTE_LINE_CM + SETUP_NOTE2_H_CM + SETUP_NOTE3_GAP_CM + SETUP_NOTE3_H_CM; // 37.9
 
 export interface Box {
   /** centre, panel-local cm */
@@ -90,25 +100,19 @@ export interface Box {
   h: number;
 }
 
-/** Centre y of row i (0 = Hand, 1 = Ball offset, 2 = My walk). */
+/** Centre y of row i (0 = hand, 1 = where the ball lands, 2 = the usual walk). */
 export function rowY(i: number): number {
   return -(SETUP_ROW_H_CM / 2 + i * (SETUP_ROW_H_CM + SETUP_ROW_GAP_CM));
 }
 
-const X0 = -SETUP_W_CM / 2;
-const CTRL_X0 = X0 + SETUP_LABEL_W_CM + SETUP_LABEL_GAP_CM;
-
-/** The label cell of row i (text is left-aligned in it). */
-export function labelBox(i: number): Box {
-  return { x: X0 + SETUP_LABEL_W_CM / 2, y: rowY(i), w: SETUP_LABEL_W_CM, h: SETUP_ROW_H_CM };
-}
+const CTRL_X0 = -SETUP_W_CM / 2;
 
 /** The left small button of row i (rows 1, 2). */
 export function leftButtonBox(i: number): Box {
   return { x: CTRL_X0 + SETUP_SMALL_W_CM / 2, y: rowY(i), w: SETUP_SMALL_W_CM, h: SETUP_ROW_H_CM };
 }
 
-/** The value cell of row i (text is centred in it). */
+/** The sentence cell of row i, between the row's two buttons (text is centred in it). */
 export function valueBox(i: number): Box {
   return { x: CTRL_X0 + SETUP_SMALL_W_CM + SETUP_CTRL_GAP_CM + SETUP_VALUE_W_CM / 2, y: rowY(i), w: SETUP_VALUE_W_CM, h: SETUP_ROW_H_CM };
 }
@@ -123,10 +127,11 @@ export function startBox(): Box {
   return { x: SETUP_W_CM / 2 - BUTTON_W_CM / 2, y: -SETUP_ROWS_H_CM / 2, w: BUTTON_W_CM, h: BUTTON_H_CM };
 }
 
-/** The two notes: top-left anchors, the panel's full width. */
+/** The three notes: top-left anchors, the panel's full width. */
 export function noteBox(k: number): Box {
-  const top = -(SETUP_ROWS_H_CM + SETUP_NOTE_GAP_CM + k * SETUP_NOTE_LINE_CM);
-  const h = k === 0 ? SETUP_NOTE_LINE_CM : SETUP_NOTE2_H_CM;
+  const top0 = SETUP_ROWS_H_CM + SETUP_NOTE_GAP_CM;
+  const top = -(k === 0 ? top0 : k === 1 ? top0 + SETUP_NOTE_LINE_CM : top0 + SETUP_NOTE_LINE_CM + SETUP_NOTE2_H_CM + SETUP_NOTE3_GAP_CM);
+  const h = k === 0 ? SETUP_NOTE_LINE_CM : k === 1 ? SETUP_NOTE2_H_CM : SETUP_NOTE3_H_CM;
   return { x: 0, y: top - h / 2, w: SETUP_W_CM, h: h };
 }
 
@@ -134,7 +139,6 @@ export function noteBox(k: number): Box {
 export function setupBoxes(): { name: string; box: Box }[] {
   const out: { name: string; box: Box }[] = [];
   for (let i = 0; i < SETUP_ROWS; i++) {
-    out.push({ name: "label " + i, box: labelBox(i) });
     out.push({ name: "value " + i, box: valueBox(i) });
     out.push({ name: "right button " + i, box: rightButtonBox(i) });
     if (i > 0) out.push({ name: "left button " + i, box: leftButtonBox(i) });
@@ -142,6 +146,7 @@ export function setupBoxes(): { name: string; box: Box }[] {
   out.push({ name: "start", box: startBox() });
   out.push({ name: "note 0", box: noteBox(0) });
   out.push({ name: "note 1", box: noteBox(1) });
+  out.push({ name: "note 2", box: noteBox(2) });
   return out;
 }
 

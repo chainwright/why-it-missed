@@ -79,7 +79,7 @@ export class RoundPlayer {
     }
   }
 
-  /** Press the "next" button: a real SIK pinch (LeafHandInteractor), or the Lens's own handler when `pinch` is false. */
+  /** Press the "next" button: a pinch by LEAF's simulated hand on the SIK button (LeafHandInteractor; no person's hand), or the Lens's own handler when `pinch` is false. */
   async pressNext(pinch: boolean): Promise<void> {
     const n0 = this.view.nextPresses;
     if (pinch) {
@@ -223,6 +223,12 @@ export class RoundPlayer {
     const clash: string[] = [];
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (!apart(rects[i].r, rects[j].r)) clash.push(rects[i].n + " x " + rects[j].n);
     this.check("card: no cell overlaps another or the button", clash.length === 0, clash.slice(0, 4).join("; "));
+    // session 9: the quieter cells ("Round N" headers, "Misses by cause") are drawn at >= 0.78 of full brightness
+    // (they were 0.62 and read weakly over the wood), and stay quieter than the counts
+    const lumOf = (t: Text): number => { const c = t.textFill.color as vec4; return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b; };
+    const dimCells = [this.card.labels[2], this.card.cols[0][0]].map(lumOf), full = lumOf(this.card.labels[1]);
+    this.check("card: dim cells at 0.78 or brighter, still under the counts", dimCells.every((l) => l >= 0.78 && l < full), `${dimCells.map((l) => l.toFixed(3)).join(" ")} vs ${full.toFixed(3)}`);
+    print(`[${this.tag}] card brightness: "Misses by cause" ${dimCells[0].toFixed(3)}, "Round 1" ${dimCells[1].toFixed(3)}, counts ${full.toFixed(3)}`);
     // cap height: "Made" has no descender, so its bounds' height is the cap height (2.4 cm)
     const made = this.card.labels[1];
     const capCm = made.localAabbMax().y - made.localAabbMin().y;

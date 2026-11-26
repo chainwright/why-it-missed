@@ -71,7 +71,7 @@ export class RevealView {
   /** true while the round card holds the "next" button alone (no Again, no reveal) */
   cardMode = false;
   marks: MarkView[] = [];
-  /** the words on the marks (session 9): "plan 31" under the plan tick, "plan 20" past the target ring */
+  /** the words on the marks (session 9): "you" / "plan 31" under the start row, "walk" beside the bracket, "plan 20" / "you" past the arrows */
   labels: LabelView[] = [];
   /** the result on show (null = none) */
   result: RollResult | null = null;

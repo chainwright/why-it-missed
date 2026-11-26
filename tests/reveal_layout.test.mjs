@@ -66,8 +66,32 @@ check("glow parts", RL.glowParts("MIXED:aim+drift").join() === "aim,walk" && RL.
     labelled++;
     const by = Object.fromEntries(L.map((k) => [k.name, k]));
     const tick = by["Plan Tick Label"], ring = by["Target Ring Label"];
-    check(`${c.id} plan labels exist`, !!tick && !!ring, Object.keys(by).join(","));
-    if (!tick || !ring) continue;
+    const you = by["Start Strip Label"], youAim = by["Aim Dot Label"], walk = by["Walk Bracket Label"];
+    check(`${c.id} five labels, one per mark`, L.length === 5 && !!tick && !!ring && !!you && !!youAim && !!walk && new Set(L.map((k) => k.mark)).size === 5, Object.keys(by).join(","));
+    if (L.length !== 5) continue;
+    // "you" on the bowler's own boards, "walk" beside the bracket's end, never over it, never off the lane
+    check(`${c.id} "you" under the start strip, on the start board`, you.text === "you" && Math.abs(you.x - xOf(c.start, c.hand)) < 1e-6 && you.part === "start", you.text);
+    check(`${c.id} "you" past the aim dot, on the aim board`, youAim.text === "you" && Math.abs(youAim.x - xOf(c.aim, c.hand)) < 1e-6 && youAim.part === "aim", youAim.text);
+    {
+      const xa = xOf(c.start, c.hand), xb = xOf(c.foul, c.hand);
+      const minimal = Math.abs(c.foul - c.start) < 0.5;
+      const lo = minimal ? xb - BW / 2 : Math.min(xa, xb), hi = minimal ? xb + BW / 2 : Math.max(xa, xb);
+      const half = RL.LABEL_WALK_HALF_W_CM;
+      const clear = Math.min(Math.abs(walk.x - half - hi), Math.abs(lo - (walk.x + half)));
+      check(`${c.id} "walk" beside the bracket (its letters clear of the bracket's ends by >= 1 cm)`, walk.text === "walk" && walk.part === "walk" && (walk.x - half >= hi + 1 || walk.x + half <= lo - 1), `${walk.x.toFixed(1)} vs ${lo.toFixed(1)}..${hi.toFixed(1)}`);
+      check(`${c.id} "walk" no further than 3 cm from the bracket's end`, clear <= 3, clear.toFixed(2));
+      check(`${c.id} "walk" on the lane's width`, Math.abs(walk.x) + half <= W / 2 + 1e-6, walk.x.toFixed(1));
+      // on the side the walk went, unless that would leave the lane
+      if (!minimal) {
+        const went = xb > xa ? 1 : -1;
+        const fits = Math.abs((went > 0 ? hi : lo) + went * (RL.BRACKET_LEG_W_CM / 2 + RL.LABEL_WALK_GAP_CM + 2 * half)) <= W / 2;
+        check(`${c.id} "walk" on the side the walk went`, !fits || (went > 0 ? walk.x > hi : walk.x < lo));
+      }
+    }
+    // the two rows under the start marks, and the two rows past the arrows, do not hide each other from the foul line
+    const rowTop = (l) => (-l.z) * 150 / (150 - (l.y + l.capCm * 0.75));
+    check(`${c.id} "plan" row ends before the "you" row; "you" before the start marks`, rowTop(tick) < -you.z && rowTop(you) < 197 - 12, `${rowTop(tick).toFixed(0)} ${rowTop(you).toFixed(0)}`);
+    check(`${c.id} past the arrows: "plan" row ends before the "you" row`, rowTop(ring) < -youAim.z, rowTop(ring).toFixed(0));
     check(`${c.id} tick label: "plan <the plan's start board>" on that board`, tick.text === "plan " + own(r.planStart) && Math.abs(tick.x - xOf(r.planStart, c.hand)) < 1e-6 && tick.mark === "Plan Tick" && tick.part === "start", tick.text);
     check(`${c.id} ring label: "plan <the plan's target>" on that board`, ring.text === "plan " + own(r.planTarget) && Math.abs(ring.x - xOf(r.planTarget, c.hand)) < 1e-6 && ring.mark === "Target Ring" && ring.part === "aim", ring.text);
     check(`${c.id} the tick's number is the next-ball line's start board`, !/start on/.test(r.next) || r.next.includes("start on " + own(r.planStart)), r.next);
@@ -92,7 +116,8 @@ check("glow parts", RL.glowParts("MIXED:aim+drift").join() === "aim,walk" && RL.
       // the floor it hides from an eye at the foul line: from its foot to where the sight line over its top lands
       const shadowEnd = dist * 150 / (150 - top);
       const marksAlong = [[197 - 12, 197 + 12], [229 - 9, 229 + 0.8], [457.2 - 5.6 * BW * 2.6 / 2, 457.2 + 5.6 * BW * 2.6 / 2]]; // start row, bracket with legs, ring
-      check(`${c.id} ${l.name}: hides no mark`, marksAlong.every(([a, b]) => shadowEnd < a || dist > b), `${dist.toFixed(0)}..${shadowEnd.toFixed(0)}`);
+      // ("walk" stands beside its bracket, level with its legs: checked sideways above)
+      if (l.name !== "Walk Bracket Label") check(`${c.id} ${l.name}: hides no mark`, marksAlong.every(([a, b]) => shadowEnd < a || dist > b), `${dist.toFixed(0)}..${shadowEnd.toFixed(0)}`);
     }
   }
   check("labels were checked on every miss", labelled === 538, String(labelled));

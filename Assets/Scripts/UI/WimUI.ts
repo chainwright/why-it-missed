@@ -1,5 +1,5 @@
-// The "UI" root: the leave rack (ten dots + the leave's name), the one-time
-// stand-in label, the board-under-you readout, the head-locked corner tag,
+// The "UI" root: the leave rack (ten dots + the leave's name, and the hint
+// under it while choosing), the board-under-you readout, the head-locked corner tag,
 // and the lock tick (spatial audio at the bowler's feet). Built at runtime in
 // OnStartEvent; driven every frame by WhyItMissedMain. All placement numbers
 // come from UI/UiLayout.ts (plain, node-tested).
@@ -13,7 +13,7 @@
 // depth test; draw order is set by hand (above the lane's ORDER_PINS = 10).
 
 import {
-  LABEL_CAP_CM, LABEL_Y_CM, RACK_DOT_CM, RACK_NAME_CAP_CM, RACK_NAME_Y_CM, READOUT_CAP_CM, TAG_CAP_CM,
+  HINT_CAP_CM, HINT_HALF_W_CM, HINT_TEXT, HINT_Y_CM, RACK_DOT_CM, RACK_NAME_CAP_CM, RACK_NAME_Y_CM, READOUT_CAP_CM, TAG_CAP_CM,
   discMesh, placeRack, rackDotLocal, rackNeedsReplace, readoutPos, ringMesh, tagAnchor, tagText,
 } from "./UiLayout";
 import type { RackPose, UiMesh } from "./UiLayout";
@@ -26,9 +26,6 @@ import { arrowHeadMesh } from "../Reveal/OffViewLayout";
 import type { ArrowPlace } from "../Reveal/OffViewLayout";
 
 // Fixed copy, in code on purpose (not @input defaults).
-export const LABEL_TEXT = "Stand-in lane. On a real lane, two pinches anchor the real boards.";
-/** The label wraps inside the rack's width (cm, half). */
-const LABEL_HALF_W_CM = 11;
 
 // colours (linear RGBA), light on an additive display
 const DOT_LIT_RGBA = [0.95, 0.93, 0.85, 1];
@@ -77,7 +74,8 @@ export class WimUI extends BaseScriptComponent {
   rack: SceneObject | null = null;
   readout: Text | null = null;
   rackName: Text | null = null;
-  label: Text | null = null;
+  /** "Pick your board and arrow. Hold still to lock.": under the rack while choosing (session 9) */
+  hint: Text | null = null;
   tag: Text | null = null;
   tickAudio: AudioComponent | null = null;
   /** play() calls on the tick (one per lock) */
@@ -153,11 +151,11 @@ export class WimUI extends BaseScriptComponent {
     }
     this.rackName = this.makeText(rack, "Leave Name", RACK_NAME_CAP_CM, TEXT_RGBA, ORDER_RACK_TEXT, HorizontalAlignment.Center, VerticalAlignment.Center, 40);
     this.rackName.getSceneObject().getTransform().setLocalPosition(new vec3(0, RACK_NAME_Y_CM, 0));
-    this.label = this.makeText(rack, "Stand-in Label", LABEL_CAP_CM, TEXT_DIM_RGBA, ORDER_RACK_TEXT, HorizontalAlignment.Center, VerticalAlignment.Top, LABEL_HALF_W_CM);
-    this.label.horizontalOverflow = HorizontalOverflow.Wrap;
-    this.label.layoutRect = Rect.create(-LABEL_HALF_W_CM, LABEL_HALF_W_CM, -8, 0);
-    this.label.text = LABEL_TEXT;
-    this.label.getSceneObject().getTransform().setLocalPosition(new vec3(0, LABEL_Y_CM, 0));
+    this.hint = this.makeText(rack, "Choose Hint", HINT_CAP_CM, TEXT_RGBA, ORDER_RACK_TEXT, HorizontalAlignment.Center, VerticalAlignment.Top, HINT_HALF_W_CM);
+    this.hint.layoutRect = Rect.create(-HINT_HALF_W_CM, HINT_HALF_W_CM, -8, 0);
+    this.hint.text = HINT_TEXT;
+    this.hint.getSceneObject().getTransform().setLocalPosition(new vec3(0, HINT_Y_CM, 0));
+    this.hint.getSceneObject().enabled = false;
 
     // the reveal (built once, disabled until a roll ends)
     this.reveal = new RevealView(this.sceneObject, rack, this.baseMaterial, TEXT_SIZE_PER_CAP_CM);
@@ -206,7 +204,7 @@ export class WimUI extends BaseScriptComponent {
     this.chimeAudio = ca;
 
     this.built = true;
-    console.log("[WimUI] built: leave rack (10 dots, name, label), board readout, corner tag, lock tick");
+    console.log("[WimUI] built: leave rack (10 dots, name, hint), board readout, corner tag, lock tick");
   }
 
   /** Light the rack's dots for the pins standing and set the name. */
@@ -231,10 +229,11 @@ export class WimUI extends BaseScriptComponent {
    * One frame. `eye` and `yawDeg` lane-local; `laneOrigin` the Lane root's
    * world position (the root is never rotated); `readoutText` "" = hidden;
    * `rackOn` false hides the leave rack (the round card: no leave is up);
-   * `scripted` true when a script, not a person, moves the head (the tag says so).
+   * `scripted` true when a script, not a person, moves the head (the tag says so);
+   * `choosing` true while nothing is locked yet (the hint under the rack shows).
    */
-  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, showLabel: boolean, laneOrigin: vec3, camT: Transform, rackOn: boolean = true, scripted: boolean = true): void {
-    if (!this.built || !this.rack || !this.readout || !this.label || !this.tag) return;
+  render(eye: V3, yawDeg: number, hand: Hand, readoutText: string, laneOrigin: vec3, camT: Transform, rackOn: boolean = true, scripted: boolean = true, choosing: boolean = false): void {
+    if (!this.built || !this.rack || !this.readout || !this.tag || !this.hint) return;
     const root = this.sceneObject.getTransform();
     root.setWorldRotation(quat.quatIdentity());
     root.setWorldPosition(laneOrigin);
@@ -252,10 +251,10 @@ export class WimUI extends BaseScriptComponent {
       const toEye = new vec3(r.eye.x - r.pos.x, r.eye.y - r.pos.y, r.eye.z - r.pos.z).normalize();
       rt.setLocalRotation(quat.lookAt(toEye, vec3.up()));
     }
-    // the one-time label is dropped while the reveal holds the rack at 0.6 scale (0.6 cm caps do not read)
-    const lo = this.label.getSceneObject();
-    const labelOn = showLabel && !held;
-    if (lo.enabled !== labelOn) lo.enabled = labelOn;
+    // the hint: only while the bowler is choosing (it goes at the lock; never while the reveal holds the rack)
+    const ho = this.hint.getSceneObject();
+    const hintOn = choosing && !held;
+    if (ho.enabled !== hintOn) ho.enabled = hintOn;
 
     // readout
     const ro = this.readout.getSceneObject();

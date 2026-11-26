@@ -7,7 +7,7 @@
 // - each leave is the round's leave, each reveal's label is the case's, each
 //   first roll is counted, the Again roll is not;
 // - the one button reads "Next leave" on leaves 1-5 and "See round" on the
-//   sixth; all presses are real SIK pinches (LeafHandInteractor);
+//   sixth; all presses are pinches by LEAF's simulated hand on the SIK button (LeafHandInteractor);
 // - "See round" opens the card: ROUND_CARD, the reveal gone, the rack hidden,
 //   nothing else drawn, the lane's marks back to full colour;
 // - the card's cells, read from the drawn Text objects, equal the test's OWN
@@ -48,7 +48,7 @@ export class C5RoundCard extends Scenario {
       print(`[C5] planted labels ${labels.join(", ")} -> own counts made ${own.made} start ${own.start} aim ${own.aim} walk ${own.walk} mixed ${own.mixed} unsure ${own.unsure}`);
       p.check("the card is not up before See round", !p.card.isUp() && flow.state.phase === "REVEAL");
 
-      // ---- See round (a real pinch)
+      // ---- See round (a pinch by LEAF's simulated hand)
       await p.pressNext(true);
       await a.frames(3);
       p.checkCardDrawn(1, laneFull, laneMarksLum(h.main.laneRoot));
@@ -63,7 +63,7 @@ export class C5RoundCard extends Scenario {
       const t = flow.tally.counts(1);
       p.check("the Lens's tally = own counts", t.leaves === 6 && t.made === own.made && t.start === own.start && t.aim === own.aim && t.walk === own.walk && t.mixed === own.mixed && t.unsure === own.unsure);
 
-      // ---- Round 2 (a real pinch)
+      // ---- Round 2 (a pinch by LEAF's simulated hand)
       await p.pressNext(true);
       await a.frames(3);
       print(`[C5] after Round 2: phase ${flow.state.phase}, round ${flow.state.round} leave ${flow.state.leaveIndex + 1} rh ${flow.state.rhLeave.join("-")}, card up ${p.card.isUp()}, rack ${(p.ui.rack as SceneObject).isEnabledInHierarchy}, button "${p.view.nextText.text}" shown ${p.view.nextObj.isEnabledInHierarchy}`);

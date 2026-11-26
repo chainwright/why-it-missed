@@ -84,15 +84,19 @@ export function enabledVisuals(root: SceneObject): string[] {
   return out.sort();
 }
 
-/** The allow-list for a frame (session 6: + the ball while it rolls). */
-export function allowList(leave: number[], readout: boolean, label: boolean, ball: boolean = false): string[] {
+/**
+ * The allow-list for a frame (session 6: + the ball while it rolls). Session 9: `hint` = the two-line hint
+ * under the rack, allowed (and required) only while the bowler is choosing; the old one-time stand-in label
+ * is gone from the rack (its line is on the Setup panel).
+ */
+export function allowList(leave: number[], readout: boolean, hint: boolean, ball: boolean = false): string[] {
   const a: string[] = [];
   if (ball) a.push("Lane/Ball");
   for (const p of LANE_PARTS) a.push("Lane/" + p);
   for (const p of leave) a.push("Lane/Pins/Pin " + p);
   for (let p = 1; p <= 10; p++) a.push("UI/Leave Rack/Rack Dot " + p);
   a.push("UI/Leave Rack/Leave Name");
-  if (label) a.push("UI/Leave Rack/Stand-in Label");
+  if (hint) a.push("UI/Leave Rack/Choose Hint");
   if (readout) a.push("UI/Board Readout");
   a.push("UI/Corner Tag");
   return a.sort();
@@ -183,7 +187,7 @@ export class FrameAudit {
     }
     const lb = LaneBuilder.instance as LaneBuilder;
     const ballOn = f.phase === "ROLLING" && lb.ball !== null && lb.ball.enabled;
-    const want = allowList(f.leave, this.readoutExpected(), this.h.main.showStandInLabel, ballOn).join(",");
+    const want = allowList(f.leave, this.readoutExpected(), f.phase === "CHOOSING", ballOn).join(",");
     const got = enabledVisuals(this.laneRoot).concat(enabledVisuals(this.uiRoot)).sort().join(",");
     if (want !== got) this.fail(`frame ${this.h.state.frame}: visuals [${got}] != allow-list [${want}]`);
     if (this.each) this.each();

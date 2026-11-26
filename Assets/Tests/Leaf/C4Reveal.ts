@@ -19,7 +19,7 @@
 // - MADE: only "Made." and the rack's check; no marks;
 // - marks, sentence block corners and both buttons inside the frame from the
 //   foul-line look;
-// - Again and Next leave pinched with real SIK pinches (LeafHandInteractor):
+// - Again and Next leave pinched by LEAF's simulated hand on the SIK buttons (LeafHandInteractor; no person's hand):
 //   Again -> CHOOSING, same leave, marks gone; Next leave (on a dealt leave of
 //   round 1) -> the next leave of the round, marks gone.
 // Session 7 (readability fixes from the day-3 stills), each numeric:
@@ -67,6 +67,8 @@ import { diagnose, sentence, spoken } from "../../Scripts/Spare/SpareCauses";
 import { ROUND_1 } from "../../Scripts/Spare/SpareRound";
 
 const IDS = ["C219", "C224", "C231", "C284", "C287", "C234", "C217", "C603", "C551"];
+// session 9: own copy of the five labels a miss must carry: [object name, text or "plan" (then the board follows)]
+const OWN_LABELS: [string, string][] = [["Start Strip Label", "you"], ["Plan Tick Label", "plan"], ["Walk Bracket Label", "walk"], ["Aim Dot Label", "you"], ["Target Ring Label", "plan"]];
 // own copy of what each case's second line must say (the brief's table: 10 pin stand 31 target 20; 3-9 stand 28
 // target 20; the left-hander's cases use the same numbers from the left gutter), and the plan's two boards
 const OWN_NEXT: { [id: string]: string } = {
@@ -276,7 +278,23 @@ export class C4Reveal extends Scenario {
             check(`${id} ${l.label.name} letters >= 0.6 deg tall`, deg >= 0.6, fmt(deg, 2));
             check(`${id} ${l.label.name} clear of the sentence, the rack and the buttons`, apart(rect, textR) && apart(rect, rackR) && apart(rect, aR) && apart(rect, nR), rs(rect));
           }
-          check(`${id} labels clear of each other`, lr.every((p, i) => lr.every((q, j) => j <= i || apart(p.r, q.r))));
+          check(`${id} labels clear of each other`, lr.every((p, i) => lr.every((q, j) => j <= i || apart(p.r, q.r))), lr.map((q) => q.n.replace(" Label", "") + " " + rs(q.r)).join(" | "));
+          // session 9 (fix 5): every mark is named: "you" on the bowler's own boards, "walk" beside the bracket
+          check(`${id} five labels, one per mark, worded you / plan N / walk / you / plan N`, view.labels.length === 5 && OWN_LABELS.every(([n, t]) => view.labels.some((l) => l.label.name === n && (t === "plan" ? l.text.text.indexOf("plan ") === 0 : l.text.text === t))), view.labels.map((l) => l.label.name + "=" + l.text.text).join(", "));
+          const lxo = (n: string): number => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.obj.getTransform().getLocalPosition().x : NaN; };
+          check(`${id} "you" stands on the start board and on the aim board`, Math.abs(lxo("Start Strip Label") - ownX(r.ownStart, hand)) <= 0.1 * BOARD_CM && Math.abs(lxo("Aim Dot Label") - ownX(r.ownAim, hand)) <= 0.1 * BOARD_CM);
+          // "walk": beside the bracket (its drawn letters clear of both bracket ends), within 6 cm of an end, on the lane
+          const wv = view.labels.filter((l) => l.label.name === "Walk Bracket Label")[0];
+          if (wv) {
+            const wx = wv.obj.getTransform().getLocalPosition().x;
+            const wHalf = (wv.text.localAabbMax().x - wv.text.localAabbMin().x) / 2;
+            const bx = byName["Walk Bracket"].getTransform().getLocalPosition().x;
+            const bHalf = (byName["Walk Bracket"].getComponent("Component.RenderMeshVisual") as RenderMeshVisual).mesh.aabbMax.x * byName["Walk Bracket"].getTransform().getLocalScale().x;
+            const gapR = wx - wHalf - (bx + bHalf), gapL = bx - bHalf - (wx + wHalf);
+            const gap = Math.max(gapR, gapL);
+            print(`[C4] ${id} "walk" at x ${fmt(wx, 2)} cm, letters ${fmt(2 * wHalf, 2)} cm wide; bracket ${fmt(bx - bHalf, 2)}..${fmt(bx + bHalf, 2)} cm; clear by ${fmt(gap, 2)} cm`);
+            check(`${id} "walk" beside the bracket: clear of it by 0.5 to 6 cm, on the lane`, gap >= 0.5 && gap <= 6 && Math.abs(wx) + wHalf <= (41.5 * 2.54) / 2 + 0.5, fmt(gap, 2));
+          }
           const lt = (n: string): string => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.text.text : "(none)"; };
           const lxOf = (n: string): number => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.obj.getTransform().getLocalPosition().x : NaN; };
           check(`${id} the plan tick says "plan ${OWN_PLAN[id][0]}", on its board`, lt("Plan Tick Label") === "plan " + OWN_PLAN[id][0] && Math.abs(lxOf("Plan Tick Label") - ownX(Number(OWN_PLAN[id][0]), hand)) <= 0.1 * BOARD_CM, lt("Plan Tick Label"));
@@ -284,10 +302,10 @@ export class C4Reveal extends Scenario {
         }
         // ---- session 7: readability
         const ll = laneLum();
-        const labelOn = (ui.label as Text).getSceneObject().isEnabledInHierarchy;
+        const labelOn = (ui.hint as Text).getSceneObject().isEnabledInHierarchy;
         const edgeL = rackR[0], edgeR = Math.max(aR[2], nR[2]);
         check(`${id} row margin: rack u0 >= 0.04, buttons u1 <= 0.96`, edgeL >= 0.04 && edgeR <= 0.96, `${fmt(edgeL, 3)} ${fmt(edgeR, 3)}`);
-        check(`${id} one-time label not drawn during the reveal`, !labelOn);
+        check(`${id} the choosing hint is not drawn during the reveal`, !labelOn);
         const srmv = view.stalk.getComponent("Component.RenderMeshVisual") as RenderMeshVisual;
         const stalkH = (srmv.mesh.aabbMax.y - srmv.mesh.aabbMin.y) * view.stalk.getTransform().getLocalScale().y;
         const textH = mx.y - mn.y;
@@ -326,7 +344,7 @@ export class C4Reveal extends Scenario {
         }
       }
 
-      // ---- Again, with a real SIK pinch
+      // ---- Again, pinched by LEAF's simulated hand
       {
         await driveCase(a, "C219");
         const leave0 = flow.state.leave.join("-");
@@ -338,7 +356,7 @@ export class C4Reveal extends Scenario {
         check("Again: lane marks back to full colour", Math.abs(laneLum() - laneFull) < 1e-4, fmt(laneLum(), 3));
         check("Again: CHOOSING, same leave, cleared (marks and their words)", flow.state.phase === "CHOOSING" && flow.state.leave.join("-") === leave0 && view.marks.length === 0 && view.labels.length === 0 && !view.root.enabled && !view.againObj.enabled);
       }
-      // ---- Next leave, on a dealt leave of round 1 (the 6 pin), with a real SIK pinch
+      // ---- Next leave, on a dealt leave of round 1 (the 6 pin), pinched by LEAF's simulated hand
       {
         flow.deal(1, 2);
         const rh0 = flow.state.rhLeave.join("-");
