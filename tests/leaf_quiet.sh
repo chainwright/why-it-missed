@@ -7,6 +7,7 @@ n=${1:-12}
 for i in $(seq 1 60); do
   last=$(grep -a "Lens has been reset" "$L" | tail -1 | cut -c3-10)
   now=$(date +%s); t=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%Y-%m-%d) $last" +%s 2>/dev/null || echo 0)
+  if [ "$t" -gt "$now" ]; then t=$((t - 86400)); fi  # the last reset was before midnight (26 Nov 2026: the loop ran its full 120 s)
   if [ $((now - t)) -ge "$n" ]; then break; fi
   sleep 2
 done

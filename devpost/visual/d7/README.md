@@ -1,5 +1,7 @@
 # Day-7 preview stills (25 Nov 2026, session 8): the visual pass
 
+> **26 Nov 2026: superseded by `../d9/`.** On every still in this folder the corner tag reads "your walk is the keyboard". That is wrong for these frames: a LEAF script set the head pose, as the next paragraph says. The tag now has two wordings and the current stills carry the right one and no LEAF overlay. These files are kept as build history only.
+
 SPECS 27 Interactive preview, 1392 x 1910 px panel captures (JPEG, as the capture tool returns them); the Lens viewport is rows 160–1749 (1590 px for the 36.59° frame height, about 43.5 px per degree). Stills 01–06 were held by the LEAF stills scenario `s10-d7-stills`, still 07 by `s9-round-stills`, both on the final code of this session (the build the final regression ran on). The head is set by the scenario at the stated pose; the reveals are reached by a planted case and the autopilot (start pose 430 cm back, hold 1.2 s, walk 2 s to the case's foul board, stop). The green line at the top ("RUNS: ...") and the darker band behind it (the top 8 % of the viewport) are LEAF's own overlay, not the Lens. `_grey.jpg` files are PIL `convert("L")` copies.
 
 | File | Pose | What it shows |
