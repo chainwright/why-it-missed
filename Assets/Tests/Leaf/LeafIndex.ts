@@ -21,6 +21,8 @@ import { P1CaseSetInLens } from "./P1CaseSetInLens";
 import { C7OffView } from "./C7OffView";
 import { V1VisualAudit } from "./V1VisualAudit";
 import { S10D7Stills } from "./S10D7Stills";
+import { C8GhostLine } from "./C8GhostLine";
+import { S11D10Stills } from "./S11D10Stills";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -46,5 +48,7 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "c7-off-view", typename: C7OffView.getTypeName() },
     { id: "v1-visual-audit", typename: V1VisualAudit.getTypeName() },
     { id: "s10-d7-stills", typename: S10D7Stills.getTypeName() },
+    { id: "c8-ghost-line", typename: C8GhostLine.getTypeName() },
+    { id: "s11-d10-stills", typename: S11D10Stills.getTypeName() },
   ];
 }

@@ -10,7 +10,7 @@
 //
 // The display is additive (black = transparent): dots and text are light,
 // unlit dots are faint outlines. Everything here writes no depth and skips the
-// depth test; draw order is set by hand (above the lane's ORDER_PINS = 10).
+// depth test; draw order is set by hand (above the lane's pins and ball, 12 and 13).
 
 import {
   HINT_CAP_CM, HINT_HALF_W_CM, HINT_TEXT, HINT_Y_CM, RACK_DOT_CM, RACK_NAME_CAP_CM, RACK_NAME_Y_CM, READOUT_CAP_CM, TAG_CAP_CM,
@@ -33,7 +33,7 @@ const DOT_FAINT_RGBA = [0.38, 0.38, 0.36, 1];
 const TEXT_RGBA = [0.92, 0.92, 0.88, 1];
 const TEXT_DIM_RGBA = [0.6, 0.6, 0.58, 1];
 
-// draw order, by hand (lane uses 0..10)
+// draw order, by hand (the lane and the reveal's marks use 0..14)
 const ORDER_READOUT = 20;
 const ORDER_RACK = 21;
 const ORDER_RACK_TEXT = 22;

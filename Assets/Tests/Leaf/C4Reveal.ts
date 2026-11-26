@@ -44,10 +44,11 @@
 //   below word for word with the brief's board numbers; UNSURE is shown in the
 //   new words (no "eyes", no "on plan", no claim about the release); a make
 //   has no second line;
-// - the plan's marks carry their board: "plan 31" under the plan tick and
-//   "plan 20" past the target ring (own numbers), drawn, on the mark's board,
-//   inside the frame, clear of the sentence, the rack, the buttons and of
-//   each other, letters at least 0.6 deg tall from the eye; none for a make.
+// - the plan's marks carry their board: "plan 31" beside the plan tick and
+//   "plan 20" beside the target ring (own numbers; since session 10 a label
+//   stands beside its mark, not on its board), drawn, inside the frame, clear
+//   of the sentence, the rack, the buttons and of each other, letters at
+//   least 0.6 deg tall from the eye; none for a make.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { LeafHandInteractor } from "Leaf.lspkg/Interactors/interactor/LeafTwoHandInteractor";
@@ -281,8 +282,16 @@ export class C4Reveal extends Scenario {
           check(`${id} labels clear of each other`, lr.every((p, i) => lr.every((q, j) => j <= i || apart(p.r, q.r))), lr.map((q) => q.n.replace(" Label", "") + " " + rs(q.r)).join(" | "));
           // session 9 (fix 5): every mark is named: "you" on the bowler's own boards, "walk" beside the bracket
           check(`${id} five labels, one per mark, worded you / plan N / walk / you / plan N`, view.labels.length === 5 && OWN_LABELS.every(([n, t]) => view.labels.some((l) => l.label.name === n && (t === "plan" ? l.text.text.indexOf("plan ") === 0 : l.text.text === t))), view.labels.map((l) => l.label.name + "=" + l.text.text).join(", "));
-          const lxo = (n: string): number => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.obj.getTransform().getLocalPosition().x : NaN; };
-          check(`${id} "you" stands on the start board and on the aim board`, Math.abs(lxo("Start Strip Label") - ownX(r.ownStart, hand)) <= 0.1 * BOARD_CM && Math.abs(lxo("Aim Dot Label") - ownX(r.ownAim, hand)) <= 0.1 * BOARD_CM);
+          // session 10: a label stands BESIDE its mark, level with it, not on its board (c8-ghost-line measures how far);
+          // here: each label within 25 cm of its mark's centre across the lane and on the mark's own stretch of lane
+          for (const l of view.labels) {
+            const mo = byName[l.label.mark];
+            const lp = l.obj.getTransform().getLocalPosition(), mp = mo.getTransform().getLocalPosition();
+            const half = (l.text.localAabbMax().x - l.text.localAabbMin().x) / 2;
+            const mHalf = (mo.getComponent("Component.RenderMeshVisual") as RenderMeshVisual).mesh.aabbMax.x * mo.getTransform().getLocalScale().x;
+            const gapX = Math.abs(lp.x - mp.x) - half - mHalf;
+            check(`${id} ${l.label.name} beside its mark, not on it (clear by 0.3 to 25 cm), within 25 cm of it along the lane`, gapX >= 0.3 && gapX <= 25 && Math.abs(lp.z - mp.z) <= 25, `${fmt(gapX, 2)} cm, ${fmt(Math.abs(lp.z - mp.z), 1)} cm`);
+          }
           // "walk": beside the bracket (its drawn letters clear of both bracket ends), within 6 cm of an end, on the lane
           const wv = view.labels.filter((l) => l.label.name === "Walk Bracket Label")[0];
           if (wv) {
@@ -296,9 +305,8 @@ export class C4Reveal extends Scenario {
             check(`${id} "walk" beside the bracket: clear of it by 0.5 to 6 cm, on the lane`, gap >= 0.5 && gap <= 6 && Math.abs(wx) + wHalf <= (41.5 * 2.54) / 2 + 0.5, fmt(gap, 2));
           }
           const lt = (n: string): string => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.text.text : "(none)"; };
-          const lxOf = (n: string): number => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.obj.getTransform().getLocalPosition().x : NaN; };
-          check(`${id} the plan tick says "plan ${OWN_PLAN[id][0]}", on its board`, lt("Plan Tick Label") === "plan " + OWN_PLAN[id][0] && Math.abs(lxOf("Plan Tick Label") - ownX(Number(OWN_PLAN[id][0]), hand)) <= 0.1 * BOARD_CM, lt("Plan Tick Label"));
-          check(`${id} the target ring says "plan ${OWN_PLAN[id][1]}", on its board`, lt("Target Ring Label") === "plan " + OWN_PLAN[id][1] && Math.abs(lxOf("Target Ring Label") - ownX(Number(OWN_PLAN[id][1]), hand)) <= 0.1 * BOARD_CM, lt("Target Ring Label"));
+          check(`${id} the plan tick's label says "plan ${OWN_PLAN[id][0]}", and the tick is on that board`, lt("Plan Tick Label") === "plan " + OWN_PLAN[id][0] && Math.abs(byName["Plan Tick"].getTransform().getLocalPosition().x - ownX(Number(OWN_PLAN[id][0]), hand)) <= 0.1 * BOARD_CM, lt("Plan Tick Label"));
+          check(`${id} the target ring's label says "plan ${OWN_PLAN[id][1]}", and the ring is on that board`, lt("Target Ring Label") === "plan " + OWN_PLAN[id][1] && Math.abs(byName["Target Ring"].getTransform().getLocalPosition().x - ownX(Number(OWN_PLAN[id][1]), hand)) <= 0.1 * BOARD_CM, lt("Target Ring Label"));
         }
         // ---- session 7: readability
         const ll = laneLum();

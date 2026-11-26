@@ -30,8 +30,9 @@ const BALL_RGBA = [0.62, 0.78, 0.95, 1];
 // draw order, by hand
 // The whole Lens, bottom to top (the one table; LEAF v1-visual-audit reads every drawn object against its own copy):
 //   0 gutters, 1 wood (maple), 2 pine, 3 board lines, 4 foul line, 5 the lane's dots and arrows
-//   6 plan tick, 7 start strip / walk bracket, 8 aim dot, 9 target ring   (the reveal's marks, Reveal/RevealView.ts)
-//   10 pins, 11 ball, 12 the words on the reveal's marks ("plan 31", ...)
+//   6 the plan's path, 7 the ball's path   (the reveal's two lines, session 10: over the lane's own marks, under every mark)
+//   8 plan tick, 9 start strip / walk bracket, 10 aim dot, 11 target ring   (the reveal's marks, Reveal/RevealView.ts)
+//   12 pins, 13 ball, 14 the words on the reveal's marks ("plan 31", ...)
 //   20 board readout, 21 rack dots, 22 rack name / label / sentence stalk, 23 sentence / round card / Setup text
 //   24 made check and the buttons' own visuals, 25 button labels, 30 corner tag, 31 off-view arrow
 export const ORDER_GUTTER = 0;
@@ -40,8 +41,8 @@ export const ORDER_PINE = 2;
 export const ORDER_BOARD_LINES = 3;
 export const ORDER_FOUL = 4;
 export const ORDER_MARKS = 5;
-export const ORDER_PINS = 10;
-export const ORDER_BALL = 11;
+export const ORDER_PINS = 12;
+export const ORDER_BALL = 13;
 
 @component
 export class LaneBuilder extends BaseScriptComponent {

@@ -10,35 +10,36 @@ State on 26 Nov 2026 (Lens code as of commit `b8a245d`). There is no video and n
 
 | Criterion | What to look at | Where |
 |---|---|---|
-| **Design** (a complete, coherent product) | The whole loop in eight stills: Setup → choosing blind → the reveal with its next move → off-view arrow → two causes → a make → the round card → both rounds | `visual/d9/` and its README; `EVIDENCE.md` § Design |
-| **Technical** (how well it is built; CLAD, Lens Studio, the MCP) | 21 node suites and 17 LEAF scenarios, each new check seen failing first; the rule on 776 cases, in node and inside the Lens; six broken rules each caught | `EVIDENCE.md` § Technical; `CASES_RUN.txt`; `LEAF_RUN_2026-11-26.txt` (search "FINAL REGRESSION"); `MUTATION_RUN_2026-11-25.txt`; `BUILD_LOG.md` |
+| **Design** (a complete, coherent product) | The whole loop in stills: Setup → choosing blind → the reveal with its next move → off-view arrow → two causes → a make → the round card → both rounds. The reveal as it is now, with the ball's line and the plan's line from the foul line to the pin in one frame: `visual/d10/` | `visual/d9/` and `visual/d10/` with their READMEs; `EVIDENCE.md` § Design |
+| **Technical** (how well it is built; CLAD, Lens Studio, the MCP) | 21 node suites and 18 LEAF scenarios, each new check seen failing first; the rule on 776 cases, in node and inside the Lens; six broken rules each caught | `EVIDENCE.md` § Technical; `CASES_RUN.txt`; `LEAF_RUN_2026-11-26.txt` (search "session 10 FINAL REGRESSION"); `MUTATION_RUN_2026-11-25.txt`; `BUILD_LOG.md` |
 | **Innovation** (does it differ from what exists) | The answer comes after you commit, not before, and it names which of three things failed. What we found that is close | `EVIDENCE.md` § Innovation; `CLAIMS.md`, last "Not claimed" line |
 | **Presentation** (problem, who, why, end to end) | Not there yet: no video, no page, no named bowler | "Needs a person", below; `EVIDENCE.md` § Presentation |
 | Rules (new work, planned first, disclosures) | Brief committed first, then the reference, then Lens code; what predates the brief; packages and sounds | `EVIDENCE.md` § Stage one and § Disclosures; `BUILD_LOG.md` rows 0 and 1 |
 
-## 1. Look (2 min): the stills in `visual/d9/`
+## 1. Look (2 min): the stills in `visual/d10/` (the reveal now) and `visual/d9/`
 
 | Still | Shows |
 |---|---|
-| `01_setup_start_pose_level.jpg` | Setup in a bowler's words: "Ball lands 6 boards right of my slide foot", "I usually walk straight"; the board numbers marked as not coach-checked |
-| `02_choosing_board31_pitch-28.jpg` | Choosing blind: the lane, the rack "10 pin", "Pick your board and arrow. Hold still to lock." Nothing of the plan |
-| `03_drift_C219_foul_line_pitch-28.jpg` | The reveal: the amber bracket of the walk, the green start and aim, each mark named, the sentence and "Next ball: start on 31 and walk straight." |
-| `05_mixed_drift+start_C284_foul_line_pitch-28.jpg` | Two causes at once |
-| `06_made_C217_foul_line_pitch-28.jpg` | A make: "Made." and a check, nothing picked apart |
-| `08_round_card_round_1_and_2.jpg` | The round card, the same six leaves twice, captioned "Demo round: shots planted by script" |
+| `d10/01_ghost_C219_foul_line_pitch-20.jpg` | **Cause and effect in one frame**, 20° down from the foul line: the 10 pin standing, the plan's line (green) reaching it, the ball's line (amber) passing beside it, the two lines 3 boards apart at the feet and 9.5 at the pin, "Your walk drifted 3 boards right. Next ball: start on 31 and walk straight." |
+| `d10/06_lane_edge_C127_foul_line_pitch-20.jpg` | The ball's line ending at the lane's edge before the pin |
+| `d9/01_setup_start_pose_level.jpg` | Setup in a bowler's words: "Ball lands 6 boards right of my slide foot", "I usually walk straight"; the board numbers marked as not coach-checked |
+| `d9/02_choosing_board31_pitch-28.jpg` | Choosing blind: the lane, the rack "10 pin", "Pick your board and arrow. Hold still to lock." Nothing of the plan |
+| `d10/04_mixed_C284_foul_line_pitch-20.jpg` | Two causes at once |
+| `d10/07_made_C217_foul_line_pitch-20.jpg` | A make: "Made." and a check, nothing picked apart |
+| `d9/08_round_card_round_1_and_2.jpg` | The round card, the same six leaves twice, captioned "Demo round: shots planted by script" |
 
 ## 2. Check (2 min)
 
 - **The plan came first.** `design-brief.md` is in the first commit (`995cd9d`, 17 Nov 2026) with the SPECS template; the Python model it ports is in the second (`e480c3b`); Lens code starts in the third (`6d6c779`). What changed after approval is listed at the end of the brief.
 - **The rule.** `CASES_RUN.txt`: 769 of 769 model cases, 0 of 129 controls blamed, port equal to the reference on 776 of 776. It is a consistency check of the rule inside its own model; the file says so.
-- **Every done criterion has a LEAF test**, and the final run of all of them on this commit is in `LEAF_RUN_2026-11-26.txt` under "FINAL REGRESSION": 17 of 17 PASSED on 26 Nov 2026, 01:21 to 01:52 CST, one scenario at a time (one dispatch of `c1` was cut by a Lens reset and sent again; both blocks are in the file).
+- **Every done criterion has a LEAF test**, and the final run of all of them on this commit is in `LEAF_RUN_2026-11-26.txt` under "session 10 FINAL REGRESSION": 18 of 18 PASSED on 26 Nov 2026, 04:06 to 05:13 CST, one scenario at a time, plus the four stills scenarios (one dispatch of `s10` was cut by a Lens reset and sent again; both blocks are in the file).
 - **What is proven and what is not:** `CLAIMS.md`.
 
 ## 3. Run it (optional)
 
 `bash tests/all.sh` runs the node suites (Node 22.15 or newer, Python 3). On a fresh clone one suite is skipped with a message, because it needs a folder Lens Studio generates.
 
-To see the Lens, open `WhyItMissed.esproj` in Lens Studio 5.23.2 and start the preview (SPECS, Interactive). It opens on Setup. The LEAF panel lists the scenarios; `s10-d7-stills` and `s9-round-stills` hold each view of the stills for about 45 seconds. Driving it by hand with the preview's keyboard and mouse is the intended way to try it, and it is untested: nobody has done it yet.
+To see the Lens, open `WhyItMissed.esproj` in Lens Studio 5.23.2 and start the preview (SPECS, Interactive). It opens on Setup. The LEAF panel lists the scenarios; `s11-d10-stills`, `s10-d7-stills` and `s9-round-stills` hold each view of the stills for 40 to 45 seconds. Driving it by hand with the preview's keyboard and mouse is the intended way to try it, and it is untested: nobody has done it yet.
 
 ## Needs a person
 

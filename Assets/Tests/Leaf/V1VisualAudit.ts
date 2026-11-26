@@ -33,13 +33,15 @@ const ORDER_RULES: { re: RegExp; order: number; overlay: boolean }[] = [
   { re: /^Lane\/BoardLines$/, order: 3, overlay: true },
   { re: /^Lane\/FoulLine$/, order: 4, overlay: true },
   { re: /^Lane\/Marks$/, order: 5, overlay: true },
-  { re: /^UI\/Reveal\/Plan Tick$/, order: 6, overlay: true },
-  { re: /^UI\/Reveal\/(Start Strip|Walk Bracket)$/, order: 7, overlay: true },
-  { re: /^UI\/Reveal\/Aim Dot$/, order: 8, overlay: true },
-  { re: /^UI\/Reveal\/Target Ring$/, order: 9, overlay: true },
-  { re: /^Lane\/Pins\/Pin \d+$/, order: 10, overlay: false },
-  { re: /^Lane\/Ball$/, order: 11, overlay: false },
-  { re: /^UI\/Reveal\/[A-Za-z ]+ Label$/, order: 12, overlay: true }, // session 9: the words on the marks
+  { re: /^UI\/Reveal\/Plan Path (Near|Mid|Far)$/, order: 6, overlay: true }, // session 10: the two lines
+  { re: /^UI\/Reveal\/Ball Path (Near|Mid|Far)$/, order: 7, overlay: true },
+  { re: /^UI\/Reveal\/Plan Tick$/, order: 8, overlay: true },
+  { re: /^UI\/Reveal\/(Start Strip|Walk Bracket)$/, order: 9, overlay: true },
+  { re: /^UI\/Reveal\/Aim Dot$/, order: 10, overlay: true },
+  { re: /^UI\/Reveal\/Target Ring$/, order: 11, overlay: true },
+  { re: /^Lane\/Pins\/Pin \d+$/, order: 12, overlay: false },
+  { re: /^Lane\/Ball$/, order: 13, overlay: false },
+  { re: /^UI\/Reveal\/[A-Za-z ]+ Label$/, order: 14, overlay: true }, // session 9: the words on the marks
   { re: /^UI\/Board Readout$/, order: 20, overlay: true },
   { re: /^UI\/Leave Rack\/Rack Dot \d+$/, order: 21, overlay: true },
   { re: /^UI\/Leave Rack\/(Leave Name|Choose Hint)$/, order: 22, overlay: true },
@@ -230,9 +232,9 @@ export class V1VisualAudit extends Scenario {
       const roll = flow.roll;
       const drift = roll ? Math.abs(roll.foul - roll.start) : NaN;
       size("Start strip width", m1(by["Start Strip"]).w, by["Start Strip"], BOARD_CM, 0.01);
-      size("Start strip length", m1(by["Start Strip"]).len, by["Start Strip"], 18, 0.01);
+      size("Start strip length", m1(by["Start Strip"]).len, by["Start Strip"], 10, 0.01);
       size("Plan tick width", m1(by["Plan Tick"]).w, by["Plan Tick"], 1.7 * BOARD_CM, 0.01);
-      size("Plan tick length", m1(by["Plan Tick"]).len, by["Plan Tick"], 24, 0.01);
+      size("Plan tick length", m1(by["Plan Tick"]).len, by["Plan Tick"], 14, 0.01);
       size(`Walk bracket width (start to foul board + its legs; drift ${fmt(drift, 1)} boards)`, m1(by["Walk Bracket"]).w, by["Walk Bracket"], drift * BOARD_CM + 0.9, 0.02);
       size("Aim dot width", m1(by["Aim Dot"]).w, by["Aim Dot"], 3 * BOARD_CM, 0.01);
       size("Aim dot length", m1(by["Aim Dot"]).len, by["Aim Dot"], 3 * BOARD_CM * 2.6, 0.01);

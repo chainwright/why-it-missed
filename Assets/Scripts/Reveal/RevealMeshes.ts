@@ -41,6 +41,13 @@ export function bracketMesh(w: number): MeshData {
   return m;
 }
 
+/** A piece of a path line: w across (x), `len` long, running from the origin down the lane (-z). */
+export function pathMesh(w: number, len: number): MeshData {
+  const m = empty();
+  addFloorQuad(m, -w / 2, w / 2, -len, 0, 0);
+  return m;
+}
+
 /** Filled oval w (x) by len (z). */
 export function ovalMesh(w: number, len: number, segments: number = 28): MeshData {
   const m: MeshData = { verts: [0, 0, 0, 0, 1, 0, 0.5, 0.5], indices: [] };

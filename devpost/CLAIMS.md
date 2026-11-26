@@ -16,16 +16,18 @@ Two facts frame everything below:
 | The TypeScript port equals the Python reference on every case and leave | same run, "Parity" | 776/776 cases, 44/44 leaves, largest difference 0 |
 | Six deliberately broken rules are each caught, by node and inside the Lens | `node tests/run_mutants.mjs`; `devpost/MUTATION_RUN_2026-11-25.txt` | 6/6 on both sides (25 Nov; node re-run 26 Nov) |
 | The same rule gives the same labels when it runs inside the Lens | LEAF `p1-case-set` | PASSED, 26 Nov: 769/769 model cases, 0 fails; the 7 cases that need a bowler get the label the case set recorded |
-| Nothing of the system is drawn before the roll (criterion 1) | LEAF `c1-leave-and-board`; every frame of c1 to c7 is audited against an allow-list | PASSED, 26 Nov: 46 frames audited, 0 allow-list failures |
-| Standing still 1 s locks start and aim; moving earlier locks nothing (criterion 2) | LEAF `c2-dwell-lock` | PASSED, 26 Nov: 772 frames audited, 0 failures |
-| The ball rolls from the foul board minus the offset through the locked aim; the pins left standing match the reference geometry (criterion 3) | LEAF `c3-release-and-roll` | PASSED, 26 Nov: 8 cases and a walk-through, 3,214 frames audited, 0 failures |
-| After a miss the marks sit on the measured boards, the sentence equals the reference's, and a next-ball line follows it; after a make only "Made." (criterion 4) | LEAF `c4-reveal` | PASSED, 26 Nov: 9 cases, 4,100 frames audited, 0 failures before the reveal |
-| The round card counts makes and causes, round 1 beside round 2, on the same six leaves; a scripted round carries its caption (criterion 5) | LEAF `c5-round-card`, `c5b-round-two` | PASSED, 26 Nov: 2,480 and 4,287 frames audited, 0 failures |
+| Nothing of the system is drawn before the roll (criterion 1) | LEAF `c1-leave-and-board`; every frame of c1 to c8 is audited against an allow-list | PASSED, 26 Nov: 46 frames audited, 0 allow-list failures |
+| Standing still 1 s locks start and aim; moving earlier locks nothing (criterion 2) | LEAF `c2-dwell-lock` | PASSED, 26 Nov: 766 frames audited, 0 failures |
+| The ball rolls from the foul board minus the offset through the locked aim; the pins left standing match the reference geometry (criterion 3) | LEAF `c3-release-and-roll` | PASSED, 26 Nov: 8 cases and a walk-through, 3,201 frames audited, 0 failures |
+| After a miss the marks sit on the measured boards, the sentence equals the reference's, and a next-ball line follows it; after a make only "Made." (criterion 4) | LEAF `c4-reveal` | PASSED, 26 Nov: 9 cases, 4,086 frames audited, 0 failures before the reveal |
+| The round card counts makes and causes, round 1 beside round 2, on the same six leaves; a scripted round carries its caption (criterion 5) | LEAF `c5-round-card`, `c5b-round-two` | PASSED, 26 Nov: 2,482 and 4,293 frames audited, 0 failures |
 | Following the next-ball line makes the spare, in the model: on all 538 misses of the case set and on 20 planted declared-walk misses | `node tests/next_ball.test.mjs` | 4,272 checks, 0 failed |
-| Setup's settings (hand, where the ball lands, the usual walk) reach the roll and the diagnosis | LEAF `c6-setup` | PASSED, 26 Nov: 700 frames audited, 0 failures |
+| Setup's settings (hand, where the ball lands, the usual walk) reach the roll and the diagnosis | LEAF `c6-setup` | PASSED, 26 Nov: 705 frames audited, 0 failures |
 | The corner tag says "scripted walk (test)" while a script moves the head and "your walk is the keyboard" only with the preview's own tracking on | LEAF `c1-leave-and-board` | same run as criterion 1 |
-| The off-view arrow and its one chime come up only for a miss whose marks are outside the view | LEAF `c7-off-view` | PASSED, 26 Nov: 1,098 frames audited, 0 failures |
-| Every visual sits at its place in one draw-order table; sizes measured as drawn | LEAF `v1-visual-audit` | PASSED, 26 Nov: 100 visuals read in the reveal state, 0 at a wrong order, 0 not in the table |
+| The off-view arrow and its one chime come up only for a miss whose marks are outside the view | LEAF `c7-off-view` | PASSED, 26 Nov: 1,078 frames audited, 0 failures |
+| After a miss, two lines on the lane run from the foul line to the back of the pin deck (or to the lane's edge): the ball's path, amber, and the plan's path, green, each the model's own straight line (`Path(foul board − offset, aim)` and `Path(stand − offset, target)`), one board wide. No new physics: the ball's line is the line the roll and the rule already use | LEAF `c8-ghost-line`; `node tests/reveal_layout.test.mjs` (all 538 misses of the case set) | PASSED, 26 Nov: 5 misses and a make, 2,620 frames audited, 0 failures; node 135,026 checks, 0 failed |
+| At a 20° look from the foul line the standing pin, the arrows' marks, the marks at the feet and both lines' far ends are inside one frame; every mark, word, the sentence, the rack and the buttons are inside the frame at 20° and at 28° | LEAF `c8-ghost-line` (five cases, from the camera's own projection); node, same file (538 misses × three eye spots of the release zone × 20°, 24°, 28°, own projection) | same runs |
+| Every visual sits at its place in one draw-order table; sizes measured as drawn | LEAF `v1-visual-audit` | PASSED, 26 Nov: 106 visuals read in the reveal state (the six line pieces among them), 0 at a wrong order, 0 not in the table |
 | A fresh clone passes the node gate | `git clone`, `bash tests/all.sh` | exit 0, 20 suites run, 1 skipped with a message (the type check needs Lens Studio's generated `Support/` folder), 26 Nov |
 
 Each new check was seen to fail once before it was trusted: by running it on the old code, or by breaking the Lens on purpose and restoring it. The raw FAILED blocks are in the LEAF run files; `devpost/BUILD_LOG.md` lists them per session.
@@ -38,6 +40,7 @@ Each new check was seen to fail once before it was trusted: by running it on the
 - **Reading it on glasses.** Sizes are measured in the preview (letters 0.6° to 1.5° tall). Whether they read through SPECS' display at a real foul line is unknown.
 - **The two sounds** (lock tick, off-view chime): played, counted by the tests, heard by nobody. Needs a person.
 - **A real lane.** Anchoring a real lane with two pinches and reporting Made / Missed by hand are described in the brief, not built.
+- **The two lines are the model's, not the ball's.** They are the ball's CENTRE line in a straight-ball model fed the measured foul board, the declared offset and the locked aim. A real ball hooks, and nothing here tracks a real ball. A ball is 8 boards wide and the line is 1: on 3-6, 2-4, 6-10 and 4-7 the plan's line passes 5.2 to 9.6 cm from the pins' centres, grazing a pin or just beside it on screen, though the model's ball touches both.
 - **Learning.** The round cards in the stills show planted shots (3 of 6, then 5 of 6). That is what the card looks like, not evidence that anyone improved. No one has played two rounds.
 
 ## Not claimed
