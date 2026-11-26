@@ -1,17 +1,20 @@
 #!/bin/bash
 # One command for every suite; the commit gate. Exit 0 only if every suite exits 0.
 # Run from anywhere:  bash tests/all.sh
-# Needs: node >= 22.15 (24 used), python3, Lens Studio installed (for ls_tsc_check;
-# it runs the bundled compiler standalone and does not talk to the editor).
+# Needs: node >= 22.15 (24 used) and python3. ls_tsc_check also needs Lens Studio installed and the project's
+# Support/ folder (written by Lens Studio when it opens the project; gitignored). On a clean clone that one
+# suite SKIPS with a message and exits 0; the summary line then says "(1 skipped)", not just "ALL GREEN".
 cd "$(dirname "$0")/.." || exit 2
 
 fail=0
+skipped=0
 run() {
   local name="$1"; shift
   local out
   out="$("$@" 2>&1)"
   local code=$?
   printf '%-22s exit %d  | %s\n' "$name" "$code" "$(printf '%s\n' "$out" | grep -v '^\s*$' | tail -1)"
+  if printf '%s\n' "$out" | grep -q 'SKIPPED'; then skipped=$((skipped + 1)); fi
   if [ "$code" -ne 0 ]; then
     fail=1
     printf '%s\n' "$out" | grep -E '^(FAIL|  [A-Z0-9]+ .*expected|.*SURVIVED|.*error)' | head -20 | sed 's/^/    /'
@@ -40,5 +43,7 @@ run off_view           node tests/off_view.test.mjs
 run ls_tsc_check       node tests/ls_tsc_check.mjs
 run python_reference   bash -c 'cd devpost/spare-reference && python3 -B -m unittest discover -s tests'
 
-if [ "$fail" -eq 0 ]; then echo "ALL GREEN"; else echo "SOMETHING FAILED"; fi
+if [ "$fail" -ne 0 ]; then echo "SOMETHING FAILED"
+elif [ "$skipped" -gt 0 ]; then echo "ALL GREEN ($skipped skipped: see its line above)"
+else echo "ALL GREEN"; fi
 exit "$fail"
