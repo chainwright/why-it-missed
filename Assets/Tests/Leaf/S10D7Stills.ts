@@ -3,7 +3,8 @@
 // a stated pose. Prints "[S10] HOLD <name> ..." when a hold starts,
 // "[S10] PX <name> <spot> u v" for the spots whose pixels the README samples,
 // and "[S10] END <name>" when it ends. Preview only. It checks only that each
-// state was reached.
+// state was reached (and, since session 9, that the choosing view really
+// stays unlocked with its hint up for the whole hold).
 //   1 setup        Setup at the start pose, level look
 //   2 choosing     the 10 pin, start pose on board 31, 28 deg down (rack, lane, splice)
 //   3 drift        C219 reveal from the foul line, 28 deg down
@@ -81,16 +82,21 @@ export class S10D7Stills extends Scenario {
       await a.frames(4);
       if (flow.state.phase === "CHOOSING") reached++;
       lanePx("choosing");
-      // hold just under the dwell: step 2 cm every 0.7 s so nothing locks
+      // hold just under the dwell: step 2 cm every 0.6 s so nothing locks. The first step comes at once (k = 1):
+      // session 9 found this hold had been LOCKING (the head had already stood still through the frames above,
+      // and the first pose of the loop was the same one), so the "choosing" still of day 7 showed a locked Lens.
       print(`[S10] HOLD choosing board 31, 430 cm back, 28 deg down`);
       const t0 = h.state.time;
-      let k = 0;
+      let k = 1;
+      let stayedChoosing = true;
       while (h.state.time - t0 < HOLD_S) {
         await h.go(ownX(31, "R") + (k % 2) * 2, EYE_CM, 430, 0, -28, 0);
-        await a.hold(0.7);
+        await a.hold(0.6);
+        stayedChoosing = stayedChoosing && flow.state.phase === "CHOOSING" && !!ui.hint && ui.hint.getSceneObject().isEnabledInHierarchy;
         k++;
       }
-      print(`[S10] END choosing`);
+      print(`[S10] END choosing (still choosing with the hint up through the whole hold: ${stayedChoosing})`);
+      if (stayedChoosing) reached++;
       // 3 drift, 4 off-view
       await driveCase(a, "C219");
       if (flow.state.phase === "REVEAL") reached++;
@@ -118,7 +124,7 @@ export class S10D7Stills extends Scenario {
       if (flow.state.phase === "REVEAL") reached++;
       lanePx("made");
       await hold("made", `C217 ${flow.roll ? flow.roll.label : "?"}`);
-      expect(reached).toBe(6);
+      expect(reached).toBe(7);
     } finally {
       flow.plantLeave([10], "R");
       h.release();
