@@ -11,13 +11,15 @@
 //   touched = contact(path, pin) for each standing pin (direct contact only,
 //             the gutter rule included); made = every pin touched
 //   label   = diagnose(rhLeave, start, aim, foul) (offset, declared walk)
-//   words   = spoken(sentence(label, hand)) ("1 boards" -> "1 board")
+//   words   = spoken(sentence(label, hand)) ("1 boards" -> "1 board"; UNSURE reworded)
+//   next    = nextBall(label, plan start, plan target, declared walk, hand): the next move, "" for a make
+//   shown   = words, then next on its own line: what the reveal draws
 // The roll timeline (the Lens's ball) is here too, so node can check it.
 
 import { ARROW_Y, HEAD_PIN_Y, LANE_WIDTH, MIRROR, Path, evaluate, pin_xy } from "./SpareGeometry";
 import type { Leave } from "./SpareGeometry";
 import { DEFAULT_OFFSET, recommend } from "./SpareSystem";
-import { diagnose, sentence, spoken } from "./SpareCauses";
+import { diagnose, nextBall, sentence, spoken } from "./SpareCauses";
 import type { Diagnosis } from "./SpareCauses";
 import { rhEquivalent } from "./SpareRound";
 import type { Hand } from "./SpareRound";
@@ -66,6 +68,10 @@ export interface RollResult {
   diagnosis: Diagnosis;
   label: string;
   sentence: string;
+  /** the next move, one line ("Next ball: start on 31."); "" for a make */
+  next: string;
+  /** what the reveal draws: the sentence, then the next-ball line on its own line */
+  shown: string;
   /** the system's start board (stand minus the declared walk) and target: for the reveal only */
   planStart: number;
   planTarget: number;
@@ -123,10 +129,13 @@ export function computeRoll(hand: Hand, leave: Leave, start: number, aim: number
     reported_made: opts.reportedMade === undefined ? null : opts.reportedMade,
   });
   const rec = recommend(rh, offset);
+  const words = spoken(sentence(dg, hand));
+  const next = spoken(nextBall(dg.label, rec.stand - expectedDrift, rec.target, expectedDrift, hand));
   return {
     hand: hand, leave: leave.slice().sort((a, b) => a - b), rhLeave: rh, start: start, aim: aim, foul: foul,
     offset: offset, expectedDrift: expectedDrift, laydown: laydown, made: ev.made, pins: pins, standing: standing,
-    gutterDistCm: g.dist, gutterSide: g.side, diagnosis: dg, label: dg.label, sentence: spoken(sentence(dg, hand)),
+    gutterDistCm: g.dist, gutterSide: g.side, diagnosis: dg, label: dg.label, sentence: words,
+    next: next, shown: next === "" ? words : words + "\n" + next,
     planStart: rec.stand - expectedDrift, planTarget: rec.target,
   };
 }

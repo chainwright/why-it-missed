@@ -39,6 +39,7 @@ const ORDER_RULES: { re: RegExp; order: number; overlay: boolean }[] = [
   { re: /^UI\/Reveal\/Target Ring$/, order: 9, overlay: true },
   { re: /^Lane\/Pins\/Pin \d+$/, order: 10, overlay: false },
   { re: /^Lane\/Ball$/, order: 11, overlay: false },
+  { re: /^UI\/Reveal\/[A-Za-z ]+ Label$/, order: 12, overlay: true }, // session 9: the words on the marks
   { re: /^UI\/Board Readout$/, order: 20, overlay: true },
   { re: /^UI\/Leave Rack\/Rack Dot \d+$/, order: 21, overlay: true },
   { re: /^UI\/Leave Rack\/(Leave Name|Stand-in Label)$/, order: 22, overlay: true },
@@ -238,7 +239,7 @@ export class V1VisualAudit extends Scenario {
       const so = view.sentence.getSceneObject();
       print(`[V1] reveal sentence "${view.sentence.text}" cap ${fmt(view.capCm, 2)} cm, block ${fmt(textWidthCm(view.sentence), 1)} x ${fmt(textHeightCm(view.sentence), 1)} cm, stalk ${fmt(view.stalkCm, 1)} cm`);
       size("Sentence cap height (set)", view.capCm, so);
-      check("sentence cap between 2.6 and 4 cm", view.capCm >= 2.6 - 1e-6 && view.capCm <= 4 + 1e-6, fmt(view.capCm, 2));
+      check("sentence cap between 2.4 and 4 cm", view.capCm >= 2.4 - 1e-6 && view.capCm <= 4 + 1e-6, fmt(view.capCm, 2));
       size("Sentence block width", textWidthCm(view.sentence), so);
       // the drawn bounds run a little past the 33 cm wrap rect (33.75 cm measured on the first run: the last glyphs' overhang);
       // the row keeps 4 cm between the text and the buttons, so up to 1 cm is accepted here and c4 checks the real overlap

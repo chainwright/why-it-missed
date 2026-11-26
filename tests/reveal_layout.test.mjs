@@ -52,6 +52,53 @@ const grey = (c) => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
 check("amber and green differ in brightness by >= 0.15", grey(RL.AMBER_RGBA) - grey(RL.GREEN_RGBA) >= 0.15, `${grey(RL.AMBER_RGBA)} ${grey(RL.GREEN_RGBA)}`);
 check("glow parts", RL.glowParts("MIXED:aim+drift").join() === "aim,walk" && RL.glowParts("UNSURE").length === 0 && RL.glowParts("DRIFT").join() === "walk");
 
+// ---- session 9: words on the marks. On every case: the label stands on its mark's board, says the plan's own
+// board, stands outside the sentence's band and inside the frame (own projection, 28 deg down, from the four eye
+// spots the release zone allows), and hides no mark behind it (its own floor shadow from the eye).
+{
+  const R2Dl = 180 / Math.PI;
+  const own = (b) => { const r = Math.round(b * 2) / 2; return r % 1 === 0 ? String(r) : r.toFixed(1); };
+  let labelled = 0, worstBandGap = 99, worstFrame = 99;
+  for (const c of loadCases()) {
+    const r = SR.computeRoll(c.hand, leaveOf(c.leave), c.start, c.aim, c.foul, { expectedDrift: c.expected_drift, reportedMade: c.reported_made });
+    const L = RL.markLabels(r);
+    if (r.label === "MADE") { check(`${c.id} MADE: no labels`, L.length === 0); continue; }
+    labelled++;
+    const by = Object.fromEntries(L.map((k) => [k.name, k]));
+    const tick = by["Plan Tick Label"], ring = by["Target Ring Label"];
+    check(`${c.id} plan labels exist`, !!tick && !!ring, Object.keys(by).join(","));
+    if (!tick || !ring) continue;
+    check(`${c.id} tick label: "plan <the plan's start board>" on that board`, tick.text === "plan " + own(r.planStart) && Math.abs(tick.x - xOf(r.planStart, c.hand)) < 1e-6 && tick.mark === "Plan Tick" && tick.part === "start", tick.text);
+    check(`${c.id} ring label: "plan <the plan's target>" on that board`, ring.text === "plan " + own(r.planTarget) && Math.abs(ring.x - xOf(r.planTarget, c.hand)) < 1e-6 && ring.mark === "Target Ring" && ring.part === "aim", ring.text);
+    check(`${c.id} the tick's number is the next-ball line's start board`, !/start on/.test(r.next) || r.next.includes("start on " + own(r.planStart)), r.next);
+    check(`${c.id} the ring's number is the next-ball line's aim board`, !/aim at board/.test(r.next) || r.next.includes("aim at board " + own(r.planTarget)), r.next);
+    for (const l of L) {
+      const top = l.y + l.capCm * 0.75, bottom = Math.max(l.y - l.capCm * 0.75, 0), dist = -l.z;
+      // letters at least 0.6 deg tall from the foul line
+      const range = Math.hypot(150 - l.y, dist);
+      check(`${c.id} ${l.name}: cap >= 0.6 deg from the foul line`, Math.atan2(l.capCm, range) * R2Dl >= 0.6, (Math.atan2(l.capCm, range) * R2Dl).toFixed(2));
+      for (const z of [0, 20, 40, -10]) {
+        const band = RL.sentenceBand({ x: 0, y: 150, z });
+        const depTop = Math.atan2(150 - top, z + dist) * R2Dl, depBot = Math.atan2(150 - bottom, z + dist) * R2Dl;
+        // outside the sentence's band: wholly above its top or wholly below its bottom
+        const gap = Math.max(band.top - depBot, depTop - band.bottom);
+        worstBandGap = Math.min(worstBandGap, gap);
+        check(`${c.id} ${l.name} z ${z}: outside the sentence band`, gap > 0.3, gap.toFixed(2));
+        // inside the frame vertically at 28 deg down (the frame spans 28 -+ 18.295 deg of depression)
+        const fr = Math.min(depTop - (28 - 36.59 / 2), (28 + 36.59 / 2) - depBot);
+        worstFrame = Math.min(worstFrame, fr);
+        check(`${c.id} ${l.name} z ${z}: inside the frame top to bottom`, fr > 0.5, fr.toFixed(2));
+      }
+      // the floor it hides from an eye at the foul line: from its foot to where the sight line over its top lands
+      const shadowEnd = dist * 150 / (150 - top);
+      const marksAlong = [[197 - 12, 197 + 12], [229 - 9, 229 + 0.8], [457.2 - 5.6 * BW * 2.6 / 2, 457.2 + 5.6 * BW * 2.6 / 2]]; // start row, bracket with legs, ring
+      check(`${c.id} ${l.name}: hides no mark`, marksAlong.every(([a, b]) => shadowEnd < a || dist > b), `${dist.toFixed(0)}..${shadowEnd.toFixed(0)}`);
+    }
+  }
+  check("labels were checked on every miss", labelled === 538, String(labelled));
+  console.log(`  labels: ${labelled} misses; least clearance from the sentence band ${worstBandGap.toFixed(2)} deg, least room inside the frame ${worstFrame.toFixed(2)} deg`);
+}
+
 // sentence: from eyes at the line and 40 cm behind, heading straight, pitch -28
 const R2D = 180 / Math.PI;
 for (const z of [0, 20, 40, -10]) {

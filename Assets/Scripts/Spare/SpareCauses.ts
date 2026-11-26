@@ -129,9 +129,63 @@ export function sentence(result: Diagnosis, hand: string = "R"): string {
   return s.charAt(0).toUpperCase() + s.substring(1) + ".";
 }
 
-/** What the Lens shows: the port's sentence with one fix of English, "1 boards" -> "1 board".
- * sentence() stays the exact port of causes.py (parity with the Python reference); only the
- * display goes through this. "11 boards" is untouched (word boundary before the 1). */
+/** The port's UNSURE sentence, word for word (causes.py). The Lens does not show it: see spoken(). */
+export const UNSURE_PORT = "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes.";
+/**
+ * UNSURE as the Lens shows it (session 9). The port's words claimed three things the rule cannot know: that
+ * the three parts were "on plan" (UNSURE only means no part was both 1 board off and pushing the ball the way
+ * it missed), that the miss "came from the release" (never measured), and "not your ... eyes" (never measured).
+ */
+export const UNSURE_SHOWN = "No clear cause in your start, aim or walk. This Lens does not measure the release.";
+
+/**
+ * What the Lens shows for a line of the port: "1 boards" -> "1 board", and the UNSURE sentence in the words
+ * above. sentence() stays the exact port of causes.py (parity with the Python reference); only the display
+ * goes through this. "11 boards" is untouched (word boundary before the 1).
+ */
 export function spoken(s: string): string {
+  if (s === UNSURE_PORT) return UNSURE_SHOWN;
   return s.replace(/\b1 boards\b/g, "1 board");
+}
+
+/** A board as the Lens words it: "31", "29.5" (nearest half board). */
+export function boardWords(board: number): string {
+  const r = Math.round(board * 2) / 2;
+  return r % 1 === 0 ? String(r) : r.toFixed(1);
+}
+
+/**
+ * The next move, one line under the sentence (session 9; judge round 2: the sentence named the cause and
+ * stopped). It repeats the plan for the part(s) the rule named, with the plan's own board numbers:
+ *   START -> "Next ball: start on 31."          DRIFT -> "Next ball: start on 31 and walk straight."
+ *   AIM   -> "Next ball: aim at board 20."      MIXED -> both parts' moves
+ *   UNSURE -> the whole plan ("start on 31, aim at board 20")     MADE -> "" (a make is never picked apart)
+ * `planStart` is the system's start board (stand minus the declared walk), `planTarget` its board at the
+ * arrows, `expectedDrift` the declared walk in the bowler's own numbering (0 = straight). The numbers are the
+ * reference's geometry (not yet coach-checked: devpost/CLAIMS.md).
+ */
+export function nextBall(label: string, planStart: number, planTarget: number, expectedDrift: number = 0, hand: string = "R"): string {
+  if (label === "MADE") return "";
+  const start = "start on " + boardWords(planStart);
+  const aim = "aim at board " + boardWords(planTarget);
+  let walk = "walk straight";
+  if (expectedDrift !== 0) {
+    let left = expectedDrift > 0;
+    if (hand === "L") left = !left;
+    walk = "walk your usual " + boardWords(Math.abs(expectedDrift)) + (left ? " left" : " right");
+  }
+  let moves: string[];
+  if (label === "START") moves = [start];
+  else if (label === "DRIFT") moves = [start, walk];
+  else if (label === "AIM") moves = [aim];
+  else if (label.indexOf("MIXED:") === 0) {
+    const ab = label.substring(6).split("+");
+    const has = (p: string): boolean => ab.indexOf(p) >= 0;
+    // a start or a walk fault is fixed from the start board; an aim fault at the arrows; the walk is said last
+    moves = [];
+    if (has("start") || (has("drift") && !has("aim"))) moves.push(start);
+    if (has("aim")) moves.push(aim);
+    if (has("drift")) moves.push(walk);
+  } else return "Next ball: " + start + ", " + aim + "."; // UNSURE: the whole plan again
+  return "Next ball: " + moves.join(" and ") + ".";
 }

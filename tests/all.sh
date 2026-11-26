@@ -32,6 +32,7 @@ run ui_layout          node tests/ui_layout.test.mjs
 run release_detect     node tests/release_detect.test.mjs
 run release_mutants    node tests/run_release_mutants.mjs
 run spare_roll         node tests/spare_roll.test.mjs
+run next_ball          node tests/next_ball.test.mjs
 run reveal_layout      node tests/reveal_layout.test.mjs
 run round_tally        node tests/round_tally.test.mjs
 run setup_layout       node tests/setup_layout.test.mjs

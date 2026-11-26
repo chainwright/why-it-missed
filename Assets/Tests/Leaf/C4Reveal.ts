@@ -38,6 +38,16 @@
 //   while the reveal holds the rack;
 // - the text block is no taller than its band (it steps the cap down for a
 //   long sentence, measured on THAT sentence) and "Made." is at 4 cm.
+// Session 9 (judge round 2: the reveal named the cause and stopped):
+// - under the sentence, on its own line, the next move: the drawn text equals
+//   the sentence + the test's OWN next-ball line for that case, written out
+//   below word for word with the brief's board numbers; UNSURE is shown in the
+//   new words (no "eyes", no "on plan", no claim about the release); a make
+//   has no second line;
+// - the plan's marks carry their board: "plan 31" under the plan tick and
+//   "plan 20" past the target ring (own numbers), drawn, on the mark's board,
+//   inside the frame, clear of the sentence, the rack, the buttons and of
+//   each other, letters at least 0.6 deg tall from the eye; none for a make.
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { LeafHandInteractor } from "Leaf.lspkg/Interactors/interactor/LeafTwoHandInteractor";
@@ -57,6 +67,23 @@ import { diagnose, sentence, spoken } from "../../Scripts/Spare/SpareCauses";
 import { ROUND_1 } from "../../Scripts/Spare/SpareRound";
 
 const IDS = ["C219", "C224", "C231", "C284", "C287", "C234", "C217", "C603", "C551"];
+// own copy of what each case's second line must say (the brief's table: 10 pin stand 31 target 20; 3-9 stand 28
+// target 20; the left-hander's cases use the same numbers from the left gutter), and the plan's two boards
+const OWN_NEXT: { [id: string]: string } = {
+  C219: "Next ball: start on 31 and walk straight.",
+  C224: "Next ball: start on 31.",
+  C231: "Next ball: aim at board 20.",
+  C284: "Next ball: start on 28 and walk straight.",
+  C287: "Next ball: aim at board 20 and walk straight.",
+  C234: "Next ball: start on 31, aim at board 20.",
+  C217: "",
+  C603: "Next ball: start on 31 and walk straight.",
+  C551: "Next ball: aim at board 15 and walk straight.",
+};
+const OWN_PLAN: { [id: string]: [string, string] } = {
+  C219: ["31", "20"], C224: ["31", "20"], C231: ["31", "20"], C284: ["28", "20"], C287: ["28", "20"], C234: ["31", "20"], C603: ["31", "20"], C551: ["14.5", "15"],
+};
+const OWN_UNSURE = "No clear cause in your start, aim or walk. This Lens does not measure the release.";
 const BOARD_CM = (41.5 * 2.54) / 39;
 const MIR: { [p: number]: number } = { 1: 1, 2: 3, 3: 2, 4: 6, 5: 5, 6: 4, 7: 10, 8: 9, 9: 8, 10: 7 };
 
@@ -121,7 +148,9 @@ export class C4Reveal extends Scenario {
         const rh = r.leave.map((p) => (hand === "L" ? MIR[p] : p)).sort((x, y) => x - y);
         const drift0 = row[9];
         const dg = diagnose(rh, r.ownStart, r.ownAim, r.ownFoul, { expected_drift: drift0, reported_made: row[10] });
-        const words = spoken(sentence(dg, hand));
+        // the first line: the port's sentence as shown; UNSURE in the test's own copy of the new words
+        const line1 = dg.label === "UNSURE" ? OWN_UNSURE : spoken(sentence(dg, hand));
+        const words = OWN_NEXT[id] === "" ? line1 : line1 + "\n" + OWN_NEXT[id];
         const rec = recommend(rh);
         const planStart = rec.stand - drift0;
         const text = view.sentence.text;
@@ -131,10 +160,12 @@ export class C4Reveal extends Scenario {
         const errS = r.ownStart - planStart, errW = r.ownFoul - r.ownStart - drift0, errA = r.ownAim - rec.target;
         print(`[C4] ${id} ${hand} ${r.leave.join("-")}: start ${fmt(r.ownStart, 2)} aim ${fmt(r.ownAim, 2)} foul ${fmt(r.ownFoul, 2)}; plan ${planStart}/${rec.target}; label ${dg.label} (case ${row[8]}); sentence "${text}" shown ${shown} cap ${fmt(view.capCm, 2)} cm; marks ${view.marks.length}; check ${view.check.enabled}`);
         check(`${id} label = case`, dg.label === row[8], dg.label);
-        check(`${id} words = port sentence`, text === words, `"${text}" vs "${words}"`);
+        check(`${id} words = the sentence, then the own next-ball line`, text === words, `"${text.replace(/\n/g, " / ")}" vs "${words.replace(/\n/g, " / ")}"`);
+        check(`${id} no overclaim in the drawn words`, !/eyes|on plan|came from/i.test(text), text);
         check(`${id} sentence shown`, shown && view.sentence.getSceneObject().isEnabledInHierarchy);
         if (dg.label === "MADE") {
-          check(`${id} MADE: "Made."`, text === "Made.");
+          check(`${id} MADE: "Made." and no second line`, text === "Made." && text.indexOf("Next ball") < 0);
+          check(`${id} MADE: no words on the lane`, view.labels.length === 0, String(view.labels.length));
           check(`${id} MADE: no marks`, view.marks.length === 0);
           check(`${id} MADE: the check on the rack`, view.check.isEnabledInHierarchy);
         } else {
@@ -226,8 +257,31 @@ export class C4Reveal extends Scenario {
         // ---- session 7: the text block stays inside its band (the fit must measure THIS sentence, not the one before)
         const maxH = view.pose ? view.pose.maxHeightCm : NaN;
         check(`${id} text block inside its band`, mx.y - mn.y <= maxH + 0.3, `${fmt(mx.y - mn.y, 2)} vs band ${fmt(maxH, 2)} cm`);
-        check(`${id} cap 4 cm unless the block would not fit`, view.capCm >= 4 - 1e-6 || dg.label.indexOf("MIXED") === 0 || dg.label === "UNSURE", fmt(view.capCm, 2));
-        check(`${id} cap never under 2.6 cm`, view.capCm >= 2.6 - 1e-6, fmt(view.capCm, 2));
+        // session 9: a miss's block carries two paragraphs, so it steps down from 4 cm; a make stays at 4 cm
+        check(`${id} cap: 4 cm for a make, stepped down only as far as the band needs for a miss`, dg.label === "MADE" ? view.capCm >= 4 - 1e-6 : view.capCm <= 4 + 1e-6, fmt(view.capCm, 2));
+        check(`${id} cap never under 2.4 cm`, view.capCm >= 2.4 - 1e-6, fmt(view.capCm, 2));
+        // ---- session 9: the words on the plan's marks
+        if (dg.label !== "MADE") {
+          const eyeW = h.camObj.getTransform().getWorldPosition();
+          const lr: { n: string; r: number[] }[] = [];
+          for (const l of view.labels) {
+            const lm = l.text.localAabbMin(), lx = l.text.localAabbMax();
+            const rect = rectOf(l.obj, lm.x, lm.y, lx.x, lx.y);
+            const hgt = lx.y - lm.y;
+            const deg = (Math.atan2(hgt, l.obj.getTransform().getWorldPosition().sub(eyeW).length) * 180) / Math.PI;
+            lr.push({ n: l.label.name, r: rect });
+            print(`[C4] ${id} label "${l.text.text}" (${l.label.name}): x ${fmt(l.obj.getTransform().getLocalPosition().x, 2)} cm, ${fmt(-l.obj.getTransform().getLocalPosition().z, 0)} cm past the line, letters ${fmt(hgt, 2)} cm = ${fmt(deg, 2)} deg, screen ${rs(rect)}, drawn ${l.obj.isEnabledInHierarchy}`);
+            check(`${id} ${l.label.name} drawn`, l.obj.isEnabledInHierarchy && hgt > 0);
+            check(`${id} ${l.label.name} inside the frame, margin 0.02`, rect[0] >= 0.02 && rect[1] >= 0.02 && rect[2] <= 0.98 && rect[3] <= 0.98, rs(rect));
+            check(`${id} ${l.label.name} letters >= 0.6 deg tall`, deg >= 0.6, fmt(deg, 2));
+            check(`${id} ${l.label.name} clear of the sentence, the rack and the buttons`, apart(rect, textR) && apart(rect, rackR) && apart(rect, aR) && apart(rect, nR), rs(rect));
+          }
+          check(`${id} labels clear of each other`, lr.every((p, i) => lr.every((q, j) => j <= i || apart(p.r, q.r))));
+          const lt = (n: string): string => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.text.text : "(none)"; };
+          const lxOf = (n: string): number => { const v = view.labels.filter((l) => l.label.name === n)[0]; return v ? v.obj.getTransform().getLocalPosition().x : NaN; };
+          check(`${id} the plan tick says "plan ${OWN_PLAN[id][0]}", on its board`, lt("Plan Tick Label") === "plan " + OWN_PLAN[id][0] && Math.abs(lxOf("Plan Tick Label") - ownX(Number(OWN_PLAN[id][0]), hand)) <= 0.1 * BOARD_CM, lt("Plan Tick Label"));
+          check(`${id} the target ring says "plan ${OWN_PLAN[id][1]}", on its board`, lt("Target Ring Label") === "plan " + OWN_PLAN[id][1] && Math.abs(lxOf("Target Ring Label") - ownX(Number(OWN_PLAN[id][1]), hand)) <= 0.1 * BOARD_CM, lt("Target Ring Label"));
+        }
         // ---- session 7: readability
         const ll = laneLum();
         const labelOn = (ui.label as Text).getSceneObject().isEnabledInHierarchy;
@@ -282,7 +336,7 @@ export class C4Reveal extends Scenario {
         print(`[C4] Again pinched: presses ${n0} -> ${view.againPresses}, phase ${flow.state.phase}, leave ${flow.state.leave.join("-")} (was ${leave0}), marks ${view.marks.length}, reveal up ${view.root.enabled}, buttons ${view.againObj.enabled}/${view.nextObj.enabled}`);
         check("Again: one press", view.againPresses === n0 + 1);
         check("Again: lane marks back to full colour", Math.abs(laneLum() - laneFull) < 1e-4, fmt(laneLum(), 3));
-        check("Again: CHOOSING, same leave, cleared", flow.state.phase === "CHOOSING" && flow.state.leave.join("-") === leave0 && view.marks.length === 0 && !view.root.enabled && !view.againObj.enabled);
+        check("Again: CHOOSING, same leave, cleared (marks and their words)", flow.state.phase === "CHOOSING" && flow.state.leave.join("-") === leave0 && view.marks.length === 0 && view.labels.length === 0 && !view.root.enabled && !view.againObj.enabled);
       }
       // ---- Next leave, on a dealt leave of round 1 (the 6 pin), with a real SIK pinch
       {

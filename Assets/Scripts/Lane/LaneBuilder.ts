@@ -31,7 +31,7 @@ const BALL_RGBA = [0.62, 0.78, 0.95, 1];
 // The whole Lens, bottom to top (the one table; LEAF v1-visual-audit reads every drawn object against its own copy):
 //   0 gutters, 1 wood (maple), 2 pine, 3 board lines, 4 foul line, 5 the lane's dots and arrows
 //   6 plan tick, 7 start strip / walk bracket, 8 aim dot, 9 target ring   (the reveal's marks, Reveal/RevealView.ts)
-//   10 pins, 11 ball
+//   10 pins, 11 ball, 12 the words on the reveal's marks ("plan 31", ...)
 //   20 board readout, 21 rack dots, 22 rack name / label / sentence stalk, 23 sentence / round card / Setup text
 //   24 made check and the buttons' own visuals, 25 button labels, 30 corner tag, 31 off-view arrow
 export const ORDER_GUTTER = 0;

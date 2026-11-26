@@ -173,10 +173,59 @@ export function glowPulse(t: number): number {
   return 0.5 - 0.5 * Math.cos(((t - GLOW_AT_S) / GLOW_PERIOD_S) * 2 * Math.PI);
 }
 
+// ---- words on the marks (session 9; judge round 2: "the reveal marks have no labels", "the plan tick carries no number")
+// Small upright labels that face the eye, standing on the lane beside their mark:
+//   "plan 31"  under the plan tick (the board the system starts this leave on; the next-ball line names the same board)
+//   "plan 20"  past the target ring (the system's board at the arrows)
+// They stand OUTSIDE the sentence's band (below the dots-row marks, past the arrows), so they cover neither a
+// mark nor the sentence, and they bloom with their mark. A make has none.
+/** Cap height of a label at the dots row / at the arrows (cm): about 0.8 deg and 0.7 deg from the foul line. */
+export const LABEL_NEAR_CAP_CM = 3.2;
+export const LABEL_FAR_CAP_CM = 6;
+/** Where the labels stand, cm past the foul line (the start row's marks begin at 185; the ring ends at 477). */
+export const LABEL_PLAN_DIST_CM = 163;
+export const LABEL_RING_DIST_CM = 484;
+/** A label's centre is this many cap heights above the lane (its letters, descenders included, clear the floor). */
+export const LABEL_CENTRE_UP = 0.8;
+
+export interface MarkLabel {
+  name: string;
+  /** the mark it belongs to (Mark.name) */
+  mark: string;
+  part: Part;
+  text: string;
+  /** lane-local centre */
+  x: number;
+  y: number;
+  z: number;
+  capCm: number;
+}
+
+/** A board as a label words it: "31", "29.5". */
+export function labelBoard(board: number): string {
+  const r = Math.round(board * 2) / 2;
+  return r % 1 === 0 ? String(r) : r.toFixed(1);
+}
+
+/** The labels for a miss; [] for a make. */
+export function markLabels(r: RollResult): MarkLabel[] {
+  if (r.label === "MADE") return [];
+  const hand: Hand = r.hand;
+  const lab = (name: string, mark: string, part: Part, text: string, x: number, dist: number, cap: number): MarkLabel => ({
+    name: name, mark: mark, part: part, text: text, x: x, y: cap * LABEL_CENTRE_UP, z: -dist, capCm: cap,
+  });
+  return [
+    lab("Plan Tick Label", "Plan Tick", "start", "plan " + labelBoard(r.planStart), boardToX(r.planStart, hand), LABEL_PLAN_DIST_CM, LABEL_NEAR_CAP_CM),
+    lab("Target Ring Label", "Target Ring", "aim", "plan " + labelBoard(r.planTarget), boardToX(r.planTarget, hand), LABEL_RING_DIST_CM, LABEL_FAR_CAP_CM),
+  ];
+}
+
 // ---- the sentence on its stalk, and the buttons beside it
 export const SENTENCE_AHEAD_CM = 120; // floor distance ahead of the eye
 export const SENTENCE_CAP_CM = 4; // preferred cap height
-export const SENTENCE_MIN_CAP_CM = 2.6; // long two-part sentences step down to fit the band
+// 2.4 cm (was 2.6): since session 9 the block also carries the next-ball line, so a two-cause sentence is seven
+// or eight lines; 2.4 cm is the round card's cap height (1.1 deg at the block's distance)
+export const SENTENCE_MIN_CAP_CM = 2.4; // long blocks step down to fit the band
 // 33 cm (was 40): the row rack | text | buttons is 63 cm wide, and the frame is
 // about 71 cm wide at the block (c4, session 6: the 70 cm row left the rack at
 // u 0.022 and the buttons at u 0.978). c4 now measures u 0.070 .. 0.930 with a 63 cm row.

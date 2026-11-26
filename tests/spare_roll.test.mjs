@@ -36,7 +36,7 @@ for (const c of cases) {
   check(`${c.id} label`, r.label === c.lens_says, `${r.label} vs ${c.lens_says}`);
   check(`${c.id} sentence`, r.sentence === SC.spoken(SC.sentence(r.diagnosis, c.hand)));
   check(`${c.id} no "1 boards"`, !/\b1 boards\b/.test(r.sentence), r.sentence);
-  if (r.sentence !== SC.sentence(r.diagnosis, c.hand)) singular++;
+  if (/\b1 boards\b/.test(SC.sentence(r.diagnosis, c.hand))) singular++;
   const rh = leaveOf(c.rh_equivalent);
   const ownStandRh = rh.filter((p) => !ownTouched(c.foul - 6, c.aim, p));
   const ownStand = ownStandRh.map((p) => (c.hand === "L" ? MIR[p] : p)).sort((a, b) => a - b);

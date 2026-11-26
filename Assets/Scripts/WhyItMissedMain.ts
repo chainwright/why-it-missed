@@ -220,7 +220,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
       }
       if (step.justRevealed && roll && ui.reveal) {
         ui.reveal.start(roll, this.state.camLocal, this.state.yawDeg);
-        console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"`);
+        console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"${roll.next ? ` / "${roll.next}"` : ""}`);
       }
       if (f.phase === "REVEAL" && ui.reveal) ui.reveal.update(this.flow.revealAge(this.state.time));
       // off-view: while a miss's marks are up and the dots row is outside the view, a small arrow at the edge of
