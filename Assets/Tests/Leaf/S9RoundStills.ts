@@ -6,8 +6,10 @@
 // It checks nothing beyond reaching each card.
 // Round 1: 10 pin C219 DRIFT, 7 pin C145 MADE, 6 pin C121 MADE, 4 pin C080
 // START, 3-9 C265 MADE, 2-8 C242 DRIFT -> Made 3 of 6, Start 1, Walk 2.
-// Round 2: 3 pin C049 MADE, 2 pin C025 MADE, 9 pin C204 AIM, 8 pin C169 MADE,
-// 6-10 C352 MADE, 4-7 C361 MADE -> Made 5 of 6, Aim 1.
+// Round 2 (session 9: the same six leaves): 10 pin C217 MADE, 7 pin C145 MADE,
+// 6 pin C121 MADE, 4 pin C073 MADE, 3-9 C265 MADE, 2-8 C252 AIM -> Made 5 of
+// 6, Aim 1. Every shot is planted by case id and walked by this script, and
+// the card says so: "Demo round: shots planted by script".
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { Head, leafBanner } from "./WimProbe";
@@ -15,7 +17,7 @@ import { FrameAudit } from "./WimAudit";
 import { RoundPlayer } from "./WimRound";
 
 const ROUND_1_IDS = ["C219", "C145", "C121", "C080", "C265", "C242"];
-const ROUND_2_IDS = ["C049", "C025", "C204", "C169", "C352", "C361"];
+const ROUND_2_IDS = ["C217", "C145", "C121", "C073", "C265", "C252"];
 /** run_leaf_scenario blocks the caller for about a minute; round 1 takes about 55 s, so every hold starts after it */
 const HOLD_S = 40;
 

@@ -8,7 +8,7 @@
 //
 // Light text on the additive display; no depth test; draw order by hand.
 
-import { CARD_CAP_CM, CARD_COL_W_CM, CARD_LABEL_W_CM, CARD_ROWS, CARD_ROW_CM } from "./RoundCardLayout";
+import { CARD_CAP_CM, CARD_CAPTION_CAP_CM, CARD_CAPTION_RISE_CM, CARD_COL_W_CM, CARD_LABEL_W_CM, CARD_ROWS, CARD_ROW_CM } from "./RoundCardLayout";
 import type { CardPose, CardTable } from "./RoundCardLayout";
 import type { V3 } from "../Lane/LaneLayout";
 
@@ -24,6 +24,8 @@ export class RoundCardView {
   /** label cell per row, and [column][row] value cells */
   readonly labels: Text[] = [];
   readonly cols: Text[][] = [];
+  /** the one line above the table for a scripted round (session 9); not drawn when its text is "" */
+  readonly caption: Text;
   /** what is on show (null = hidden) */
   table: CardTable | null = null;
   pose: CardPose | null = null;
@@ -46,6 +48,7 @@ export class RoundCardView {
       }
       this.cols.push(col);
     }
+    this.caption = this.makeCell("Card caption", 60, false, CARD_CAPTION_CAP_CM);
     this.root.enabled = false;
   }
 
@@ -65,6 +68,14 @@ export class RoundCardView {
         this.setCell(this.cols[c][i], on ? row.cells[c] : "", on ? pose.colX[c] : 0, i);
       }
     }
+    // the caption: one line above the table's top, from the table's left edge
+    const co = this.caption.getSceneObject();
+    const capOn = table.caption !== "";
+    if (capOn) {
+      this.caption.text = table.caption;
+      co.getTransform().setLocalPosition(new vec3(pose.labelX, CARD_CAPTION_RISE_CM, 0));
+    }
+    if (co.enabled !== capOn) co.enabled = capOn;
     this.root.enabled = true;
   }
 
@@ -99,11 +110,11 @@ export class RoundCardView {
     if (o.enabled !== on) o.enabled = on;
   }
 
-  private makeCell(name: string, w: number, dim: boolean): Text {
+  private makeCell(name: string, w: number, dim: boolean, capCm: number = CARD_CAP_CM): Text {
     const o = global.scene.createSceneObject(name);
     o.setParent(this.root);
     const t = o.createComponent("Component.Text") as Text;
-    t.size = CARD_CAP_CM * this.textSizePerCm;
+    t.size = capCm * this.textSizePerCm;
     const c = dim ? DIM_RGBA : TEXT_RGBA;
     t.textFill.color = new vec4(c[0], c[1], c[2], c[3]);
     t.depthTest = false;
@@ -111,7 +122,7 @@ export class RoundCardView {
     t.verticalAlignment = VerticalAlignment.Top;
     t.horizontalOverflow = HorizontalOverflow.Overflow;
     t.verticalOverflow = VerticalOverflow.Overflow;
-    t.layoutRect = Rect.create(0, w, -CARD_CAP_CM * 1.6, 0);
+    t.layoutRect = Rect.create(0, w, -capCm * 1.6, 0);
     t.setRenderOrder(ORDER_CARD);
     o.enabled = false;
     return t;

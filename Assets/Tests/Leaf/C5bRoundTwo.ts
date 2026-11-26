@@ -1,13 +1,15 @@
 // c5b (done criterion 5, second half): round 2 and the two rounds side by
 // side. Preview only. The autopilot plants twelve cases by id: round 1 as in
 // c5 (C219 DRIFT, C146 DRIFT, C128 START, C073 MADE, C272 START, C242 DRIFT),
-// then round 2's own six leaves (3, 2, 9, 8, 6-10, 4-7): C060 AIM, C036 AIM,
-// C204 AIM, C188 MIXED:drift+start, C354 UNSURE, C380 MIXED:drift+start. So
+// then round 2 on the SAME six leaves (session 9: 10, 7, 6, 4, 3-9, 2-8):
+// C234 UNSURE, C156 AIM, C132 AIM, C084 AIM, C284 MIXED:drift+start, C260
+// MIXED:drift+start. Both cards carry the caption "Demo round: shots planted
+// by script". So
 // the two columns differ in every row: round 1 Made 1, Start 2, Aim 0, Walk 3,
 // Two causes 0, No clear cause 0; round 2 Made 0, Start 0, Aim 3, Walk 0, Two
 // causes 2, No clear cause 1. Checked:
 // - round 1's card has one column and the button "Round 2" (pinched);
-// - round 2 deals its own six leaves; the sixth reveal's button reads "See
+// - round 2 deals the same six leaves again; the sixth reveal's button reads "See
 //   round" (pinched);
 // - the card then has TWO columns, "Round 1" beside "Round 2", each equal to
 //   the test's own count of that round's planted labels, read from the drawn
@@ -21,10 +23,10 @@ import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { Head } from "./WimProbe";
 import { FrameAudit } from "./WimAudit";
-import { OWN_ROW_LABELS, RoundPlayer, laneMarksLum, ownColumn, ownCounts } from "./WimRound";
+import { OWN_CAPTION, OWN_ROW_LABELS, RoundPlayer, laneMarksLum, ownColumn, ownCounts } from "./WimRound";
 
 const ROUND_1_IDS = ["C219", "C146", "C128", "C073", "C272", "C242"];
-const ROUND_2_IDS = ["C060", "C036", "C204", "C188", "C354", "C380"];
+const ROUND_2_IDS = ["C234", "C156", "C132", "C084", "C284", "C260"];
 
 @component
 export class C5bRoundTwo extends Scenario {
@@ -44,8 +46,10 @@ export class C5bRoundTwo extends Scenario {
       print(`[C5b] round 1 card: column 1 [${c1.join(" | ")}], column 2 [${p.drawnColumn(1).join(" | ")}], button "${p.view.nextText.text}"`);
       p.check("round 1 card: one column = own counts", flow.state.phase === "ROUND_CARD" && c1.join("|") === ownColumn(1, l1).join("|") && p.drawnColumn(1).every((s) => s === ""));
       p.check("round 1 card: the button reads Round 2", p.view.nextText.text === "Round 2");
+      p.check("round 1 card: the caption is drawn (scripted round)", p.card.caption.getSceneObject().isEnabledInHierarchy && p.card.caption.text === OWN_CAPTION, p.card.caption.text);
       await p.pressNext(true); // Round 2
       await a.frames(3);
+      p.check("Round 2 pressed: the card and its caption are gone", !p.card.isUp() && !p.card.caption.getSceneObject().isEnabledInHierarchy);
 
       const l2 = await p.playRound(2, ROUND_2_IDS, false);
       const o1 = ownCounts(l1), o2 = ownCounts(l2);

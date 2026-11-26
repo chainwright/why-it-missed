@@ -170,6 +170,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
     const o = this.laneT.getWorldPosition(); // lane root: translation only
     const view = this.camT.getWorldRotation().multiplyVec3(new vec3(0, 0, -1));
     this.scripted = !(this.tracking && this.tracking.enabled);
+    this.flow.scripted = this.scripted;
     this.state.hand = this.flow.state.hand; // a plant may have switched hands
     updateState(this.state, { x: c.x - o.x, y: c.y - o.y, z: c.z - o.z }, { x: view.x, y: view.y, z: view.z }, getTime());
     const step = this.flow.update(this.state);
@@ -250,7 +251,7 @@ export class WhyItMissedMain extends BaseScriptComponent {
         ui.card.show(table, placeCard(this.state.camLocal, this.state.yawDeg, rounds.length), this.state.camLocal);
         const bp = ui.card.buttonPlace();
         if (bp) ui.reveal.showNextAlone(bp.pos, bp.rot);
-        console.log(`[WhyItMissedMain] ROUND CARD after round ${f.round}: ` + table.rows.filter((r) => r.label !== "" && r.cells[0] !== "").map((r) => `${r.label} ${r.cells.join(" / ")}`).join("; "));
+        console.log(`[WhyItMissedMain] ROUND CARD after round ${f.round}${table.caption ? ` ("${table.caption}")` : ""}: ` + table.rows.filter((r) => r.label !== "" && r.cells[0] !== "").map((r) => `${r.label} ${r.cells.join(" / ")}`).join("; "));
       }
       if (ui.reveal) ui.reveal.setNextLabel(this.flow.nextLabel());
       if (step.leaveChanged || ui.litPins().join("-") !== key) ui.setLeave(f.leave, f.leaveName);

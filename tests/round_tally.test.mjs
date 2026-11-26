@@ -115,9 +115,10 @@ function play(fl, c) {
   clock += 1;
   return seen;
 }
-const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8], [6, 10], [4, 7]]]; // own copy of the two rounds
+const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[10], [7], [6], [4], [3, 9], [2, 8]]]; // own copy of the two rounds (session 9: the same six twice)
+const DEMO_CAPTION = "Demo round: shots planted by script"; // own copy of the card's caption
 {
-  let drives = 0, badLabel = 0, badFlow = 0, badCard = 0, badNext = 0, badAgain = 0, cards = 0;
+  let drives = 0, badLabel = 0, badFlow = 0, badCard = 0, badNext = 0, badAgain = 0, cards = 0, badCaption = 0;
   const used = new Set();
   for (const hand of ["R", "L"]) {
     const group = {};
@@ -164,6 +165,8 @@ const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8]
         if (fl.state.phase !== "ROUND_CARD") badFlow++;
         const table = C.cardTable(fl.tally, C.cardRounds(fl.state.round));
         if (table.rounds.join() !== (r === 1 ? "1" : "1,2")) badCard++;
+        // every roll here was planted by case id, so the card must say so
+        if (table.caption !== DEMO_CAPTION) badCaption++;
         for (let q = 0; q < r; q++) {
           const own = ownCount(want[q]);
           const cell = (k) => table.rows.filter((row) => row.key === k)[0].cells[q];
@@ -182,6 +185,7 @@ const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8]
   check("flow: round positions, one lock / release / reveal per roll, counted once", badFlow === 0, badFlow);
   check(`flow: ${cards} cards, every cell = own count of the planted labels`, badCard === 0, badCard);
   check("flow: the button reads Next leave x5, See round, then Round 2 / Start over", badNext === 0, badNext);
+  check(`flow: all ${cards} cards of planted rounds carry the caption "${DEMO_CAPTION}"`, badCaption === 0, badCaption);
   check("flow: an Again roll never changes the round's counts", badAgain === 0, badAgain);
   check("flow: every round-leave case without a bowler's report was played", used.size === cases.filter((c) => c.reported_made === null && ROUND_LEAVES.flat().some((l) => key(l) === c.rh_equivalent)).length, used.size);
   console.log(`  flow: ${drives} rolls over ${cards} round cards, ${used.size} distinct cases`);
@@ -202,6 +206,69 @@ const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8]
   fl.tally.record(1, 0, "MADE");
   for (let k = 0; k < 12; k++) fl.nextLeave();
   check("nextLeave x12 without rolls: back to round 1 leave 1, counts cleared", fl.state.round === 1 && fl.state.leaveIndex === 0 && fl.tally.counts(1).leaves === 0);
+}
+
+// ---- B2. the caption (session 9): a round whose shots a script planted or walked says so on its card;
+// a round a person walked does not. "Planted" = a case planted by id, or the head moved by a script.
+{
+  const leaves = ROUND_LEAVES[0];
+  // the plan's own shot for a leave (start = stand, aim = target, foul = stand): own numbers from the brief's table
+  const PLAN = { "10": [31, 20], "7": [14.5, 15], "6": [29.5, 20], "4": [16, 15], "3-9": [28, 20], "2-8": [17.5, 15] };
+  const shot = (fl, i, drift) => {
+    const [stand, target] = PLAN[key(leaves[i])];
+    return play(fl, { hand: "R", start: stand, aim: target, foul: stand + drift, expected_drift: 0 });
+  };
+  const roundOf = (fl, scriptedAt) => {
+    for (let i = 0; i < 6; i++) {
+      fl.scripted = scriptedAt.includes(i);
+      shot(fl, i, i === 0 ? -3 : 0);
+      fl.scripted = false;
+      fl.nextLeave();
+    }
+    fl.update(st(0, 0, 0, clock, "R"));
+    return C.cardTable(fl.tally, C.cardRounds(fl.state.round));
+  };
+  // 1. a person's round: nothing planted, tracking on the whole time -> no caption
+  const fl = new F.WimFlow("R");
+  const t1 = roundOf(fl, []);
+  check("person-driven round: the card is up with its counts", fl.state.phase === "ROUND_CARD" && t1.rows.filter((r) => r.key === "made")[0].cells[0] === "5 of 6" && t1.rows.filter((r) => r.key === "walk")[0].cells[0] === "1", JSON.stringify(t1.rows.map((r) => r.cells)));
+  check("person-driven round: no caption", t1.caption === "", t1.caption);
+  check("person-driven round: no leave is marked scripted", !fl.tally.anyScripted([1]) && !fl.tally.anyScripted([1, 2]));
+  // 2. round 2 with ONE leave walked by a script: the two-round card carries the caption
+  fl.nextLeave();
+  const t2 = roundOf(fl, [3]);
+  check("one scripted leave in round 2: the two-round card carries the caption", fl.state.round === 2 && t2.caption === DEMO_CAPTION && fl.tally.anyScripted([2]) && !fl.tally.anyScripted([1]), t2.caption);
+  check("round 1's card alone would still carry none", C.cardTable(fl.tally, [1]).caption === "");
+  // 3. start over clears it
+  fl.nextLeave();
+  check("Start over clears the scripted marks", !fl.tally.anyScripted([1, 2]) && C.cardTable(fl.tally, [1, 2]).caption === "");
+  // 4. a script holds the head at the lock only (not at the release): still scripted
+  const fl2 = new F.WimFlow("R");
+  const [stand, target] = PLAN["10"];
+  const xs = xOf(stand, "R"), yaw = yawTo(xs, 430, xOf(target, "R"));
+  const t0 = clock;
+  for (let k = 0; k < 400 && fl2.state.phase !== "REVEAL"; k++) {
+    const t = k * 0.04, f = Math.min(Math.max((t - 1.2) / 2, 0), 1);
+    fl2.scripted = fl2.state.phase === "CHOOSING";
+    fl2.update(st(xs, 430 * (1 - f), yaw, t0 + t, "R"));
+    clock = t0 + t;
+  }
+  clock += 1;
+  check("scripted at the lock only: the leave is still marked scripted", fl2.state.phase === "REVEAL" && fl2.state.rollCounted && fl2.tally.anyScripted([1]));
+  // 5. a planted case with the tracking on (scripted false) is still a planted shot
+  const fl3 = new F.WimFlow("R");
+  fl3.plantRoundCase("C219");
+  play(fl3, cases.find((q) => q.id === "C219"));
+  check("a case planted by id marks its leave even with scripted false", fl3.scripted === false && fl3.state.rollCounted && fl3.tally.anyScripted([1]));
+  // 6. the tally itself
+  const t = new T.RoundTally();
+  t.record(1, 0, "MADE");
+  t.record(1, 1, "DRIFT", true);
+  t.record(1, 1, "MADE", false); // an Again roll: not counted, changes nothing
+  check("tally: scripted is kept per leave with its first roll", t.anyScripted([1]) && !t.anyScripted([2]) && t.scripted[0][0] === false && t.scripted[0][1] === true && t.counts(1).walk === 1);
+  t.reset();
+  check("tally: reset clears scripted", !t.anyScripted([1, 2]));
+  check("caption copy", C.CARD_CAPTION_DEMO === DEMO_CAPTION && !/score|point|great|good|nice|well|bravo|perfect|awesome|%|!/i.test(C.CARD_CAPTION_DEMO));
 }
 
 // ---- C. the card
@@ -234,6 +301,9 @@ const ROUND_LEAVES = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8]
         return { u: 0.5 + (rx / d) / (2 * Math.tan(32.28 / 2 / R2D)), v: 0.5 - ((ry * upv.y + rz * upv.z) / d) / (2 * Math.tan(36.59 / 2 / R2D)) };
       };
       const hgt = C.cardHeight();
+      const rise = C.CARD_CAPTION_RISE_CM; // the caption's line sits above the table's top
+      check(`card ${nCols} col, z ${z}: the caption's line is above the table and inside the frame`, rise >= C.CARD_CAPTION_CAP_CM + 0.5 &&
+        [uv(p.top.x - p.totalW / 2, p.top.y + rise, p.top.z), uv(p.top.x + p.totalW / 2, p.top.y + rise, p.top.z)].every((c) => c.v >= 0.04 && c.v <= 0.96), String(rise));
       const corners = [uv(p.top.x - p.totalW / 2, p.top.y, p.top.z), uv(p.top.x + p.totalW / 2, p.top.y, p.top.z),
         uv(p.top.x - p.totalW / 2, p.top.y - hgt, p.top.z), uv(p.top.x + p.totalW / 2, p.top.y - hgt, p.top.z)];
       check(`card ${nCols} col, z ${z}: inside u/v 0.04..0.96`, corners.every((c) => c.u >= 0.04 && c.u <= 0.96 && c.v >= 0.04 && c.v <= 0.96), JSON.stringify(corners));

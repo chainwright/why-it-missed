@@ -47,7 +47,10 @@ for (const [ri, round] of R.ROUNDS.entries()) {
   check(`round ${ri + 1} two tight leaves, one per side`, tight.length === 2 && new Set(tight.map((l) => S.side_of(l))).size === 2, tight.map(key).join(","));
 }
 check("round 1 opens on the 10", key(R.ROUND_1[0]) === "10");
-check("rounds share no leave", R.ROUND_1.every((a) => !R.ROUND_2.some((b) => key(a) === key(b))));
+// session 9 (judge round 2): both rounds deal the SAME six leaves in the same order, so "round 1 -> round 2"
+// compares a leave with itself (the first build dealt six other leaves in round 2)
+check("round 2 deals the same six leaves as round 1, in the same order", R.ROUND_1.map(key).join(" ") === R.ROUND_2.map(key).join(" ") && R.ROUND_1.map(key).join(" ") === "10 7 6 4 3-9 2-8", R.ROUND_2.map(key).join(" "));
+check("the two rounds are separate arrays (a change to one cannot move the other)", R.ROUND_1 !== R.ROUND_2 && R.ROUND_1.every((l, i) => l !== R.ROUND_2[i]));
 
 // ---- mirror and names
 for (const l of R.OFFERED) {

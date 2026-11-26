@@ -14,6 +14,9 @@
 //   No clear cause    0         0
 // Plain counts from Flow/RoundTally.ts. No score, no rating, no praise.
 // One button beside it: "Round 2" after round 1, "Start over" after round 2.
+// Session 9: when any leave on show was planted or walked by a script, one
+// line stands above the table: "Demo round: shots planted by script". A round
+// a person walked carries no caption.
 
 import { CAUSE_KEYS, RoundTally } from "../Flow/RoundTally";
 import type { CauseKey, RoundCounts } from "../Flow/RoundTally";
@@ -25,6 +28,12 @@ export const CARD_ROW_CM = 3.3; // row pitch (top to top)
 export const CARD_LABEL_W_CM = 21; // the label column
 export const CARD_COL_W_CM = 11; // one round's column
 export const CARD_COL_GAP_CM = 2;
+
+/** The caption of a scripted round. Fixed copy, in code on purpose. */
+export const CARD_CAPTION_DEMO = "Demo round: shots planted by script";
+/** The caption's cap height and how far its line's top sits above the table's top (cm, in the card's plane). */
+export const CARD_CAPTION_CAP_CM = 1.8;
+export const CARD_CAPTION_RISE_CM = 3.0;
 
 export type CardRowKey = "header" | "sub" | CauseKey;
 
@@ -70,6 +79,8 @@ export interface CardRow {
 export interface CardTable {
   rounds: number[];
   rows: CardRow[];
+  /** "" for rounds a person walked; CARD_CAPTION_DEMO when any leave on show was scripted */
+  caption: string;
 }
 
 export function cardTable(tally: RoundTally, rounds: number[]): CardTable {
@@ -77,6 +88,7 @@ export function cardTable(tally: RoundTally, rounds: number[]): CardTable {
   return {
     rounds: rounds.slice(),
     rows: CARD_ROWS.map((d) => ({ key: d.key, label: d.label, cells: rounds.map((r, i) => cardCell(d.key, r, counts[i])) })),
+    caption: tally.anyScripted(rounds) ? CARD_CAPTION_DEMO : "",
   };
 }
 

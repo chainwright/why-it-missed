@@ -18,8 +18,10 @@ import { RevealView, NEXT_BUTTON_NAME, AGAIN_BUTTON_NAME } from "../../Scripts/R
 import { RoundCardView } from "../../Scripts/Reveal/RoundCardView";
 import { CASES } from "../../Scripts/Spare/SpareCasesData";
 
-/** Own copy of the two rounds (right-hander's pins), from the session-3 decision. */
-export const OWN_ROUNDS: number[][][] = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[3], [2], [9], [8], [6, 10], [4, 7]]];
+/** Own copy of the two rounds (right-hander's pins). Session 9: round 2 deals the same six leaves as round 1. */
+export const OWN_ROUNDS: number[][][] = [[[10], [7], [6], [4], [3, 9], [2, 8]], [[10], [7], [6], [4], [3, 9], [2, 8]]];
+/** Own copy of the caption a scripted round's card must carry (every LEAF round is scripted: the scenario moves the head). */
+export const OWN_CAPTION = "Demo round: shots planted by script";
 
 export interface OwnCounts { leaves: number; made: number; start: number; aim: number; walk: number; mixed: number; unsure: number }
 
@@ -189,6 +191,21 @@ export class RoundPlayer {
     for (let c = 0; c < this.card.cols.length; c++) for (const t of this.card.cols[c]) add(t);
     const want = 7 + nCols * 7; // 7 row labels (the header row has none) + 7 cells per round (the sub-heading row has none)
     this.check(`card: ${want} cells drawn`, rects.length === want, String(rects.length));
+    // session 9: this round was walked by a script (the scenario sets the head pose, DeviceTracking off) with
+    // shots planted by case id, so the card must say so: one line, word for word, drawn, above the table
+    const cap = this.card.caption;
+    const capOn = cap.getSceneObject().isEnabledInHierarchy;
+    this.check("card: the head is script-driven in this scenario (the Lens's own flag)", h.main.scripted === true);
+    this.check(`card: caption "${OWN_CAPTION}" is drawn`, capOn && cap.text === OWN_CAPTION, capOn ? cap.text : "(not drawn)");
+    if (capOn) {
+      const cr = this.textRect(cap);
+      const tableTop = rects.map((q) => q.r[1]).reduce((x, y) => Math.min(x, y), 9);
+      const capCm = cap.localAabbMax().y - cap.localAabbMin().y;
+      this.check("card: the caption is above the table", cr[3] <= tableTop, `${cr[3].toFixed(3)} vs ${tableTop.toFixed(3)}`);
+      this.check("card: the caption's letters are at least 1.5 cm tall", capCm >= 1.5, capCm.toFixed(2));
+      print(`[${this.tag}] caption "${cap.text}": screen u ${cr[0].toFixed(3)}..${cr[2].toFixed(3)} v ${cr[1].toFixed(3)}..${cr[3].toFixed(3)}, ${capCm.toFixed(2)} cm tall (with descenders); table top v ${tableTop.toFixed(3)}`);
+      rects.push({ n: "caption", r: cr });
+    }
     // the button's rect from its 11 x 10 cm face
     const bt = this.view.nextObj.getTransform().getWorldTransform();
     const o = h.laneOrigin();
@@ -210,8 +227,8 @@ export class RoundPlayer {
     const made = this.card.labels[1];
     const capCm = made.localAabbMax().y - made.localAabbMin().y;
     this.check("card: cap height 2.4 cm (+-0.3)", Math.abs(capCm - 2.4) <= 0.3, capCm.toFixed(2));
-    const widest = rects.filter((q) => q.n !== "button").map((q) => q.r[2] - q.r[0]).reduce((x, y) => Math.max(x, y), 0);
-    print(`[${this.tag}] card drawn: ${rects.length - 1} cells + button, screen box u ${u0.toFixed(3)}..${u1.toFixed(3)} v ${v0.toFixed(3)}..${v1.toFixed(3)}, cap ${capCm.toFixed(2)} cm, widest cell ${widest.toFixed(3)} of the frame, button u ${b[0].toFixed(3)}..${b[2].toFixed(3)}; other visuals ${extra.length}`);
+    const widest = rects.filter((q) => q.n !== "button" && q.n !== "caption").map((q) => q.r[2] - q.r[0]).reduce((x, y) => Math.max(x, y), 0);
+    print(`[${this.tag}] card drawn: ${want} cells + button${capOn ? " + caption" : ""}, screen box u ${u0.toFixed(3)}..${u1.toFixed(3)} v ${v0.toFixed(3)}..${v1.toFixed(3)}, cap ${capCm.toFixed(2)} cm, widest cell ${widest.toFixed(3)} of the frame, button u ${b[0].toFixed(3)}..${b[2].toFixed(3)}; other visuals ${extra.length}`);
   }
 }
 

@@ -17,7 +17,10 @@
 // - every cell and the button inside the frame (margin 0.04), none
 //   overlapping; cap height 2.4 cm; no score or praise words on the card;
 // - the card's button reads "Round 2"; pinched, it deals round 2's first leave
-//   (the 3 pin), the card goes, the rack comes back, round 1's counts stay.
+//   (the 10 pin again: session 9, both rounds deal the same six), the card
+//   goes, the rack comes back, round 1's counts stay;
+// - session 9: the card carries the caption "Demo round: shots planted by
+//   script" above the table (the scenario moves the head and plants the cases).
 import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
 import { expect } from "Leaf.lspkg/Utils/common/Expect";
 import { Head } from "./WimProbe";
@@ -54,7 +57,7 @@ export class C5RoundCard extends Scenario {
       p.check("card: row labels word for word", p.drawnLabels().join("|") === OWN_ROW_LABELS.join("|"), p.drawnLabels().join("|"));
       p.check("card: round 1 column = own count of the planted labels", col.join("|") === want.join("|"), `${col.join("|")} vs ${want.join("|")}`);
       p.check("card: no round 2 column yet", p.drawnColumn(1).every((s) => s === ""));
-      const copy = p.drawnLabels().concat(col).join(" ") + " " + p.view.nextText.text;
+      const copy = p.drawnLabels().concat(col).join(" ") + " " + p.view.nextText.text + " " + p.card.caption.text;
       p.check("card: no score or praise words", !/score|point|great|good|nice|well|bravo|perfect|awesome|%|!/i.test(copy), copy);
       p.check("card: the button reads Round 2", p.view.nextText.text === "Round 2" && p.view.nextObj.isEnabledInHierarchy, p.view.nextText.text);
       const t = flow.tally.counts(1);
@@ -64,7 +67,7 @@ export class C5RoundCard extends Scenario {
       await p.pressNext(true);
       await a.frames(3);
       print(`[C5] after Round 2: phase ${flow.state.phase}, round ${flow.state.round} leave ${flow.state.leaveIndex + 1} rh ${flow.state.rhLeave.join("-")}, card up ${p.card.isUp()}, rack ${(p.ui.rack as SceneObject).isEnabledInHierarchy}, button "${p.view.nextText.text}" shown ${p.view.nextObj.isEnabledInHierarchy}`);
-      p.check("Round 2: round 2's first leave (3 pin), CHOOSING", flow.state.phase === "CHOOSING" && flow.state.round === 2 && flow.state.leaveIndex === 0 && flow.state.rhLeave.join("-") === "3");
+      p.check("Round 2: round 2's first leave (the 10 pin again), CHOOSING", flow.state.phase === "CHOOSING" && flow.state.round === 2 && flow.state.leaveIndex === 0 && flow.state.rhLeave.join("-") === "10", flow.state.rhLeave.join("-"));
       p.check("Round 2: the card is gone, the rack is back, no button", !p.card.isUp() && !p.card.root.enabled && (p.ui.rack as SceneObject).isEnabledInHierarchy && !p.view.nextObj.isEnabledInHierarchy);
       p.check("Round 2: round 1's counts stay, round 2 empty", flow.tally.counts(1).leaves === 6 && flow.tally.counts(2).leaves === 0);
 

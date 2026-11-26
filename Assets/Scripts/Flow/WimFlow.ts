@@ -14,7 +14,9 @@
 // when its reveal starts; an "Again" roll is practice and is not counted. On
 // the sixth leave's reveal the "next" button reads "See round" and opens the
 // round card (ROUND_CARD); from the card it reads "Round 2" after round 1 and
-// "Start over" after round 2 (which clears the counts).
+// "Start over" after round 2 (which clears the counts). Session 9: round 2
+// deals the same six leaves as round 1, and each counted leave keeps whether
+// its shot was scripted (the card's caption).
 //
 // Setup (session 8): the Lens opens on SETUP (WhyItMissedMain calls openSetup()
 // at start): hand, ball offset and declared walk are set there, nothing locks,
@@ -171,6 +173,13 @@ export class WimFlow {
   declaredWalk = 0;
   /** the plant the later autopilot / reveal reads (the plan for a dealt leave, the case for a planted case) */
   planted: Plant;
+  /**
+   * Session 9: is a script, not a person, moving the head this frame? WhyItMissedMain sets it every frame from
+   * the camera's DeviceTracking component (off = scripted). A flow on its own (node tests) claims nothing: false.
+   */
+  scripted = false;
+  /** was the shot on its way scripted at its lock or its release, or planted by case id? Kept with the round's count. */
+  private shotScripted = false;
 
   constructor(hand: Hand = "R") {
     this.lock = new DwellLock(hand);
@@ -362,7 +371,8 @@ export class WimFlow {
         this.state.phase = "REVEAL";
         this.state.revealTime = s.time;
         // the round's count: this leave's first roll only (false for an Again roll or a leave outside the rounds)
-        this.state.rollCounted = this.roll !== null && this.tally.record(this.state.round, this.state.leaveIndex, this.roll.label);
+        this.state.rollCounted = this.roll !== null && this.tally.record(this.state.round, this.state.leaveIndex, this.roll.label,
+          this.shotScripted || this.state.plantedCase !== null);
         justRevealed = true;
       }
     } else if (this.state.phase === "LOCKED") {
@@ -372,6 +382,7 @@ export class WimFlow {
         this.state.foul = r.foul;
         this.state.releaseTime = s.time;
         this.state.rollCount += 1;
+        this.shotScripted = this.shotScripted || this.scripted;
         this.roll = computeRoll(this.state.hand, this.state.leave, this.state.start, this.state.aim, r.foul,
           { offset: this.offset, expectedDrift: this.declaredWalk });
         justReleased = true;
@@ -385,6 +396,7 @@ export class WimFlow {
         this.state.aim = r.aim === undefined ? NaN : r.aim;
         this.state.lockTime = s.time;
         this.state.tickCount += 1;
+        this.shotScripted = this.scripted;
         justLocked = true;
       }
     }
@@ -411,6 +423,7 @@ export class WimFlow {
     this.lock.reset();
     this.release.reset();
     this.roll = null;
+    this.shotScripted = false;
     this.cardDirty = false;
     this.state.rollCounted = false;
     this.state.foul = NaN;

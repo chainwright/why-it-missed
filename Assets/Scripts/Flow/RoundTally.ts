@@ -9,6 +9,11 @@
 //   MIXED:a+b -> mixed (two causes, counted once)          UNSURE -> unsure
 // So for every round: made + start + aim + walk + mixed + unsure = leaves.
 // Plain counts. No score, no rating.
+//
+// Session 9: each counted leave also keeps whether its shot was SCRIPTED (a
+// reference case planted by id, or the head moved by a script and not by a
+// person). The round card says so in a caption when any leave it shows was
+// (judge round 2: a planted "3 of 6 -> 5 of 6" read as a learner's gain).
 
 export const ROUND_LEN = 6;
 
@@ -42,14 +47,21 @@ export interface RoundCounts {
 export class RoundTally {
   /** labels[round - 1][index]: the first roll's label for that leave, null until it is rolled */
   readonly labels: (string | null)[][] = [];
+  /** scripted[round - 1][index]: was that leave's counted roll planted or walked by a script? */
+  readonly scripted: boolean[][] = [];
   readonly len: number;
 
   constructor(rounds: number = 2, len: number = ROUND_LEN) {
     this.len = len;
     for (let r = 0; r < rounds; r++) {
       const row: (string | null)[] = [];
-      for (let i = 0; i < len; i++) row.push(null);
+      const srow: boolean[] = [];
+      for (let i = 0; i < len; i++) {
+        row.push(null);
+        srow.push(false);
+      }
       this.labels.push(row);
+      this.scripted.push(srow);
     }
   }
 
@@ -63,13 +75,25 @@ export class RoundTally {
    * Count the result of a roll. True if it was counted; false if that leave
    * already has a result (an "Again" roll), the position is outside the
    * rounds (a planted leave), or the label is not one the rule produces.
+   * `scripted`: the shot was planted or walked by a script (kept with the leave).
    */
-  record(round: number, index: number, label: string): boolean {
+  record(round: number, index: number, label: string, scripted: boolean = false): boolean {
     const row = this.labels[round - 1];
     if (row === undefined || !(index >= 0 && index < this.len) || Math.floor(index) !== index) return false;
     if (row[index] !== null || causeKey(label) === null) return false;
     row[index] = label;
+    this.scripted[round - 1][index] = scripted;
     return true;
+  }
+
+  /** Was any counted leave of these rounds (1-based) scripted? */
+  anyScripted(rounds: number[]): boolean {
+    for (const r of rounds) {
+      const row = this.scripted[r - 1];
+      if (row === undefined) continue;
+      for (let i = 0; i < row.length; i++) if (row[i] && this.labels[r - 1][i] !== null) return true;
+    }
+    return false;
   }
 
   counts(round: number): RoundCounts {
@@ -94,5 +118,6 @@ export class RoundTally {
 
   reset(): void {
     for (const row of this.labels) for (let i = 0; i < row.length; i++) row[i] = null;
+    for (const row of this.scripted) for (let i = 0; i < row.length; i++) row[i] = false;
   }
 }

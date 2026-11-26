@@ -23,20 +23,23 @@ export const OFFERED: Leave[] = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [1
   [2, 8], [3, 9], [3, 6], [2, 4], [6, 10], [4, 7]];
 
 // Two fixed rounds of six (right-hander's numbering; a left-hander gets the
-// mirrors). Why these:
-// - Round 1 opens on the 10 pin (the brief's moment) and pairs each corner
-//   with its mirror so both sides of the lane come up: 10 and 7 (the two
-//   tightest singles: planned-line margin 3.6 / 3.9 boards), 6 and 4 (the
+// mirrors). Both rounds deal the SAME six leaves in the same order.
+// - The six: the round opens on the 10 pin (the brief's moment) and pairs each
+//   corner with its mirror so both sides of the lane come up: 10 and 7 (the
+//   two tightest singles: planned-line margin 3.6 / 3.9 boards), 6 and 4 (the
 //   next column in), and two easy doubles, 3-9 and 2-8 (margins 5.5 / 5.8).
-// - Round 2 has the same shape with none of the same leaves: 3 and 2, 9 and
-//   8 (margins 5.5 to 6.2) and the two corner doubles 6-10 and 4-7
-//   (margins 3.5 / 3.4). So each round has two tight leaves, one per side,
-//   and four easier ones, and "round 1 -> round 2" compares like with like.
-// - Left out on purpose: 1 and 5 (the same line as each other, the easiest:
-//   stand 26, target 20) and 3-6 / 2-4 (kept for later rounds).
+//   So a round has two tight leaves, one per side, and four easier ones.
+// - Why the same six twice (session 9, 26 Nov 2026): the first build dealt six
+//   OTHER leaves in round 2 (3, 2, 9, 8, 6-10, 4-7). Judge round 2 pointed out
+//   that the round card then compares two different sets of leaves, so
+//   "3 of 6 -> 5 of 6" says nothing about the bowler. With the same six, round
+//   2's column answers "the same leaves again: what changed?".
+// - Not in the rounds: 1 and 5 (the same line as each other, the easiest:
+//   stand 26, target 20), 3, 2, 9, 8, and the doubles 3-6, 2-4, 6-10, 4-7.
+//   They stay offered leaves (OFFERED, the plant API) and are in the case set.
 // Margins are from CHECKER_TABLE.md (offset 6).
 export const ROUND_1: Leave[] = [[10], [7], [6], [4], [3, 9], [2, 8]];
-export const ROUND_2: Leave[] = [[3], [2], [9], [8], [6, 10], [4, 7]];
+export const ROUND_2: Leave[] = ROUND_1.map((l) => l.slice());
 export const ROUNDS: Leave[][] = [ROUND_1, ROUND_2];
 
 /** The pins standing for this hand (left-hander: the mirror). */
