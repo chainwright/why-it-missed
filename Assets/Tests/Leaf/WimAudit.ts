@@ -49,6 +49,12 @@ export function ownAim(h: Head, hand: HandK): number {
 }
 
 export const LANE_PARTS = ["Gutters", "Wood", "Pine", "BoardLines", "FoulLine", "Marks"];
+// Session 11: the stand-in centre around the lane (scenery under Lane/Centre). The test's own list of its
+// twenty parts, by name: a part that is not here, or one that is missing, fails every audited frame.
+export const CENTRE_PARTS = [
+  "Maple", "Foul", "Pine", "Gutter", "Pins", "Grey top", "Grey front", "Grey side", "Ball A", "Ball B",
+  "Mask top", "Mask front", "Mask side", "Trim side", "Trim front", "Pit", "Carpet", "Settee top", "Settee front", "Settee side",
+];
 
 function pathOf(o: SceneObject, root: SceneObject): string {
   const names: string[] = [];
@@ -93,6 +99,7 @@ export function allowList(leave: number[], readout: boolean, hint: boolean, ball
   const a: string[] = [];
   if (ball) a.push("Lane/Ball");
   for (const p of LANE_PARTS) a.push("Lane/" + p);
+  for (const p of CENTRE_PARTS) a.push("Lane/Centre/" + p);
   for (const p of leave) a.push("Lane/Pins/Pin " + p);
   for (let p = 1; p <= 10; p++) a.push("UI/Leave Rack/Rack Dot " + p);
   a.push("UI/Leave Rack/Leave Name");

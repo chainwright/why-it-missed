@@ -15,7 +15,7 @@ You choose the board you stand on and the arrow you aim at with nothing drawn. Y
 | What is proven and what is not | `devpost/CLAIMS.md` |
 | The plan the build followed | `devpost/design-brief.md` |
 | How it was built, session by session | `devpost/BUILD_LOG.md` |
-| Stills of the current build | `devpost/visual/d10/` (the reveal) and `devpost/visual/d9/` (Setup, choosing, round cards) |
+| Stills of the current build | `devpost/visual/d11/` (the lane in its stand-in centre: choosing, the reveal, the off-view arrow), `devpost/visual/d10/` (more reveal cases, before the centre) and `devpost/visual/d9/` (Setup, round cards) |
 | The Python model the Lens ports | `devpost/spare-reference/` |
 
 ## Layout

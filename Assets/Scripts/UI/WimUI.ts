@@ -103,7 +103,7 @@ export class WimUI extends BaseScriptComponent {
   /** play() calls on the chime (at most one per reveal) and its own on-finish callbacks */
   chimePlays = 0;
   chimeFinished = 0;
-  /** where the last chime played, lane-local cm (the dots row) */
+  /** where the last chime played, lane-local cm (the thing the arrow first pointed to: the pin or the named mark) */
   chimeAt: V3 = { x: NaN, y: NaN, z: NaN };
   private chimeObj: SceneObject | null = null;
 
@@ -191,7 +191,7 @@ export class WimUI extends BaseScriptComponent {
     armv.mainMaterial = this.litMat;
     armv.setRenderOrder(ORDER_OFF_ARROW);
     this.offArrow.enabled = false;
-    // its chime: spatial, played from the dots row it points back to
+    // its chime: spatial, played from what the arrow points back to
     this.chimeObj = this.child(this.sceneObject, "Reveal Chime");
     const ca = this.chimeObj.createComponent("Component.AudioComponent") as AudioComponent;
     ca.audioTrack = CHIME_TRACK;
@@ -297,7 +297,7 @@ export class WimUI extends BaseScriptComponent {
     if (this.offArrow.enabled !== want) this.offArrow.enabled = want;
   }
 
-  /** Play the reveal's chime once, from lane-local `at` (the dots row the arrow points back to). */
+  /** Play the reveal's chime once, from lane-local `at` (what the arrow points back to). */
   playChime(at: V3): void {
     if (!this.chimeAudio || !this.chimeObj) return;
     this.chimeObj.getTransform().setLocalPosition(new vec3(at.x, at.y, at.z));

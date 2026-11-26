@@ -82,7 +82,9 @@ export class S10D7Stills extends Scenario {
       await a.frames(4);
       if (flow.state.phase === "CHOOSING") reached++;
       lanePx("choosing");
-      // hold just under the dwell: step 2 cm every 0.6 s so nothing locks. The first step comes at once (k = 1):
+      // hold just under the dwell: step 2 cm every 0.3 s so nothing locks (0.6 s until session 11: on 26 Nov 2026
+      // 10:21 one 0.6 s step of the last second ran past 1.0 s on a long frame and the Lens locked 0.1 s before
+      // the hold ended; the scenario FAILED 6 of 7). The first step comes at once (k = 1):
       // session 9 found this hold had been LOCKING (the head had already stood still through the frames above,
       // and the first pose of the loop was the same one), so the "choosing" still of day 7 showed a locked Lens.
       print(`[S10] HOLD choosing board 31, 430 cm back, 28 deg down`);
@@ -91,7 +93,7 @@ export class S10D7Stills extends Scenario {
       let stayedChoosing = true;
       while (h.state.time - t0 < HOLD_S) {
         await h.go(ownX(31, "R") + (k % 2) * 2, EYE_CM, 430, 0, -28, 0);
-        await a.hold(0.6);
+        await a.hold(0.3);
         stayedChoosing = stayedChoosing && flow.state.phase === "CHOOSING" && !!ui.hint && ui.hint.getSceneObject().isEnabledInHierarchy;
         k++;
       }

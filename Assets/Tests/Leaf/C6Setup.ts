@@ -43,7 +43,7 @@ import { diagnose, sentence, spoken } from "../../Scripts/Spare/SpareCauses";
 // own copy of the panel's words and button names
 const OWN_NOTE_1 = "Hold the target, move your feet about 2 boards per pin.";
 const OWN_NOTE_2 = "Board numbers are our geometry, not yet coach-checked. Move your target instead and it will read as an aim miss.";
-const OWN_NOTE_3 = "Stand-in lane. On a real lane, two pinches would pin it to the real boards.";
+const OWN_NOTE_3 = "Stand-in lane and centre. On a real lane, two pinches would pin it to the boards.";
 // own copy of the three sentences (line breaks read as spaces)
 const ownHand = (right: boolean): string => (right ? "Right-handed" : "Left-handed");
 const ownBall = (n: number, right: boolean): string => `Ball lands ${n} boards ${right ? "right" : "left"} of my slide foot`;
@@ -215,11 +215,36 @@ export class C6Setup extends Scenario {
       flow.setWalkLeft(2);
       await a.frames(2);
       check("set for the roll: right-handed, 7 boards, 2 left", values() === [ownHand(true), ownBall(7, true), ownWalk(2, "left")].join(" | ") && flow.declaredWalk === 2, values());
+      // Session 11: read what Start leads to on the FIRST Lens update after it, not after the pinch has ended.
+      // LEAF's pinch goes on for about a second after the button fires, and the head stands still through it,
+      // so the dwell lock (1.0 s still) can lock the 10 pin before the pinch is over: the check used to read
+      // the phase three frames after the pinch, 0.1 to 0.2 s before that lock, and on 26 Nov 2026 09:54 it
+      // read it 0.1 s after (FAILED, "phase LOCKED"). That a pinch on Start while standing still locks the
+      // first leave a second later is the Lens's behaviour (no grace after a press); it is reported here.
+      const first = { seen: false, phase: "", round: 0, leaf: -1, leave: "", deck: "", panel: true, rack: false, readout: false, t: 0 };
+      const watch = this.createEvent("UpdateEvent");
+      watch.bind(() => {
+        if (first.seen || flow.state.phase === "SETUP") return;
+        first.seen = true;
+        first.phase = flow.state.phase;
+        first.round = flow.state.round;
+        first.leaf = flow.state.leaveIndex;
+        first.leave = flow.state.leave.join("-");
+        first.t = h.state.time;
+      });
       await press(B_START);
       await a.frames(3);
-      print(`[C6] after Start: phase ${flow.state.phase}, round ${flow.state.round} leave ${flow.state.leaveIndex + 1} (${flow.state.leaveName}), panel ${s.root.isEnabledInHierarchy}, rack ${(ui.rack as SceneObject).isEnabledInHierarchy}, readout "${flow.state.readout}"`);
-      check("Start: CHOOSING, round 1 leave 1 (10 pin), now on the deck", flow.state.phase === "CHOOSING" && flow.state.round === 1 && flow.state.leaveIndex === 0 && flow.state.leave.join("-") === "10" && deckPins().join("-") === "10", deckPins().join("-"));
-      check("Start: the panel is gone, the rack and the readout are back", !s.root.isEnabledInHierarchy && (ui.rack as SceneObject).isEnabledInHierarchy && (ui.readout as Text).getSceneObject().isEnabledInHierarchy);
+      watch.enabled = false;
+      // what is drawn follows the phase one Lens update later: read it on the frames the audit saw (every one of
+      // them is allow-listed: a choosing frame must show the rack, its hint and the readout, and no panel)
+      first.deck = deckPins().join("-");
+      first.panel = s.root.isEnabledInHierarchy;
+      first.rack = (ui.rack as SceneObject).isEnabledInHierarchy;
+      const lockedAfter = flow.state.phase === "LOCKED" ? flow.state.lockTime - first.t : NaN;
+      print(`[C6] after Start: first phase ${first.phase}, round ${first.round} leave ${first.leaf + 1} (${first.leave}); when the pinch had ended: phase ${flow.state.phase}${isNaN(lockedAfter) ? "" : ` (the still head locked ${fmt(lockedAfter, 2)} s after Start)`}, panel ${first.panel}, rack ${first.rack}, deck ${first.deck}, readout "${flow.state.readout}"`);
+      check("Start: CHOOSING, round 1 leave 1 (10 pin), now on the deck", first.seen && first.phase === "CHOOSING" && first.round === 1 && first.leaf === 0 && first.leave === "10" && first.deck === "10", `${first.phase} ${first.deck}`);
+      check("Start: nothing locks sooner than the 1.0 s dwell", isNaN(lockedAfter) || lockedAfter >= 1.0 - 1e-6, fmt(lockedAfter, 3));
+      check("Start: the panel is gone, the rack is back; the readout is back while choosing", !first.panel && first.rack && (flow.state.phase !== "CHOOSING" || (ui.readout as Text).getSceneObject().isEnabledInHierarchy));
       check("Start: the settings are kept", flow.offset === 7 && flow.declaredWalk === 2);
 
       // ---- the settings reach the roll

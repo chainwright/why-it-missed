@@ -23,6 +23,8 @@ import { V1VisualAudit } from "./V1VisualAudit";
 import { S10D7Stills } from "./S10D7Stills";
 import { C8GhostLine } from "./C8GhostLine";
 import { S11D10Stills } from "./S11D10Stills";
+import { S12D11Stills } from "./S12D11Stills";
+import { S13CentreFrameTime } from "./S13CentreFrameTime";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -50,5 +52,7 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "s10-d7-stills", typename: S10D7Stills.getTypeName() },
     { id: "c8-ghost-line", typename: C8GhostLine.getTypeName() },
     { id: "s11-d10-stills", typename: S11D10Stills.getTypeName() },
+    { id: "s12-d11-stills", typename: S12D11Stills.getTypeName() },
+    { id: "s13-centre-frame-time", typename: S13CentreFrameTime.getTypeName() },
   ];
 }

@@ -26,6 +26,7 @@ run run_mutants        node tests/run_mutants.mjs
 run pymath             node tests/pymath.test.mjs
 run lane_layout        node tests/lane_layout.test.mjs
 run lane_meshes        node tests/lane_meshes.test.mjs
+run centre_meshes      node tests/centre_meshes.test.mjs
 run lane_state         node tests/lane_state.test.mjs
 run spare_round        node tests/spare_round.test.mjs
 run dwell_lock         node tests/dwell_lock.test.mjs

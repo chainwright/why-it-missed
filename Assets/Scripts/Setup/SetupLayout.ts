@@ -68,7 +68,8 @@ export const SETUP_NOTE_1 = "Hold the target, move your feet about 2 boards per 
 export const SETUP_NOTE_2 = "Board numbers are our geometry, not yet coach-checked.\nMove your target instead and it will read as an aim miss.";
 // the stand-in disclosure, once, before round 1 (until session 9 a one-time label under the leave rack; the
 // brief's line said "two pinches anchor the real boards", which no cold reader understood)
-export const SETUP_NOTE_3 = "Stand-in lane. On a real lane, two pinches would pin it to the real boards.";
+// session 11: "and centre" (the furnished stand-in around the lane); "the real boards" became "the boards" to keep the line inside the panel
+export const SETUP_NOTE_3 = "Stand-in lane and centre. On a real lane, two pinches would pin it to the boards.";
 export const SETUP_START_LABEL = "Start";
 export const SETUP_SWITCH_LABEL = "Switch";
 export const SETUP_MINUS_LABEL = "-";

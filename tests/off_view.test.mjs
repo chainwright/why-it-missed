@@ -92,6 +92,63 @@ check("target: the dots row, mid-way between the start and foul boards", Math.ab
 const tl = O.revealTarget(Roll.computeRoll("L", [7], 31, 20, 28));
 check("left-hander: mirrored x", Math.abs(tl.x + t.x) < 1e-9);
 
+// ---- session 11: what the arrow points to. Two things can be outside the view: the mark the sentence names
+// (at the lane's dots for a start or a walk, at the arrows for an aim) and the standing pin, where the two lines
+// end. The arrow is up while the named mark is outside the view; it points to the pin if the pin is outside too
+// (the whole reveal is off-view: the pin and the lines first), else to the named mark.
+const pinX = (xin) => W / 2 - xin * 2.54; // own: inches from the right edge
+const ROW = 10.39 * 2.54, HEAD = 60 * 12 * 2.54;
+const tp = O.pinTarget(drift);
+check("pin target: the 10 pin, mid-height", Math.abs(tp.x - pinX(41.5 / 2 - 18)) < 0.01 && Math.abs(tp.z + (HEAD + 3 * ROW)) < 0.05 && Math.abs(tp.y - 19.05) < 1e-9, JSON.stringify(tp));
+const two = Roll.computeRoll("R", [3, 9], 30, 20, 32);
+const tp2 = O.pinTarget(two);
+check("pin target of a double: mid-way between its standing pins", two.standing.length === 2 && Math.abs(tp2.x - pinX(41.5 / 2 - 6)) < 0.01 && Math.abs(tp2.z + (HEAD + 2 * ROW)) < 0.05, JSON.stringify(tp2));
+check("left-hander's 7 pin: on the left", O.pinTarget(Roll.computeRoll("L", [7], 31, 20, 28)).x < -40);
+const aimMiss = Roll.computeRoll("R", [10], 31, 22, 31);
+const mk = O.markTarget(drift), mka = O.markTarget(aimMiss), mk2 = O.markTarget(two);
+check("named mark of a walk miss: the dots row, as before", drift.label === "DRIFT" && mk.where === "dots" && mk.p.x === t.x && mk.p.z === t.z);
+check("named mark of an aim miss: the dot at the arrows", aimMiss.label === "AIM" && mka.where === "arrows" && Math.abs(mka.p.x - xOf(22)) < 1e-9 && Math.abs(mka.p.z + 457.2) < 1e-9 && mka.p.y === 0, JSON.stringify(mka));
+check("two causes (walk first): the dots row", two.label.indexOf("MIXED:") === 0 && mk2.where === "dots");
+const unsure = Roll.computeRoll("R", [10], 31, 20, 31, { offset: 9 });
+if (unsure.label === "UNSURE") check("no clear cause: the dots row", O.markTarget(unsure).where === "dots");
+const eyeF = { x: xOf(28), y: 150, z: 0 };
+const pick = (prev, yaw, pitch, r) => O.offViewPick(prev, toCam(eyeF, yaw, pitch, O.markTarget(r).p), toCam(eyeF, yaw, pitch, O.pinTarget(r)));
+const none = O.offNone();
+check("20 down: mark and pin in view, no arrow", pick(none, 0, -20, drift).what === "");
+check("28 down: the named mark is in view, no arrow (the pin is above the frame; the lines lead there)", pick(none, 0, -28, drift).what === "" && pick(none, 0, -28, drift).pinOut === true);
+check("45 down at the feet: no arrow", pick(none, 0, -45, drift).what === "");
+check("level look: the pin is in view, the arrow points to the named mark", pick(none, 0, 0, drift).what === "mark");
+check("40 right: everything is outside, the arrow points to the pin", pick(none, 40, -28, drift).what === "pin");
+check("40 left, behind: the pin", pick(none, -40, -28, drift).what === "pin" && pick(none, 180, -28, drift).what === "pin");
+check("aim miss, 10 up: the pin in view, the arrow points to the arrows", pick(none, 0, 10, aimMiss).what === "mark");
+// the sweep: for every pose, own rule
+let sweep = 0;
+for (const r of [drift, aimMiss, two]) {
+  for (let yaw = -180; yaw <= 180; yaw += 15) for (let pitch = -60; pitch <= 20; pitch += 4) {
+    const cm = toCam(eyeF, yaw, pitch, O.markTarget(r).p), cp = toCam(eyeF, yaw, pitch, O.pinTarget(r));
+    const ownIn = (c) => c.z < 0 && Math.abs(Math.atan2(c.x, -c.z) / D2R) <= 90 && Math.abs(c.x / -c.z) <= Math.tan(FH / 2 * D2R) && Math.abs(c.y / -c.z) <= Math.tan(FV / 2 * D2R);
+    const want = ownIn(cm) ? "" : ownIn(cp) ? "mark" : "pin";
+    const got = O.offViewPick(none, cm, cp);
+    sweep++;
+    check(`sweep yaw ${yaw} pitch ${pitch}: ${want || "none"}`, got.what === want && got.on === (want !== ""), got.what);
+  }
+}
+check("sweep ran", sweep === 3 * 25 * 21);
+// hysteresis on each of the two: turning back from 40 right, the arrow leaves the pin only once the pin is 2 deg inside
+{
+  const ep = toCam(eyeF, 0, 0, O.pinTarget(drift)); // own: the pin's bearing from the eye
+  const bearing = Math.atan2(O.pinTarget(drift).x - eyeF.x, -O.pinTarget(drift).z) / D2R;
+  let st = pick(none, 40, 0, drift);
+  check("level, 40 right: the pin", st.what === "pin" && ep.z < 0);
+  st = pick(st, bearing + FH / 2 - 1, 0, drift); // the pin 1 deg inside the left edge
+  check("pin 1 deg inside the edge: still the pin", st.what === "pin");
+  st = pick(st, bearing + FH / 2 - 3, 0, drift);
+  check("pin 3 deg inside: now the named mark (level look: the dots row is below the frame)", st.what === "mark");
+  st = pick(st, 0, -28, drift);
+  check("back on the reveal: no arrow", st.what === "" && st.on === false);
+}
+check("NaN pose: no arrow", O.offViewPick(none, { x: NaN, y: 0, z: -1 }, { x: 0, y: 0, z: -1 }).on === false);
+
 // ---- the mesh
 const m = O.arrowHeadMesh();
 check("mesh: 4 vertices, 2 triangles, 4.5 x 4.5 cm, tip at +x", m.verts.length === 32 && m.indices.length === 6 && m.verts[0] === 2.25 && m.verts[8] === -2.25 && m.verts[9] === 2.25);

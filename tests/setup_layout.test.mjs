@@ -32,7 +32,7 @@ check("rows 1.5 cm apart", Math.abs(L.rowY(0) - L.rowY(1) - 8.5) < 1e-9);
 // own arithmetic of the panel's width and height
 check("panel 57 cm wide: button, sentence cell 26 cm, button, Start", Math.abs(L.SETUP_W_CM - (7 + 1 + 26 + 1 + 7 + 4 + 11)) < 1e-9, String(L.SETUP_W_CM));
 check("panel 37.9 cm high (three notes)", Math.abs(L.SETUP_H_CM - (3 * 7 + 2 * 1.5 + 2 + 3.7 + 5 + 0.8 + 2.4)) < 1e-9, String(L.SETUP_H_CM));
-check("note 3: the stand-in line, once, before round 1", L.SETUP_NOTE_3 === "Stand-in lane. On a real lane, two pinches would pin it to the real boards." && L.SETUP_NOTE_3.length * 0.85 * (L.SETUP_NOTE3_CAP_CM / 2.0) <= 57, L.SETUP_NOTE_3);
+check("note 3: the stand-in line, once, before round 1", L.SETUP_NOTE_3 === "Stand-in lane and centre. On a real lane, two pinches would pin it to the boards." && L.SETUP_NOTE_3.length * 0.85 * (L.SETUP_NOTE3_CAP_CM / 2.0) <= 57, L.SETUP_NOTE_3);
 // the frame at 120 cm: 32.28 deg wide -> 69.5 cm; margin 0.04 each side leaves 63.9 cm
 const frameW = 2 * 120 * Math.tan(16.14 * D2R);
 check("panel narrower than the frame less its margins", L.SETUP_W_CM <= frameW * 0.92, `${L.SETUP_W_CM} vs ${(frameW * 0.92).toFixed(1)}`);

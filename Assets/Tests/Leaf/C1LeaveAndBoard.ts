@@ -152,13 +152,13 @@ export class C1LeaveAndBoard extends Scenario {
       // the tag must NOT say "your walk is the keyboard"; with tracking handed back to the preview it must.
       check("the camera has a DeviceTracking component", h.hasTracking());
       const tagScripted = tag.text.replace("\n", " ");
-      check("tag text while the scenario drives the head: scripted walk (test)", tagScripted === "Lens Studio preview · stand-in lane · scripted walk (test)", tagScripted);
+      check("tag text while the scenario drives the head: scripted walk (test)", tagScripted === "Lens Studio preview · stand-in lane and centre · scripted walk (test)", tagScripted);
       const flagScripted = main.scripted;
       h.tracked(true);
       await a.frames(3);
       check("the Lens's own flag follows the tracking component", flagScripted === true && main.scripted === false, `${flagScripted} -> ${main.scripted}`);
       const tagPerson = tag.text.replace("\n", " ");
-      check("tag text with the preview's tracking on: your walk is the keyboard", tagPerson === "Lens Studio preview · stand-in lane · your walk is the keyboard", tagPerson);
+      check("tag text with the preview's tracking on: your walk is the keyboard", tagPerson === "Lens Studio preview · stand-in lane and centre · your walk is the keyboard", tagPerson);
       h.tracked(false);
       await h.go(ownX(31, "R") + 5, EYE_CM, 415, 9, -28, 0);
       await a.frames(3);

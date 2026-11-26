@@ -10,13 +10,15 @@ State on 26 Nov 2026 (Lens code as of commit `b8a245d`). There is no video and n
 
 | Criterion | What to look at | Where |
 |---|---|---|
-| **Design** (a complete, coherent product) | The whole loop in stills: Setup → choosing blind → the reveal with its next move → off-view arrow → two causes → a make → the round card → both rounds. The reveal as it is now, with the ball's line and the plan's line from the foul line to the pin in one frame: `visual/d10/` | `visual/d9/` and `visual/d10/` with their READMEs; `EVIDENCE.md` § Design |
+| **Design** (a complete, coherent product) | The whole loop in stills: Setup → choosing blind → the reveal with its next move → off-view arrow → two causes → a make → the round card → both rounds. The reveal as it is now, with the ball's line and the plan's line from the foul line to the pin in one frame, in a stand-in bowling centre: `visual/d11/` | `visual/d11/`, `visual/d10/` and `visual/d9/` with their READMEs; `EVIDENCE.md` § Design |
 | **Technical** (how well it is built; CLAD, Lens Studio, the MCP) | 21 node suites and 18 LEAF scenarios, each new check seen failing first; the rule on 776 cases, in node and inside the Lens; six broken rules each caught | `EVIDENCE.md` § Technical; `CASES_RUN.txt`; `LEAF_RUN_2026-11-26.txt` (search "session 10 FINAL REGRESSION"); `MUTATION_RUN_2026-11-25.txt`; `BUILD_LOG.md` |
 | **Innovation** (does it differ from what exists) | The answer comes after you commit, not before, and it names which of three things failed. What we found that is close | `EVIDENCE.md` § Innovation; `CLAIMS.md`, last "Not claimed" line |
 | **Presentation** (problem, who, why, end to end) | Not there yet: no video, no page, no named bowler | "Needs a person", below; `EVIDENCE.md` § Presentation |
 | Rules (new work, planned first, disclosures) | Brief committed first, then the reference, then Lens code; what predates the brief; packages and sounds | `EVIDENCE.md` § Stage one and § Disclosures; `BUILD_LOG.md` rows 0 and 1 |
 
-## 1. Look (2 min): the stills in `visual/d10/` (the reveal now) and `visual/d9/`
+## 1. Look (2 min): the stills in `visual/d11/` (the current build, in its stand-in centre), `visual/d10/` and `visual/d9/`
+
+Session 11 (26 Nov 2026) put a stand-in centre round the lane and retook the reveal. Start with `d11/03_ghost_C219_foul_line_pitch-20.jpg` (the moment, in the centre), `d11/02_choosing_board31_pitch-20.jpg` (before the shot) and `d11/01_centre_from_behind_the_settee.jpg` (the place). The `d10` and `d9` stills in the table below were taken before the centre existed: the Lens in them is the same except for the room behind it, the tag's words ("stand-in lane", now "stand-in lane and centre") and what the off-view arrow points to.
 
 | Still | Shows |
 |---|---|
@@ -39,7 +41,7 @@ State on 26 Nov 2026 (Lens code as of commit `b8a245d`). There is no video and n
 
 `bash tests/all.sh` runs the node suites (Node 22.15 or newer, Python 3). On a fresh clone one suite is skipped with a message, because it needs a folder Lens Studio generates.
 
-To see the Lens, open `WhyItMissed.esproj` in Lens Studio 5.23.2 and start the preview (SPECS, Interactive). It opens on Setup. The LEAF panel lists the scenarios; `s11-d10-stills`, `s10-d7-stills` and `s9-round-stills` hold each view of the stills for 40 to 45 seconds. Driving it by hand with the preview's keyboard and mouse is the intended way to try it, and it is untested: nobody has done it yet.
+To see the Lens, open `WhyItMissed.esproj` in Lens Studio 5.23.2 and start the preview (SPECS, Interactive). It opens on Setup. The LEAF panel lists the scenarios; `s12-d11-stills`, `s11-d10-stills`, `s10-d7-stills` and `s9-round-stills` hold each view of the stills for 40 to 45 seconds. Driving it by hand with the preview's keyboard and mouse is the intended way to try it, and it is untested: nobody has done it yet.
 
 ## Needs a person
 

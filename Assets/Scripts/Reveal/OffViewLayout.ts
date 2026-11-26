@@ -1,7 +1,9 @@
-// The off-view arrow: when the reveal's marks are outside the view, a small
-// arrow at the edge of the view points back to the dots row (and one soft
-// chime plays, once per reveal). Plain module, no Lens API; node tests it
-// (tests/off_view.test.mjs).
+// The off-view arrow: when the mark the reveal's sentence names is outside
+// the view, a small arrow at the edge of the view points back to the reveal
+// (and one soft chime plays, once per reveal): to the standing pin and the
+// two lines if they are outside too, else to the named mark (session 11; see
+// markTarget / pinTarget / offViewPick below). Plain module, no Lens API;
+// node tests it (tests/off_view.test.mjs).
 //
 // Everything is in CAMERA space (cm): +x right, +y up, the camera looks down
 // -z. The frame is the measured preview frame (UI/UiLayout.ts: 32.28 deg wide,
@@ -10,11 +12,12 @@
 // the view's centre toward the target, and points along that line.
 //
 // It never shows before the roll (nothing of the system is drawn then), never
-// for a make (no marks to look back at), and hides as soon as the dots row is
-// back in view.
+// for a make (no marks to look back at), and hides as soon as the named mark
+// is back in view.
 
 import { FOV_H_DEG, FOV_V_DEG } from "../UI/UiLayout";
-import { LANE_DOTS_DIST_CM, boardToX } from "../Lane/LaneLayout";
+import { ARROWS_DIST_CM, LANE_DOTS_DIST_CM, PIN_HEIGHT_CM, boardToX, pinPos } from "../Lane/LaneLayout";
+import { glowParts } from "./RevealLayout";
 import type { V3 } from "../Lane/LaneLayout";
 import type { RollResult } from "../Spare/SpareRoll";
 
@@ -88,9 +91,64 @@ export function arrowPlace(cam: V3): ArrowPlace {
   return { x: dx * k, y: dy * k, z: -ARROW_DIST_CM, angleDeg: Math.atan2(dy, dx) / D2R };
 }
 
-/** What the arrow points back to: the dots row, at the middle of the walk bracket (lane-local). */
+/** The dots row, at the middle of the walk bracket (lane-local): where the start and walk marks are. */
 export function revealTarget(r: RollResult): V3 {
   return { x: (boardToX(r.start, r.hand) + boardToX(r.foul, r.hand)) / 2, y: 0, z: -LANE_DOTS_DIST_CM };
+}
+
+// Session 11: WHAT the arrow points to. Until now it pointed to the dots row whatever the miss. Since session
+// 10 the reveal runs the whole lane (the marks at the feet, the dot at the arrows, the two lines to the pin
+// deck), so two things can be outside the view:
+//   the NAMED MARK: the mark the sentence names. A start or a walk (and "no clear cause"): the dots row, as
+//                   before. An aim: the dot at the arrows. Two causes: the first one named.
+//   the PIN:        the standing pin(s), where the plan's line and the ball's line end side by side.
+// The arrow is up while the named mark is outside the view (the bowler is not looking at the answer). It
+// points to the most important thing that is outside: the pin if the pin is outside too (the whole reveal is
+// off-view; turning to the pin brings the lines into view, and they lead down the lane), else the named mark
+// (the pin is in view: a near-level look after the roll; the arrow leads the eye down). With the named mark in
+// view there is no arrow, even where the pin is above the frame (the 28 deg look): the lines run there.
+
+/** The mark the sentence names, lane-local, and which row it is on. */
+export function markTarget(r: RollResult): { p: V3; where: "dots" | "arrows" } {
+  const parts = glowParts(r.label);
+  if (parts.length > 0 && parts[0] === "aim") return { p: { x: boardToX(r.aim, r.hand), y: 0, z: -ARROWS_DIST_CM }, where: "arrows" };
+  return { p: revealTarget(r), where: "dots" };
+}
+
+/** The standing pin, at half its height; for two standing pins, the point mid-way between them (lane-local). */
+export function pinTarget(r: RollResult): V3 {
+  const pins = r.standing.length > 0 ? r.standing : r.leave;
+  let x = 0, z = 0;
+  for (const p of pins) {
+    const q = pinPos(p);
+    x += q.x;
+    z += q.z;
+  }
+  return { x: x / pins.length, y: PIN_HEIGHT_CM / 2, z: z / pins.length };
+}
+
+export type OffWhat = "" | "pin" | "mark";
+
+export interface OffState {
+  /** the arrow is up */
+  on: boolean;
+  /** what it points to ("" while it is down) */
+  what: OffWhat;
+  /** each target's own in / out state, with the 2 deg hysteresis */
+  markOut: boolean;
+  pinOut: boolean;
+}
+
+export function offNone(): OffState {
+  return { on: false, what: "", markOut: false, pinOut: false };
+}
+
+/** This frame's arrow from last frame's state and the two targets in camera space. */
+export function offViewPick(prev: OffState, camMark: V3, camPin: V3): OffState {
+  const markOut = arrowOn(prev.markOut, camMark);
+  // a pose that cannot be read shows nothing
+  const pinOut = isFinite(camPin.x) && isFinite(camPin.y) && isFinite(camPin.z) ? arrowOn(prev.pinOut, camPin) : false;
+  return { on: markOut, what: !markOut ? "" : pinOut ? "pin" : "mark", markOut: markOut, pinOut: pinOut };
 }
 
 /** Does this result have marks to point back to? (A make draws none.) */

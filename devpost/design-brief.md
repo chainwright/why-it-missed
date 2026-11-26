@@ -66,7 +66,7 @@ The answer is hidden on purpose. I commit first, and the Lens tells me which of 
   - "Your start, aim and walk were on plan. The miss came from the release, not your feet or eyes." *[Reworded in the Lens, and a "Next ball" line added under every miss sentence: change 4 below.]*
   - "Made."
   (Numbers and directions come from the measurement.)
-- If something needs attention out of view: if I'm looking away from the lane at the reveal, a small arrow at the edge of the view and one soft chime point back to the dots row, then quiet.
+- If something needs attention out of view: if I'm looking away from the lane at the reveal, a small arrow at the edge of the view and one soft chime point back to the dots row, then quiet. *[Changed after approval: the arrow points to the standing pin or to the mark the sentence names, change 8 below.]*
 
 ## The rule the Lens checks
 Ported unchanged from the learner's Python reference (`devpost/spare-reference/`, written 11 Nov 2026 as design research, committed to this repo).
@@ -136,7 +136,7 @@ This part is for you, after CLAD finishes.
 7. **Submit.** Record a video under 3 minutes of your Lens in the preview, public on YouTube. Make your repo public with your Lens Studio project and this `devpost/` folder. Details are on the hackathon site: https://learn-specs.devpost.com/resources
 
 ## Changes since approval (26 Nov 2026)
-The brief above is the text approved on 17 Nov 2026. These things changed in the build afterwards; each place above carries a bracketed pointer. Reasons and tests are in `devpost/BUILD_LOG.md`, rows 8 to 10.
+The brief above is the text approved on 17 Nov 2026. These things changed in the build afterwards; each place above carries a bracketed pointer. Reasons and tests are in `devpost/BUILD_LOG.md`, rows 8 to 11.
 
 1. **The corner tag has two wordings.** "… · scripted walk (test)" while a script sets the head pose (every LEAF run, the demo autopilot); "… · your walk is the keyboard" only while a person moves the head with the preview's keyboard and mouse. The first build showed the keyboard line on frames a test script had driven.
 2. **Round 2 deals the same six leaves as round 1** (10, 7, 6, 4, 3-9, 2-8), so the card compares a leave with itself. When any shot on the card was planted or walked by a script, the card says "Demo round: shots planted by script".
@@ -145,4 +145,5 @@ The brief above is the text approved on 17 Nov 2026. These things changed in the
 5. **The stand-in line moved from under the leave rack to the Setup panel** (still shown once, before round 1), worded "Stand-in lane. On a real lane, two pinches would pin it to the real boards." Under the rack, while choosing, the Lens now says "Pick your board and arrow. Hold still to lock."
 6. **The stand boards, the 2-boards-per-pin step and the default of 6 boards are this project's straight-ball geometry. No certified coach has checked them yet.** Setup says so ("Board numbers are our geometry, not yet coach-checked."). One published USBC source (Mullen, bowl.com, 2019) gives a different 10-pin stance; see `spare-reference/RESEARCH.md`.
 7. **After a miss the lane also draws two lines** (26 Nov 2026, session 10; `BUILD_LOG.md` row 10): the ball's path in amber and the plan's path in green, from the foul line to the back of the pin deck, each the straight line of the model the rule already uses. They come after the roll, with the marks; nothing is drawn before it, and a make draws none. The marks at the feet moved to one tight group at the lane's dots (the walk bracket just short of them, the start strip and the plan's tick just past them) and every word now stands beside its mark, so the whole reveal sits inside the view at a 20° look, which also holds the pins, as well as at the 28° look this brief measured. The "one look" of this brief (the dots row, the arrows and the sentence) now includes the standing pin.
-
+8. **The off-view arrow points to what matters most among the things outside the view** (26 Nov 2026, session 11; `BUILD_LOG.md` row 11). It is up while the mark the sentence names is outside the view: the lane's dots for a start or a walk, the dot at the arrows for an aim. If the standing pin, where the two lines end, is outside the view as well, the whole reveal is off-view and the arrow points to the pin; turning to it brings the lines into view and they lead back down the lane. Otherwise it points to the named mark. With the named mark in view there is no arrow. The one chime plays from whatever the arrow first points to.
+9. **The stand-in lane stands in a stand-in centre** (session 11): a neighbour lane each side, a ball return, a masking unit above the pins, carpet and a settee, as plain flat-coloured boxes made in the project. The lane's own geometry is unchanged. The corner tag reads "Lens Studio preview · stand-in lane and centre · ..." and Setup's third note "Stand-in lane and centre. On a real lane, two pinches would pin it to the boards."

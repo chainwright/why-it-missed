@@ -70,7 +70,8 @@ export const TAG_INSET_CM = 1.5;
 // found "your walk is the keyboard" on stills where a test script had set every pose):
 //   a person at the keyboard and mouse (the camera's DeviceTracking is on)  -> TAG_PERSON
 //   a script sets the head pose (DeviceTracking off: LEAF, the demo autopilot) -> TAG_SCRIPTED
-export const TAG_LEAD = "Lens Studio preview · stand-in lane ·";
+// session 11: the lane now stands in a stand-in centre (Lane/CentreMeshes.ts); the tag names both on every frame
+export const TAG_LEAD = "Lens Studio preview · stand-in lane and centre ·";
 export const TAG_PERSON = "your walk is the keyboard";
 export const TAG_SCRIPTED = "scripted walk (test)";
 

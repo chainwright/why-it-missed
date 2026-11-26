@@ -8,12 +8,16 @@
 // hand with renderOrder, never left to the engine's sort.
 //
 // Before the roll NOTHING of the system is drawn here: no recommended board,
-// no target highlight, no line. This builds only the lane itself.
+// no target highlight, no line. This builds only the lane itself and, since
+// session 11, the stand-in centre around it (Lane/CentreMeshes.ts: scenery
+// under the child "Centre"; ordinary depth-tested solids at order 0, its
+// standing furniture at the pins' order).
 
 import { FLOATS_PER_VERTEX, boardLineMesh, foulLineMesh, gutterMesh, marksMesh, pinMesh, pineMesh, woodMesh } from "./LaneMeshes";
 import type { MeshData } from "./LaneMeshes";
 import { BALL_DIAM_CM, pinPos } from "./LaneLayout";
 import { sphereMesh } from "../Reveal/RevealMeshes";
+import { centreParts } from "./CentreMeshes";
 
 // colours (linear RGBA), fixed in code on purpose (not @input defaults)
 const WOOD_RGBA = [0.46, 0.33, 0.2, 1];
@@ -29,13 +33,20 @@ const BALL_RGBA = [0.62, 0.78, 0.95, 1];
 
 // draw order, by hand
 // The whole Lens, bottom to top (the one table; LEAF v1-visual-audit reads every drawn object against its own copy):
-//   0 gutters, 1 wood (maple), 2 pine, 3 board lines, 4 foul line, 5 the lane's dots and arrows
+//   0 gutters and the stand-in centre's floors, masking unit and pit (solids: the depth buffer sorts them),
+//   1 wood (maple), 2 pine, 3 board lines, 4 foul line, 5 the lane's dots and arrows
 //   6 the plan's path, 7 the ball's path   (the reveal's two lines, session 10: over the lane's own marks, under every mark)
 //   8 plan tick, 9 start strip / walk bracket, 10 aim dot, 11 target ring   (the reveal's marks, Reveal/RevealView.ts)
-//   12 pins, 13 ball, 14 the words on the reveal's marks ("plan 31", ...)
+//   12 pins and the centre's standing furniture (ball return, caps, settee, the neighbours' pins: solids that
+//      can stand in front of a flat mark, so they are drawn after all of them), 13 ball,
+//   14 the words on the reveal's marks ("plan 31", ...)
 //   20 board readout, 21 rack dots, 22 rack name / label / sentence stalk, 23 sentence / round card / Setup text
 //   24 made check and the buttons' own visuals, 25 button labels, 30 corner tag, 31 off-view arrow
 export const ORDER_GUTTER = 0;
+export const ORDER_CENTRE = 0;
+/** the centre's standing furniture: after every flat mark, with the pins (a flat mark skips the depth test) */
+export const ORDER_CENTRE_STANDING = 12;
+export const CENTRE_ROOT_NAME = "Centre";
 export const ORDER_WOOD = 1;
 export const ORDER_PINE = 2;
 export const ORDER_BOARD_LINES = 3;
@@ -54,6 +65,8 @@ export class LaneBuilder extends BaseScriptComponent {
 
   private pins: SceneObject[] = [];
   private built = false;
+  /** the stand-in centre's root (scenery; session 11) */
+  centre: SceneObject | null = null;
   /** the ball (hidden except while it rolls) */
   ball: SceneObject | null = null;
   /** per pin 1..10: 0 = upright .. 1 = lying (index 0 unused) */
@@ -157,8 +170,26 @@ export class LaneBuilder extends BaseScriptComponent {
     ball.enabled = false;
     this.ball = ball;
 
+    // the stand-in centre around the lane: scenery, one mesh and one flat colour per part
+    const centre = global.scene.createSceneObject(CENTRE_ROOT_NAME);
+    centre.setParent(this.sceneObject);
+    const parts = centreParts();
+    let cv = 0, ct = 0;
+    for (const part of parts) {
+      const o = global.scene.createSceneObject(part.name);
+      o.setParent(centre);
+      const rmv = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+      rmv.mesh = this.makeMesh(part.mesh);
+      rmv.mainMaterial = this.makeMaterial(part.rgba, false);
+      rmv.setRenderOrder(part.standing ? ORDER_CENTRE_STANDING : ORDER_CENTRE);
+      cv += part.mesh.verts.length / FLOATS_PER_VERTEX;
+      ct += part.mesh.indices.length / 3;
+    }
+    this.centre = centre;
+
     this.built = true;
     console.log("[LaneBuilder] lane built: wood (maple and pine), gutters, board lines, foul line, dots, arrows, 10 pins");
+    console.log(`[LaneBuilder] stand-in centre built: ${parts.length} parts, ${cv} vertices, ${ct} triangles`);
   }
 
   /**

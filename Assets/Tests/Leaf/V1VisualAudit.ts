@@ -28,6 +28,10 @@ const PX_PER_DEG = 1590 / 36.59;
 /** Own copy of the draw-order table: the first rule whose test matches a visual's path decides. */
 const ORDER_RULES: { re: RegExp; order: number; overlay: boolean }[] = [
   { re: /^Lane\/Gutters$/, order: 0, overlay: false },
+  // session 11: the stand-in centre, twenty solid parts by name: floors, masking unit and pit first; the standing
+  // furniture (it can stand in front of a flat mark) with the pins, after every flat mark
+  { re: /^Lane\/Centre\/(Maple|Foul|Pine|Gutter|Mask (top|front|side)|Trim (side|front)|Pit|Carpet)$/, order: 0, overlay: false },
+  { re: /^Lane\/Centre\/(Pins|Grey (top|front|side)|Ball [AB]|Settee (top|front|side))$/, order: 12, overlay: false },
   { re: /^Lane\/Wood$/, order: 1, overlay: false },
   { re: /^Lane\/Pine$/, order: 2, overlay: true },
   { re: /^Lane\/BoardLines$/, order: 3, overlay: true },
@@ -209,6 +213,48 @@ export class V1VisualAudit extends Scenario {
       print(`[V1] LANE wood x ${fmt(wood.aabbMin.x, 2)}..${fmt(wood.aabbMax.x, 2)} z ${fmt(wood.aabbMin.z, 1)}..${fmt(wood.aabbMax.z, 1)}; pine x ${fmt(pine.aabbMin.x, 2)}..${fmt(pine.aabbMax.x, 2)}, from ${fmt(pineNear, 2)} (alternate boards ${fmt(pineNearMax, 2)}) to ${fmt(pineFar, 2)} cm past the foul line; board lines x ${fmt(lines.aabbMin.x, 2)}..${fmt(lines.aabbMax.x, 2)}`);
       check("lane 105.41 cm wide (41.5 in), pine on the lane only", Math.abs(pine.aabbMax.x - pine.aabbMin.x - 105.41) < 0.01 && Math.abs(lines.aabbMax.x - lines.aabbMin.x - 105.41 - 0.12) < 0.01);
       check("pine from 16 ft (487.68 cm): past the arrows; alternate boards 15 cm later", Math.abs(pineNear - 487.68) < 0.01 && Math.abs(pineNearMax - 502.68) < 0.01, `${fmt(pineNear, 2)} ${fmt(pineNearMax, 2)}`);
+      // ---- session 11: the stand-in centre AS DRAWN, from its meshes' own vertices: twenty parts, each a solid
+      // that tests and writes depth; nothing of it on this lane, its gutters or its approach below 60 cm; the
+      // masking unit's bottom edge above the sight line from this eye to the top of the 10 pin
+      {
+        const centre = child(lane, "Centre");
+        let parts = 0, cverts = 0, ctris = 0, intr = 0, solid = 0, maskLow = 1e9, maskFront = -1e9;
+        let nearest = 1e9;
+        const cnames: string[] = [];
+        for (let i = 0; i < centre.getChildrenCount(); i++) {
+          const o = centre.getChild(i);
+          const r = o.getComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+          if (!r) continue;
+          parts++;
+          cnames.push(o.name);
+          const pass = r.mainMaterial.mainPass;
+          if (pass.depthTest !== false && pass.depthWrite !== false) solid++;
+          const pv = r.mesh.extractVerticesForAttribute("position");
+          cverts += pv.length / 3;
+          ctris += r.mesh.extractIndices().length / 3;
+          const lp = o.getTransform().getWorldPosition().sub(h.laneOrigin());
+          for (let k = 0; k < pv.length; k += 3) {
+            const x = pv[k] + lp.x, y = pv[k + 1] + lp.y, z = pv[k + 2] + lp.z;
+            if (y < 60 - 1e-3 && z > -1915.6 && z < 502.1) {
+              nearest = Math.min(nearest, Math.abs(x));
+              if (Math.abs(x) < 62) intr++;
+            }
+            if (o.name.indexOf("Mask") === 0 || o.name.indexOf("Trim") === 0) {
+              maskLow = Math.min(maskLow, y);
+              maskFront = Math.max(maskFront, z);
+            }
+          }
+        }
+        // own: the sight line from this eye (board 31, 430 cm back, 150 cm up) to the top of the 10 pin, where it passes the unit's front
+        const e = h.camObj.getTransform().getWorldPosition().sub(h.laneOrigin());
+        const p10z = -(60 * 12 * 2.54 + 3 * 10.39 * 2.54);
+        const sight = e.y + (38.1 - e.y) * ((maskFront - e.z) / (p10z - e.z));
+        print(`[V1] CENTRE ${parts} parts (${cnames.join(", ")}), ${cverts} vertices, ${ctris} triangles, ${solid} solid; nearest to the centre line below 60 cm: ${fmt(nearest, 2)} cm (lane edge 52.71); masking unit bottom ${fmt(maskLow, 1)} cm, front ${fmt(-maskFront, 1)} cm past the foul line; sight line to the 10 pin's top passes it at ${fmt(sight, 1)} cm`);
+        check("centre: twenty parts, all solids", parts === 20 && solid === 20, `${parts} ${solid}`);
+        check("centre: light (under 4,000 vertices)", cverts < 4000, String(cverts));
+        check("centre: nothing within 62 cm of the centre line below 60 cm (lane, gutters, approach clear)", intr === 0 && nearest > 62, `${intr} ${fmt(nearest, 2)}`);
+        check("centre: the masking unit is above the sight line to the pins", maskLow >= 60 - 1e-3 && sight < maskLow - 5, `${fmt(maskLow, 1)} ${fmt(sight, 1)}`);
+      }
       const pin10 = child(child(lane, "Pins"), "Pin 10");
       const ps = meshSize(pin10);
       size("Pin height", ps.h, pin10, 38.1, 0.05);

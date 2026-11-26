@@ -28,7 +28,8 @@ import { BALL_DIAM_CM, GUTTER_W_CM, HALF_W_CM, boardToX } from "./Lane/LaneLayou
 import { Y_GUTTER } from "./Lane/LaneMeshes";
 import { LANE_MARK_DIM, laneMarkDim } from "./Reveal/RevealLayout";
 import { cardRounds, cardTable, placeCard } from "./Reveal/RoundCardLayout";
-import { arrowOn, arrowPlace, hasMarks, revealTarget } from "./Reveal/OffViewLayout";
+import { arrowPlace, hasMarks, markTarget, offNone, offViewPick, pinTarget } from "./Reveal/OffViewLayout";
+import type { OffState } from "./Reveal/OffViewLayout";
 
 export const START_BEHIND_FOUL_CM = 430;
 // Eye height above the floor in the preview, MEASURED 17 Nov 2026 (session 4):
@@ -66,6 +67,8 @@ export class WhyItMissedMain extends BaseScriptComponent {
   /** the off-view arrow is up / this reveal's one chime has played (reset with each reveal and each leave) */
   offArrowOn = false;
   offChimed = false;
+  /** session 11: the arrow's state this frame: up or not, what it points to ("pin" / "mark"), each target in or out */
+  off: OffState = offNone();
 
   /**
    * Who moves the head this frame (session 9). False only while the camera's DeviceTracking component is on:
@@ -220,23 +223,36 @@ export class WhyItMissedMain extends BaseScriptComponent {
         console.log(`[WhyItMissedMain] REVEAL ${roll.label}: "${roll.sentence}"${roll.next ? ` / "${roll.next}"` : ""}`);
       }
       if (f.phase === "REVEAL" && ui.reveal) ui.reveal.update(this.flow.revealAge(this.state.time));
-      // off-view: while a miss's marks are up and the dots row is outside the view, a small arrow at the edge of
-      // the view points back to it; one chime, once per reveal, from the dots row. Never before the roll, never for a make.
+      // off-view (session 11: what it points to): while a miss's marks are up and the mark the sentence names is
+      // outside the view, a small arrow at the edge of the view points back to the reveal: to the standing pin
+      // (where the two lines end) if that is outside too, else to the named mark. One chime, once per reveal,
+      // from the thing the arrow first points to. Never before the roll, never for a make.
       if (step.leaveChanged || step.justRevealed) {
+        this.off = offNone();
         this.offArrowOn = false;
         this.offChimed = false;
       }
       if (f.phase === "REVEAL" && roll && hasMarks(roll)) {
-        const tgt = revealTarget(roll);
-        const cam = this.camT.getInvertedWorldTransform().multiplyPoint(new vec3(o.x + tgt.x, o.y + tgt.y, o.z + tgt.z));
-        this.offArrowOn = arrowOn(this.offArrowOn, { x: cam.x, y: cam.y, z: cam.z });
-        ui.setOffArrow(this.offArrowOn, this.offArrowOn ? arrowPlace({ x: cam.x, y: cam.y, z: cam.z }) : null, this.camT);
-        if (this.offArrowOn && !this.offChimed) {
+        const inv = this.camT.getInvertedWorldTransform();
+        const toCam = (p: { x: number; y: number; z: number }): { x: number; y: number; z: number } => {
+          const c = inv.multiplyPoint(new vec3(o.x + p.x, o.y + p.y, o.z + p.z));
+          return { x: c.x, y: c.y, z: c.z };
+        };
+        const mark = markTarget(roll);
+        const pin = pinTarget(roll);
+        const camMark = toCam(mark.p), camPin = toCam(pin);
+        this.off = offViewPick(this.off, camMark, camPin);
+        this.offArrowOn = this.off.on;
+        ui.setOffArrow(this.off.on, this.off.on ? arrowPlace(this.off.what === "pin" ? camPin : camMark) : null, this.camT);
+        if (this.off.on && !this.offChimed) {
           this.offChimed = true;
+          const tgt = this.off.what === "pin" ? pin : mark.p;
           ui.playChime(tgt);
-          console.log(`[WhyItMissedMain] OFF-VIEW: the dots row is outside the view; arrow up, chime from (${tgt.x.toFixed(1)}, ${tgt.z.toFixed(1)})`);
+          const name = this.off.what === "pin" ? "the standing pin" : mark.where === "arrows" ? "the dot at the arrows" : "the dots row";
+          console.log(`[WhyItMissedMain] OFF-VIEW: the named mark (${mark.where}) is outside the view; arrow up, pointing to ${name}; chime from (${tgt.x.toFixed(1)}, ${tgt.y.toFixed(1)}, ${tgt.z.toFixed(1)})`);
         }
       } else {
+        this.off = offNone();
         this.offArrowOn = false;
         ui.setOffArrow(false, null, this.camT);
       }
