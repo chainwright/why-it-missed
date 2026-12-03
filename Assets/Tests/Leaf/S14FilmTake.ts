@@ -57,6 +57,17 @@ export class S14FilmTake extends Scenario {
         if (f >= 1) break;
       }
     };
+    /** the same tween with smoothstep easing (zero speed at both ends), one pose per Lens update */
+    const tweenE = async (x: number, z: number, yaw: number, pitch: number, secs: number): Promise<void> => {
+      const s0 = { ...cur };
+      const t0 = h.state.time;
+      while (true) {
+        const l = Math.min((h.state.time - t0) / secs, 1);
+        const f = l * l * (3 - 2 * l);
+        await put(s0.x + (x - s0.x) * f, s0.z + (z - s0.z) * f, s0.yaw + (yaw - s0.yaw) * f, s0.pitch + (pitch - s0.pitch) * f);
+        if (l >= 1) break;
+      }
+    };
     const hold = async (secs: number): Promise<void> => {
       const t0 = h.state.time;
       while (h.state.time - t0 < secs) await put(cur.x, cur.z, cur.yaw, cur.pitch);
@@ -118,16 +129,21 @@ export class S14FilmTake extends Scenario {
       if (feet) {
         // the readout under the feet: one board to the left of the plan, then a step onto it
         const xPrev = boardToX(pl.start - 1, hand);
-        await put(xPrev, START_Z_CM, yaw, FEET_PITCH);
+        // film take 2 (3 Dec, Roma: the rack jittered in the swing-up): no to-and-fro sway any more. While looking at the
+        // feet the head is turned 7 deg off the aim, so its heading crosses the arrows off the lane (outside the lock
+        // zone) and nothing can lock; the step 30 -> 31 and the swing up are smooth (smoothstep) per-frame tweens, the
+        // swing 1.2 s instead of 0.45 s; the head reaches the start pose at the end of the swing, so it locks 1 s later.
+        const YOFF = 7;
+        await put(xPrev, START_Z_CM, yaw + YOFF, FEET_PITCH);
         ev(`feet look, readout ${(ui.readout as Text).text}`);
-        await sway(xPrev, 2.2);
-        await tween(xs, START_Z_CM, yaw, FEET_PITCH, 0.5);
-        await sway(xs, 1.5);
-        await put(xs, START_Z_CM, yaw, FEET_PITCH);
+        await hold(1.8);
+        await tweenE(xs, START_Z_CM, yaw + YOFF, FEET_PITCH, 0.6);
         ev(`readout now ${(ui.readout as Text).text}`);
-        await hold(0.15);
+        await hold(1.2);
+        check("feet look: still CHOOSING (nothing locked off the aim)", flow.state.phase === "CHOOSING", flow.state.phase);
         ev("swing up to the arrow");
-        await tween(xs, START_Z_CM, yaw, WALK_PITCH, 0.45);
+        await tweenE(xs, START_Z_CM, yaw, WALK_PITCH, 1.2);
+        ev("swing done");
       } else {
         await put(xs, START_Z_CM, yaw, WALK_PITCH);
       }
