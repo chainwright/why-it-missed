@@ -13,7 +13,7 @@ Run: `python3 -m unittest discover -s tests` (exit 0 = green, 22 tests).
 
 ## Disclosures (added 26 Nov 2026)
 
-**What can and cannot be shown about the date.** The files were written on 11 Nov 2026. The only record anyone else can check is git: they first appear in commit `e480c3b` (17 Nov 2026, 00:39 CST), right after the brief. There is no earlier public copy and no hash from 11 Nov, so "written 11 Nov" is our statement, not something this repo proves. SHA-256 of the files as committed on 17 Nov (unchanged since, except `cases.py`, below):
+**What can and cannot be shown about the date.** The files were written on 11 Nov 2026. The only record anyone else can check is git: they first appear in commit `049df1f` (17 Nov 2026, 00:39 CST), right after the brief. There is no earlier public copy and no hash from 11 Nov, so "written 11 Nov" is our statement, not something this repo proves. SHA-256 of the files as committed on 17 Nov (unchanged since, except `cases.py`, below):
 
 ```
 ffdaf76c65d9d6f5cf7aca32a2b4b49237a091619cdc399f311024075f198e1b  geometry.py

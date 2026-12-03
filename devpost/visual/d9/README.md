@@ -2,7 +2,7 @@
 
 SPECS 27 Interactive preview, panel captures as the capture tool returns them (JPEG, 1392 x 1910 px; still 06 was captured at 801 x 1100). The Lens viewport is rows 160 to 1749 of 1910; the lighter band above it is the preview panel's own margin.
 
-**Every still here was driven by a script, not by a person.** A LEAF stills scenario set the head pose (DeviceTracking off) and planted the shot by case id: `s10-d7-stills` for 01 to 06, `s9-round-stills` for 07 and 08. The corner tag says so on every frame ("scripted walk (test)") and the round cards carry "Demo round: shots planted by script". LEAF's own overlay (the green "RUNS: ..." line) is switched off while a view is held. Build: commit `cc34859` plus a fix to the stills script's own "choosing" hold (below); the Lens code is `cc34859`'s.
+**Every still here was driven by a script, not by a person.** A LEAF stills scenario set the head pose (DeviceTracking off) and planted the shot by case id: `s10-d7-stills` for 01 to 06, `s9-round-stills` for 07 and 08. The corner tag says so on every frame ("scripted walk (test)") and the round cards carry "Demo round: shots planted by script". LEAF's own overlay (the green "RUNS: ..." line) is switched off while a view is held. Build: commit `32e86fb` plus a fix to the stills script's own "choosing" hold (below); the Lens code is `32e86fb`'s.
 
 | File | Pose | What it shows |
 |---|---|---|

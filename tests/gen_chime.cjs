@@ -4,7 +4,8 @@
 // rebuilt byte-identical. Run: node tests/gen_chime.cjs
 const path = require("path");
 const fs = require("fs");
-const ENGINE = "/Users/mini/agents/sora/hackathons/specs_2026/ls-extensions/plugins/ls-clad/skills/build-sfx/tools";
+// CLAD's build-sfx tools (from the ls-clad plugin). Set CLAD_SFX_TOOLS, or keep the ls-extensions checkout next to round2/.
+const ENGINE = process.env.CLAD_SFX_TOOLS || require("node:path").join(__dirname, "../../../ls-extensions/plugins/ls-clad/skills/build-sfx/tools");
 const audio = require(ENGINE);
 const OUT_DIR = path.resolve(__dirname, "..", "Assets", "GeneratedSFX");
 fs.mkdirSync(OUT_DIR, { recursive: true });

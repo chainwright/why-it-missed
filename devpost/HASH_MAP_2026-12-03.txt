@@ -1,0 +1,33 @@
+# Commit hashes before -> after the 3 Dec 2026 history rewrite (author set to Roman Pryvrotskyi, noreply email; co-author trailers removed; trees unchanged). References in the docs were updated to the new hashes.
+bff99f7 -> 9c32f9d  Film take: s14-film-take-v2 drives one scripted round for the Round 2 demo film (readout, aim, lock, roll, reveal, look-away arrow, round card); claims table and music licence for the film
+8c362db -> d8f84b6  Session 11: a stand-in centre round the lane; the off-view arrow points to the pin; d11 stills; Discord draft; BUILD_LOG row 11
+fcfbf34 -> 9388ab8  Session 10, fix 11: the ghost line and the 20-degree reveal; c8-ghost-line; d10 stills; BUILD_LOG row 10
+37e1b1e -> 65656d3  Session 9, fix 8: JUDGES / EVIDENCE / CLAIMS filled from the outputs; final regression; BUILD_LOG row 9
+b8a245d -> d4a08f5  Session 9: d9 stills on the fixed build (scripted tag, no LEAF overlay, new words), with measured sizes
+32df34b -> c710078  Session 9, fix 7: a clean clone is green; root README
+ae01f37 -> 1b89574  Session 9, fix 6: the case set is called what it is; false and unbacked lines corrected
+cc34859 -> 32e86fb  Session 9, fix 5: Setup in a bowler's words, the hint under the rack, every reveal mark named, brighter dim cells
+d786106 -> 6714c6e  Session 9, fix 4: the next move under every miss sentence; UNSURE reworded; board numbers on the plan marks
+32458a2 -> bc93e9b  Session 9, fix 3: a scripted round says so on its card; both rounds deal the same six
+95406d2 -> 1a8a6f6  Session 9, fix 2: captures without LEAF's overlay; old stills marked
+2a201f8 -> 404e0ce  Session 9, fix 1: the corner tag says who moves the head
+3083a41 -> 1d470f8  Day 7: visual pass (two-wood lane with its splice, flat outlined buttons, one draw-order table), off-view arrow with one chime, d7 stills with measured values; BUILD_LOG rows 7 and 8
+b5a0c7b -> 26f1d23  Day 6: Setup panel (hand, ball offset, declared walk, Start), rule-in-Lens case run, mutation check
+e3b918d -> e2c7687  Day 5: LEAF run log for c5/c5b and the d5 stills (round card after rounds 1 and 2, sixth reveal)
+fd1b4cf -> 768353c  Day 5: round of six, round card, round 2 side by side (RoundTally, RoundCardLayout/View, flow phase ROUND_CARD, See round / Round 2 / Start over); node round_tally on all 776 cases; LEAF c5 and c5b green, each seen failing
+a2f635d -> 3faa00a  Day 4: reveal readability (lane marks dim while marks are up, ring outside the dot, stalk as tall as its text, row inside the frame, label dropped during the reveal); sentence fit measures its own text; LEAF c4 extended, seen failing; d4 stills with measured greys
+5122228 -> f341767  Reveal sentence: "1 board", not "1 boards" (display only)
+626f50f -> 9c014e6  Day 3: stills (drift colour + grey, made, mixed) with measured grey levels; final c1-c4 runs; BUILD_LOG row 6
+a6df5d8 -> d6fbcb2  Day 3: the reveal v0 (marks, glow, sentence, Again / Next leave, made check; rack joins the sentence row); LEAF c4 green (9 cases, real SIK pinches), seen failing with marks half a board off
+22f5688 -> b44a999  Day 3: release at the foul line, ball roll and pin fall in the Lens; LEAF c3 green (8 cases + walk-through), seen failing with laydown +1
+f06388b -> eb9d7fa  Day 3 logic: release at the foul line, roll result, reveal layout; flow to ROLLING/REVEAL; all.sh 17 suites green
+0168cf5 -> 9ce5501  Day 2: dwell lock wired with the tick; LEAF c2 green; final runs, stills, build log row 5
+b363c4d -> 708ba11  Day 2: leaves on the deck, leave rack, board-under-you readout, labels; LEAF c1 green
+8e61ba6 -> b64cfe8  Day-1 unknowns measured in the preview: LEAF S1-S5, S7; build log row 4
+095237b -> 8fd18b9  Lane in the scene; LEAF 2.0.2 (Round 1's) replaces v4.0.0
+5b85578 -> f1dbba6  BUILD_LOG: LEAF package version note and what stays blocked behind the dialog
+9ab7147 -> a140d95  Day-2 logic: rounds + plant API, case table, dwell lock, tests/all.sh
+108a0e8 -> c940e24  Lane code at real size (not yet in the scene) + day-1 log
+6d6c779 -> efb357a  Spare port: TypeScript geometry/system/causes, equal to the Python reference
+e480c3b -> 049df1f  devpost/spare-reference: the 11 Nov Python reference, unchanged
+995cd9d -> 777f32d  Why It Missed: SPECS Base Template + approved design brief (plan-lens)

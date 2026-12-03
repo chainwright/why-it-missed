@@ -1,7 +1,7 @@
 // node tests/centre_meshes.test.mjs -> exit 0 = pass. Lane/CentreMeshes.ts: the stand-in centre around the
 // lane (session 11). Scenery, so what is checked is that it is sound mesh data, that it is light, that it
 // stays out of the lane's and the bowler's way, and that THE LANE ITSELF IS UNCHANGED (a fingerprint of the
-// lane's own meshes, taken on commit fcfbf34 before the centre existed).
+// lane's own meshes, taken on commit 9388ab8 before the centre existed).
 import "./ts_hooks.mjs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -20,8 +20,8 @@ const laneHash = createHash("sha256").update(JSON.stringify(laneData)).digest("h
 const laneNums = [L.LANE_WIDTH_CM, L.BOARD_COUNT, L.BOARD_W_CM, L.APPROACH_LEN_CM, L.ARROWS_DIST_CM, L.LANE_DOTS_DIST_CM, L.HEAD_PIN_DIST_CM, L.LANE_END_DIST_CM, L.GUTTER_W_CM, L.PIN_HEIGHT_CM, L.PIN_DIAM_CM, L.BALL_DIAM_CM];
 const numsHash = createHash("sha256").update(JSON.stringify(laneNums)).digest("hex");
 const LANE_HASH = "7125cd117d7d40f5e917eda7ef5a4ed573302358fa90ce62384eaa504cf5ae3c", NUMS_HASH = "f5e5a3e712fb5d85abbf4f0008e6ca9c9ee7e177345e406bf9ba4abb3ded910d";
-check("the lane's seven meshes are byte for byte those of commit fcfbf34", laneHash === LANE_HASH, laneHash);
-check("the lane's twelve lengths are those of commit fcfbf34", numsHash === NUMS_HASH, numsHash);
+check("the lane's seven meshes are byte for byte those of commit 9388ab8", laneHash === LANE_HASH, laneHash);
+check("the lane's twelve lengths are those of commit 9388ab8", numsHash === NUMS_HASH, numsHash);
 
 // ---- sound, light mesh data
 const parts = C.centreParts();

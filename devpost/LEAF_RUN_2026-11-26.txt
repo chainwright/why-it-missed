@@ -1458,7 +1458,7 @@ I 01:19:37.841 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:19:37.841 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [223.120s][s9-round-stills] PASSED
 I 01:19:37.883 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s9-round-stills completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s0-smoke | 2026-11-26 01:21:11 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10436873
+===== FINAL REGRESSION on commit d4a08f5: s0-smoke | 2026-11-26 01:21:11 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10436873
 I 01:20:48.570 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:20:48.582 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:20:49.130 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.176s]Register scenario: s0-smoke
@@ -1490,7 +1490,7 @@ I 01:21:08.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:21:08.577 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.007s][s0-smoke] PASSED
 I 01:21:09.225 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s0-smoke completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s1-board-placement | 2026-11-26 01:23:03 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10449945
+===== FINAL REGRESSION on commit d4a08f5: s1-board-placement | 2026-11-26 01:23:03 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10449945
 I 01:21:13.124 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:21:13.160 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:21:15.210 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.899s]Register scenario: s0-smoke
@@ -1532,7 +1532,7 @@ I 01:23:01.632 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:23:01.632 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  1.907s][s1-board-placement] PASSED
 I 01:23:01.755 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s1-board-placement completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s2-aim | 2026-11-26 01:25:04 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10466512
+===== FINAL REGRESSION on commit d4a08f5: s2-aim | 2026-11-26 01:25:04 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10466512
 I 01:23:05.952 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:23:05.979 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:23:08.057 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.914s]Register scenario: s0-smoke
@@ -1584,7 +1584,7 @@ I 01:25:03.379 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:25:03.379 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  7.099s][s2-aim] PASSED
 I 01:25:03.544 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s2-aim completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s3-dwell-timing | 2026-11-26 01:27:17 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10486638
+===== FINAL REGRESSION on commit d4a08f5: s3-dwell-timing | 2026-11-26 01:27:17 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10486638
 I 01:25:08.613 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:25:08.646 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:25:10.927 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.959s]Register scenario: s0-smoke
@@ -1618,7 +1618,7 @@ I 01:27:15.254 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:27:15.254 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 12.340s][s3-dwell-timing] PASSED
 I 01:27:15.418 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s3-dwell-timing completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s4-planned-walk | 2026-11-26 01:29:17 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10500557
+===== FINAL REGRESSION on commit d4a08f5: s4-planned-walk | 2026-11-26 01:29:17 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10500557
 I 01:27:19.054 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:27:19.094 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:27:21.275 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.972s]Register scenario: s0-smoke
@@ -1650,7 +1650,7 @@ I 01:29:16.224 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:29:16.224 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  3.182s][s4-planned-walk] PASSED
 I 01:29:16.505 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s4-planned-walk completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s5-one-look | 2026-11-26 01:31:24 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10513782
+===== FINAL REGRESSION on commit d4a08f5: s5-one-look | 2026-11-26 01:31:24 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10513782
 I 01:29:19.189 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:29:19.237 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:29:21.469 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.890s]Register scenario: s0-smoke
@@ -1689,7 +1689,7 @@ I 01:31:22.676 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:31:22.676 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  1.086s][s5-one-look] PASSED
 I 01:31:22.778 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s5-one-look completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s7-pins | 2026-11-26 01:33:26 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10529382
+===== FINAL REGRESSION on commit d4a08f5: s7-pins | 2026-11-26 01:33:26 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10529382
 I 01:31:26.260 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:31:26.289 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:31:28.223 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.682s]Register scenario: s0-smoke
@@ -1722,7 +1722,7 @@ I 01:33:26.447 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:33:26.447 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  4.909s][s7-pins] PASSED
 I 01:33:26.599 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s7-pins completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c1-leave-and-board | 2026-11-26 01:37:00 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10543117
+===== FINAL REGRESSION on commit d4a08f5: c1-leave-and-board | 2026-11-26 01:37:00 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10543117
 I 01:33:29.132 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:33:29.159 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:33:31.287 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.898s]Register scenario: s0-smoke
@@ -1775,7 +1775,7 @@ I 01:35:29.902 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:35:34.211 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Loaded 20 scenario(s) from preview.
 I 01:35:34.244 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
 
-===== FINAL REGRESSION on commit b8a245d: c1-leave-and-board (dispatched again: the first dispatch was cut by a Lens reset at Lens Studio's sign-in token refresh, 01:35:24, block above) | 2026-11-26 01:40:31 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10568044
+===== FINAL REGRESSION on commit d4a08f5: c1-leave-and-board (dispatched again: the first dispatch was cut by a Lens reset at Lens Studio's sign-in token refresh, 01:35:24, block above) | 2026-11-26 01:40:31 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10568044
 I 01:37:51.552 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:37:51.592 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:37:54.366 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  1.229s]Register scenario: s0-smoke
@@ -1840,7 +1840,7 @@ I 01:40:30.435 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:40:30.435 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  3.425s][c1-leave-and-board] PASSED
 I 01:40:30.558 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c1-leave-and-board completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c2-dwell-lock | 2026-11-26 01:41:12 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10594181
+===== FINAL REGRESSION on commit d4a08f5: c2-dwell-lock | 2026-11-26 01:41:12 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10594181
 I 01:40:32.962 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:40:32.972 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:40:33.448 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.182s]Register scenario: s0-smoke
@@ -1885,7 +1885,7 @@ I 01:41:11.039 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:41:11.040 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 18.591s][c2-dwell-lock] PASSED
 I 01:41:11.079 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c2-dwell-lock completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c3-release-and-roll | 2026-11-26 01:42:54 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10613872
+===== FINAL REGRESSION on commit d4a08f5: c3-release-and-roll | 2026-11-26 01:42:54 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10613872
 I 01:41:13.788 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:41:13.796 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:41:14.255 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.164s]Register scenario: s0-smoke
@@ -1927,7 +1927,7 @@ I 01:42:52.382 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:42:52.382 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 73.168s][c3-release-and-roll] PASSED
 I 01:42:52.427 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c3-release-and-roll completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c4-reveal | 2026-11-26 01:44:54 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10642812
+===== FINAL REGRESSION on commit d4a08f5: c4-reveal | 2026-11-26 01:44:54 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10642812
 I 01:42:55.661 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:42:55.675 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:42:56.152 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.165s]Register scenario: s0-smoke
@@ -2055,7 +2055,7 @@ I 01:44:52.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:44:52.698 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 96.525s][c4-reveal] PASSED
 I 01:44:52.746 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c4-reveal completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c5-round-card | 2026-11-26 01:46:27 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10708878
+===== FINAL REGRESSION on commit d4a08f5: c5-round-card | 2026-11-26 01:46:27 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10708878
 I 01:44:55.471 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:44:55.482 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:44:55.945 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s0-smoke
@@ -2101,7 +2101,7 @@ I 01:46:27.647 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:46:27.647 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 76.041s][c5-round-card] PASSED
 I 01:46:27.686 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5-round-card completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c5b-round-two | 2026-11-26 01:48:35 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10735502
+===== FINAL REGRESSION on commit d4a08f5: c5b-round-two | 2026-11-26 01:48:35 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10735502
 I 01:46:29.188 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:46:29.198 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:46:29.686 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.169s]Register scenario: s0-smoke
@@ -2153,7 +2153,7 @@ I 01:48:34.858 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:48:34.858 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [105.102s][c5b-round-two] PASSED
 I 01:48:34.913 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c5b-round-two completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c6-setup | 2026-11-26 01:49:30 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10771033
+===== FINAL REGRESSION on commit d4a08f5: c6-setup | 2026-11-26 01:49:30 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10771033
 I 01:48:37.090 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:48:37.100 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:48:37.564 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.168s]Register scenario: s0-smoke
@@ -2195,7 +2195,7 @@ I 01:49:29.289 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:49:29.289 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 36.147s][c6-setup] PASSED
 I 01:49:29.334 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c6-setup completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: c7-off-view | 2026-11-26 01:50:15 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10791450
+===== FINAL REGRESSION on commit d4a08f5: c7-off-view | 2026-11-26 01:50:15 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10791450
 I 01:49:31.951 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:49:31.963 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:49:32.435 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.167s]Register scenario: s0-smoke
@@ -2235,7 +2235,7 @@ I 01:50:13.669 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:50:13.669 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 26.662s][c7-off-view] PASSED
 I 01:50:13.716 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario c7-off-view completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: p1-case-set | 2026-11-26 01:50:37 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10812076
+===== FINAL REGRESSION on commit d4a08f5: p1-case-set | 2026-11-26 01:50:37 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10812076
 I 01:50:16.854 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:50:16.865 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:50:17.340 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.168s]Register scenario: s0-smoke
@@ -2269,7 +2269,7 @@ I 01:50:33.315 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:50:33.315 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.234s][p1-case-set] PASSED
 I 01:50:34.121 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario p1-case-set completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: v1-visual-audit | 2026-11-26 01:52:41 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10826121
+===== FINAL REGRESSION on commit d4a08f5: v1-visual-audit | 2026-11-26 01:52:41 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10826121
 I 01:50:38.387 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:50:38.415 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:50:40.639 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.927s]Register scenario: s0-smoke
@@ -2342,7 +2342,7 @@ I 01:52:39.966 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:52:39.966 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 10.109s][v1-visual-audit] PASSED
 I 01:52:39.996 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario v1-visual-audit completed successfully.
 
-===== FINAL REGRESSION on commit b8a245d: s8-reveal-stills (a stills scenario: checks only that each reveal was reached; its only change this session is switching LEAF's overlay off) | 2026-11-26 01:57:22 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10856508
+===== FINAL REGRESSION on commit d4a08f5: s8-reveal-stills (a stills scenario: checks only that each reveal was reached; its only change this session is switching LEAF's overlay off) | 2026-11-26 01:57:22 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10856508
 I 01:52:46.830 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:52:46.844 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 01:52:47.331 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.169s]Register scenario: s0-smoke
@@ -2409,7 +2409,7 @@ I 01:57:21.787 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 01:57:21.788 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [254.326s][s8-reveal-stills] PASSED
 I 01:57:21.833 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s8-reveal-stills completed successfully.
 
-===== session 10: c8-ghost-line on the OLD Lens (commit 37e1b1e: no path lines, the reveal composed for 28 deg only); expected FAILED | 2026-11-26 03:44:22 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10959146
+===== session 10: c8-ghost-line on the OLD Lens (commit 65656d3: no path lines, the reveal composed for 28 deg only); expected FAILED | 2026-11-26 03:44:22 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 10959146
 I 03:40:48.981 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 03:40:49.069 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 03:40:51.869 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  1.219s]Register scenario: s0-smoke
@@ -4243,7 +4243,7 @@ I 05:13:29.312 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 05:13:29.312 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [352.294s][s11-d10-stills] PASSED
 I 05:13:29.361 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s11-d10-stills completed successfully.
 
-===== session 11 | s3-dwell-timing BASELINE before the centre (frame time on commit fcfbf34) | 2026-11-26 08:43:09 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 12029566
+===== session 11 | s3-dwell-timing BASELINE before the centre (frame time on commit 9388ab8) | 2026-11-26 08:43:09 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 12029566
 I 08:40:16.969 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 08:40:17.060 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 08:40:19.393 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.899s]Register scenario: s0-smoke
@@ -4279,7 +4279,7 @@ I 08:43:03.712 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [De
 I 08:43:03.712 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [ 17.664s][s3-dwell-timing] PASSED
 I 08:43:03.874 ${CONFIG_DIR}/Bundle/Plugins/[ChatTool] LEAF Plugin@5.23.0@362f6c78a8b5e47e6431049afb6a7109/dist/main.js:805 log] [LeafPlugin][PluginViewModel] ✅ Scenario s3-dwell-timing completed successfully.
 
-===== session 11 | c7-off-view NEW CHECK ON THE OLD LENS (commit fcfbf34's Scripts): expected to fail | 2026-11-26 08:51:39 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 12064865
+===== session 11 | c7-off-view NEW CHECK ON THE OLD LENS (commit 9388ab8's Scripts): expected to fail | 2026-11-26 08:51:39 CST | log LensStudioLog-2026-11-15-10-15-06-629-f5a2c.txt from byte 12064865
 I 08:47:37.093 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 08:47:37.143 StudioPlugins/GUI/Preview/Impl/Src/Worker/PreviewWorker.cpp:785 (@Es::Preview::PreviewWorker #18) Es::Preview::PreviewWorker::onSceneCreated] Lens has been reset
 I 08:47:39.503 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:89] I [DefaultLeafScenarioManager] [  0.915s]Register scenario: s0-smoke

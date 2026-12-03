@@ -1,15 +1,15 @@
 # EVIDENCE: Why It Missed
 
-Each judging criterion, and where the proof is. State on 26 Nov 2026, Lens code as of commit `b8a245d`. Every entry points at a file in this repo and was filled from that file's contents. Where there is no proof yet the row says so; where it takes a person it says "needs a person".
+Each judging criterion, and where the proof is. State on 26 Nov 2026, Lens code as of commit `d4a08f5`. Every entry points at a file in this repo and was filled from that file's contents. Where there is no proof yet the row says so; where it takes a person it says "needs a person".
 
-Build: `b8a245d` · LEAF runs: `LEAF_RUN_2026-11-17.txt`, `LEAF_RUN_2026-11-25.txt`, `LEAF_RUN_2026-11-26.txt` · case run: `CASES_RUN.txt` (26 Nov 2026) · video: none yet (needs a person)
+Build: `d4a08f5` · LEAF runs: `LEAF_RUN_2026-11-17.txt`, `LEAF_RUN_2026-11-25.txt`, `LEAF_RUN_2026-11-26.txt` · case run: `CASES_RUN.txt` (26 Nov 2026) · video: none yet (needs a person)
 
 ## Stage one (pass / fail)
 
 | Requirement | Proof |
 |---|---|
-| New project, started in the submission period | First commit `995cd9d`, 17 Nov 2026 00:39 CST: the SPECS Base Template and the approved `design-brief.md` |
-| Planned with the skill pack, before the build | `design-brief.md` (`status: approved`) in `995cd9d`; the reference in `e480c3b`; first Lens code in `6d6c779`. `BUILD_LOG.md` row 1 records the `plan-lens` interview |
+| New project, started in the submission period | First commit `777f32d`, 17 Nov 2026 00:39 CST: the SPECS Base Template and the approved `design-brief.md` |
+| Planned with the skill pack, before the build | `design-brief.md` (`status: approved`) in `777f32d`; the reference in `049df1f`; first Lens code in `efb357a`. `BUILD_LOG.md` row 1 records the `plan-lens` interview |
 | Pre-existing work disclosed | The Python reference in `spare-reference/` was written on 11 Nov 2026, inside the period, before the brief. `BUILD_LOG.md` row 0 and `spare-reference/README.md` (with hashes, and what cannot be proven about the date) |
 | Built with CLAD, Lens Studio and the Lens Studio MCP | `BUILD_LOG.md`, sessions 1 to 10: every session ran against Lens Studio 5.23.2 through the MCP (in session 10 through a second Claude Code client; row 10 says why). There is no session recording in the repo; a clip of a real session needs a person |
 | Runs in the Lens Studio preview | 18 LEAF scenarios run in the preview on this commit: 18 of 18 PASSED on 26 Nov 2026, 04:06 to 05:13 CST, one scenario at a time, on the session-10 build; the four stills scenarios (`s8` to `s11`) also PASSED (one dispatch of `s10` was cut when Lens Studio's sign-in refresh reset the Lens at 04:56, and was sent again; both blocks are in the file) (`LEAF_RUN_2026-11-26.txt`, "session 10 FINAL REGRESSION"). Stills: `visual/d9/` and, for the reveal, `visual/d10/`. Session 11 (the stand-in centre, the off-view arrow's target) ran them all again one at a time on 26 Nov 2026, 09:23 to 11:14 CST, with two new scenarios (`s12` for its stills, `s13` for the centre's frame time): 24 of 24 PASSED on the final code, after two test-script races were found and fixed (`BUILD_LOG.md` row 11; `LEAF_RUN_2026-11-26.txt`, "session 11 regression"). Stills: `visual/d11/` |

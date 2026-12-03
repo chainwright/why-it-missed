@@ -1,6 +1,6 @@
 # For the judges: Why It Missed in 5 minutes
 
-State on 26 Nov 2026 (Lens code as of commit `b8a245d`). There is no video and no Devpost page yet; both need a person and are listed at the end. Everything else here points at files in this repo.
+State on 26 Nov 2026 (Lens code as of commit `d4a08f5`). There is no video and no Devpost page yet; both need a person and are listed at the end. Everything else here points at files in this repo.
 
 **What it is.** A SPECS Lens for bowlers who keep leaving spares. Nothing is drawn while you choose your board and your arrow. You lock them by standing still (your hands are on the ball), walk your approach, and if the spare stays up the lane tells you which part was off, on the boards themselves: where you started, where you aimed, or how your walk drifted. Then it tells you the next move: "Your walk drifted 3 boards right. Next ball: start on 31 and walk straight."
 
@@ -32,7 +32,7 @@ Session 11 (26 Nov 2026) put a stand-in centre round the lane and retook the rev
 
 ## 2. Check (2 min)
 
-- **The plan came first.** `design-brief.md` is in the first commit (`995cd9d`, 17 Nov 2026) with the SPECS template; the Python model it ports is in the second (`e480c3b`); Lens code starts in the third (`6d6c779`). What changed after approval is listed at the end of the brief.
+- **The plan came first.** `design-brief.md` is in the first commit (`777f32d`, 17 Nov 2026) with the SPECS template; the Python model it ports is in the second (`049df1f`); Lens code starts in the third (`efb357a`). What changed after approval is listed at the end of the brief.
 - **The rule.** `CASES_RUN.txt`: 769 of 769 model cases, 0 of 129 controls blamed, port equal to the reference on 776 of 776. It is a consistency check of the rule inside its own model; the file says so.
 - **Every done criterion has a LEAF test**, and the final run of all of them on this commit is in `LEAF_RUN_2026-11-26.txt` under "session 10 FINAL REGRESSION": 18 of 18 PASSED on 26 Nov 2026, 04:06 to 05:13 CST, one scenario at a time, plus the four stills scenarios (one dispatch of `s10` was cut by a Lens reset and sent again; both blocks are in the file).
 - **What is proven and what is not:** `CLAIMS.md`.
