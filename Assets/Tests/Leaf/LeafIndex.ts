@@ -25,6 +25,7 @@ import { C8GhostLine } from "./C8GhostLine";
 import { S11D10Stills } from "./S11D10Stills";
 import { S12D11Stills } from "./S12D11Stills";
 import { S13CentreFrameTime } from "./S13CentreFrameTime";
+import { S14FilmTake } from "./S14FilmTake";
 
 @component
 export class LeafIndex extends BaseScriptComponent {
@@ -54,5 +55,6 @@ export class LeafIndex extends BaseScriptComponent {
     { id: "s11-d10-stills", typename: S11D10Stills.getTypeName() },
     { id: "s12-d11-stills", typename: S12D11Stills.getTypeName() },
     { id: "s13-centre-frame-time", typename: S13CentreFrameTime.getTypeName() },
+    { id: "s14-film-take-v2", typename: S14FilmTake.getTypeName() },
   ];
 }
